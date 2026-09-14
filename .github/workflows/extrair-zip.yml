@@ -18,15 +18,25 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Install unzip
+        run: sudo apt-get install -y unzip
+
       - name: Find and extract ZIP files
         run: |
+          echo "🔍 Procurando arquivos ZIP..."
           for zip_file in *.zip; do
             if [ -f "$zip_file" ]; then
-              echo "Extracting $zip_file..."
+              echo "📦 Encontrado: $zip_file"
+              echo "📂 Extraindo conteúdo..."
               unzip -o "$zip_file"
-              echo "Extracted: $zip_file"
+              echo "✅ Extração concluída!"
             fi
           done
+
+      - name: List extracted files
+        run: |
+          echo "📋 Arquivos após extração:"
+          ls -la
 
       - name: Configure Git
         run: |
@@ -37,7 +47,8 @@ jobs:
         run: |
           git add -A
           if ! git diff-index --quiet HEAD --; then
-            git commit -m "chore: extract ZIP contents automatically"
+            git commit -m "✨ chore: extract ZIP contents - Sistema J.N.A"
             git push
+            echo "✅ Arquivos enviados com sucesso!"
           else
-            echo "No changes to commit"
+            echo "ℹ️ Nenhum arquivo novo para fazer commit"

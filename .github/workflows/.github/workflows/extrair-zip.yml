@@ -1,0 +1,43 @@
+name: Extract ZIP and Commit Contents
+
+on:
+  push:
+    paths:
+      - '**.zip'
+  workflow_dispatch:
+
+jobs:
+  extract-and-commit:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Find and extract ZIP files
+        run: |
+          for zip_file in *.zip; do
+            if [ -f "$zip_file" ]; then
+              echo "Extracting $zip_file..."
+              unzip -o "$zip_file"
+              echo "Extracted: $zip_file"
+            fi
+          done
+
+      - name: Configure Git
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+
+      - name: Commit extracted files
+        run: |
+          git add -A
+          if ! git diff-index --quiet HEAD --; then
+            git commit -m "chore: extract ZIP contents automatically"
+            git push
+          else
+            echo "No changes to commit"

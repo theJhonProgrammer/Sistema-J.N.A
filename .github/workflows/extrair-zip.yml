@@ -1,50 +1,29 @@
-name: Extract ZIP and Commit Contents
-
-on:
-  push:
-    paths:
-      - '**.zip'
-  workflow_dispatch:
-
-jobs:
-  extract-and-commit:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Find and extract ZIP files
+      - name: Find and extract ZIP files (Recursive)
         run: |
-          echo "🔍 Procurando arquivos ZIP..."
-          for zip_file in *.zip; do
-            if [ -f "$zip_file" ]; then
-              echo "📦 Extraindo: $zip_file"
-              # Extrai no diretório atual sobrescrevendo o que existir
-              unzip -o "$zip_file"
-              
-              # Opcional: Remove o zip para o Copilot ler apenas o código limpo
-              rm "$zip_file" 
+          echo "🔍 Iniciando extração recursiva de arquivos ZIP..."
+          
+          # Loop infinito que só para quando não encontrar mais nenhum arquivo .zip
+          while true; do
+            # Procura por qualquer arquivo .zip no repositório (incluindo subpastas)
+            zip_files=$(find . -name "*.zip")
+            
+            # Se a lista de arquivos estiver vazia, encerra o loop
+            if [ -z "$zip_files" ]; then
+              echo "✅ Todos os arquivos ZIP (incluindo os aninhados) foram extraídos!"
+              break
             fi
+            
+            # Processa cada arquivo ZIP encontrado nesta rodada
+            for zip_file in $zip_files; do
+              if [ -f "$zip_file" ]; then
+                echo "📦 Extraindo arquivo: $zip_file"
+                
+                # Extrai o conteúdo no mesmo diretório onde o ZIP está localizado
+                target_dir=$(dirname "$zip_file")
+                unzip -o "$zip_file" -d "$target_dir"
+                
+                # Apaga o arquivo ZIP original para evitar loops infinitos
+                rm "$zip_file"
+              fi
+            done
           done
-
-      - name: Configure Git
-        run: |
-          git config --local user.email "action@github.com"
-          git config --local user.name "GitHub Action"
-
-      - name: Commit and Push extracted files
-        run: |
-          # Força a adição de todos os arquivos extraídos
-          git add .
-          if ! git diff-index --quiet HEAD --; then
-            git commit -m "✨ chore: extraído conteúdo do ZIP para leitura do Copilot"
-            git push origin HEAD:${{ github.ref_name }}
-            echo "✅ Arquivos enviados com sucesso!"
-          else
-            echo "ℹ️ Nenhum arquivo novo para fazer commit"
-          fi

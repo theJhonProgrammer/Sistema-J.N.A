@@ -52,3 +52,4 @@ jobs:
             echo "✅ Arquivos enviados com sucesso!"
           else
             echo "ℹ️ Nenhum arquivo novo para fazer commit"
+          fi

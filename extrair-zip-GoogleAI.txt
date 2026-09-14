@@ -1,0 +1,50 @@
+name: Extract ZIP and Commit Contents
+
+on:
+  push:
+    paths:
+      - '**.zip'
+  workflow_dispatch:
+
+jobs:
+  extract-and-commit:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Find and extract ZIP files
+        run: |
+          echo "🔍 Procurando arquivos ZIP..."
+          for zip_file in *.zip; do
+            if [ -f "$zip_file" ]; then
+              echo "📦 Extraindo: $zip_file"
+              # Extrai no diretório atual sobrescrevendo o que existir
+              unzip -o "$zip_file"
+              
+              # Opcional: Remove o zip para o Copilot ler apenas o código limpo
+              rm "$zip_file" 
+            fi
+          done
+
+      - name: Configure Git
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+
+      - name: Commit and Push extracted files
+        run: |
+          # Força a adição de todos os arquivos extraídos
+          git add .
+          if ! git diff-index --quiet HEAD --; then
+            git commit -m "✨ chore: extraído conteúdo do ZIP para leitura do Copilot"
+            git push origin HEAD:${{ github.ref_name }}
+            echo "✅ Arquivos enviados com sucesso!"
+          else
+            echo "ℹ️ Nenhum arquivo novo para fazer commit"
+          fi

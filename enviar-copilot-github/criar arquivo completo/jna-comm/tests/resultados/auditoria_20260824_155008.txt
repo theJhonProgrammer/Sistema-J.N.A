@@ -1,0 +1,69 @@
+
+=== 1. PACK6/UNPACK6 COMO INVERSOS ===
+[PASS] pack6('OLA') = BE C8 40
+[PASS] unpack6(pack6('')) == ''
+[PASS] unpack6(pack6('A')) == 'A'
+[PASS] unpack6(pack6('AB')) == 'AB'
+[PASS] unpack6(pack6('ABC')) == 'ABC'
+[PASS] unpack6(pack6('ABCD')) == 'ABCD'
+[PASS] unpack6(pack6('OLA MUNDO')) == 'OLA MUNDO'
+[PASS] unpack6(pack6('FIM')) == 'FIM'
+[PASS] unpack6(pack6('RECUPERA')) == 'RECUPERA'
+[PASS] unpack6(pack6('TESTE CRC')) == 'TESTE CRC'
+[PASS] pack6('') tem tamanho 0
+[PASS] pack6('A') tem tamanho 1
+[PASS] pack6('AB') tem tamanho 2
+[PASS] pack6('ABC') tem tamanho 3
+[PASS] pack6('ABCD') tem tamanho 3
+[PASS] pack6('ABCDE') tem tamanho 4
+
+=== 2. CARACTERES FORA DA FAIXA (32-95) ===
+[PASS] pack6('newline') retorna None (rejeita)
+[PASS] pack6('tab') retorna None (rejeita)
+[PASS] pack6('acento') retorna None (rejeita)
+[PASS] pack6('cedilha') retorna None (rejeita)
+[PASS] pack6('null') retorna None (rejeita)
+[PASS] pack6 aceita toda faixa 32-95 (64 chars)
+[PASS] unpack6 inverte toda a faixa válida
+[PASS] pack6('_') = 0xFC (111111 << 2)
+[PASS] pack6(' ') = 0x00 (000000 << 2)
+
+=== 3. COBS: CASOS DE BORDA ===
+[PASS] COBS([]) = [01]
+[PASS] COBS sem zeros adiciona código no início
+[PASS] COBS de 3 zeros consecutivos
+[PASS] COBS de 254 bytes: code 0xFF + 254 bytes + code 0x01
+[PASS] COBS inverte dados: ...
+[PASS] COBS inverte dados: 00...
+[PASS] COBS inverte dados: 000000...
+[PASS] COBS inverte dados: 11220033...
+[PASS] COBS inverte dados: 000102030405060708090a0b0c0d0e0f10111213...
+[PASS] COBS não produz 0x00 no meio do frame
+
+=== 4. CRC-8/MAXIM ===
+[PASS] CRC de 'OLA' (logical 00 04 03 BE C8 40) = 0x5B
+[PASS] CRC detecta 100% bit-flips únicos (176/176)
+[PASS] CRC detecta bursts de 8 bits: 100.0%
+
+=== 5. FRAME COMPLETO ===
+[PASS] Frame completo 'OLA' = 01 07 04 03 BE C8 40 5B 00
+[PASS] Frame corrompido tem CRC alterado
+
+=== 6. ESCRAVO: CASOS DE BORDA ===
+[PASS] Escravo decodifica 'OLA' corretamente
+[PASS] Escravo decodifica 'OLA MUNDO' corretamente
+[PASS] Escravo retorna ERR:CRC para CRC adulterado
+[PASS] Escravo não responde a delimitador vazio
+[PASS] Byte 0xFF antes do frame causa ERR:COBS
+[PASS] Frame sem delimitador = INCOMPLETE
+[PASS] Frame truncado + 0x00 → ERR:*
+[PASS] Frame com texto longo (50 chars) decodifica corretamente
+
+=== 7. MESTRE: FILTRO DE SINCRONIZAÇÃO ===
+[PASS] Filtro drena FF de boot
+[PASS] Filtro drena múltiplos bytes de boot
+
+============================================================
+=== RESULTADO DA AUDITORIA: 50 PASS / 0 FAIL ===
+============================================================
+✅ Protocolo validado em todos os casos de borda.

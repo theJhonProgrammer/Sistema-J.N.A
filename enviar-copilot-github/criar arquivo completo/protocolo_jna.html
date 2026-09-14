@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Protocolo J.N.A — frame Q8 + mod7 + ACK/NAK</title>
+<style>
+ body{background:#0d1a14;color:#e8f0ea;font-family:monospace;margin:0;padding:10px;user-select:none}
+ h1{font-size:13px;color:#e8a33d;text-align:center}
+ canvas{background:#0a1410;border:1px solid #1e3a2c;border-radius:8px;display:block;margin:auto}
+ .ctl{max-width:430px;margin:6px auto}
+ .row{display:flex;gap:6px;align-items:center;margin:4px 0;font-size:12px;flex-wrap:wrap}
+ input[type=range]{flex:1}
+ button{background:#3ddc84;border:0;color:#06281a;font-weight:700;border-radius:6px;padding:7px 9px;margin:2px}
+ button.off{background:#1e3a2c;color:#9fd8b8}
+ .fr{max-width:430px;margin:4px auto;font-size:12px}
+ .fr span{display:inline-block;padding:2px 5px;margin:1px;border-radius:4px;background:#12241c;border:1px solid #1e3a2c}
+ .syn{border-color:#e8a33d;color:#e8a33d}.chk{border-color:#5bc0be;color:#5bc0be}.bad{background:#5a1414;border-color:#ff5d5d;color:#ffd54f}
+ #log{max-width:430px;margin:6px auto;font-size:11px;background:#0a1410;border:1px solid #1e3a2c;border-radius:8px;padding:8px;height:150px;overflow-y:auto;line-height:1.5}
+ b{color:#ffd54f}
+</style></head><body>
+<h1>📡 Protocolo J.N.A — [AA][end][tam][Q8][chk7][55] · ACK/NAK</h1>
+<canvas id="cv" width="420" height="120"></canvas>
+<div class="ctl">
+ <div class="row">payload(Q8) <input type="range" id="val" min="0" max="600" value="300">
+  ruído <input type="range" id="noise" min="0" max="100" value="0"></div>
+ <div class="row"><button id="bSend">▸ enviar</button>
+  <button id="bCorr">⚡ corromper próx.</button>
+  <button id="bAuto" class="off">🔁 auto</button>
+  <button id="bCopy">📋 copiar saída</button></div>
+ <div class="row"><span id="stats"></span></div>
+</div>
+<div class="fr">TX: <span id="tx"></span></div>
+<div class="fr">RX: <span id="rx"></span></div>
+<div id="log"></div>
+<script>
+"use strict";
+const cv=document.getElementById('cv'),g=cv.getContext('2d');
+const SYNC=0xAA,FIN=0x55;
+const $=id=>document.getElementById(id);
+const hex=x=>('0'+x.toString(16).toUpperCase()).slice(-2);
+function mod7u(N){let n=Math.abs(N),s=0;while(n){s+=n&7;n>>>=3;}
+ while(s>7){let t=0;while(s){t+=s&7;s>>>=3;}s=t;}if(s==7)s=0;return s;}
+function buildFrame(v){const b=[SYNC,1,2,v&255,(v>>8)&255,0,FIN];
+ let s=0;for(let i=1;i<=4;i++)s+=b[i];b[5]=mod7u(s);return b;}
+function render(el,b,bad){el.innerHTML=b.map((x,i)=>
+ `<span class="${i===bad?'bad':i==0||i==6?'syn':i==5?'chk':''}">${hex(x)}</span>`).join('');}
+function log(s){const L=$('log');L.innerHTML+=s+'<br>';L.scrollTop=L.scrollHeight;}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function drawNodes(){g.clearRect(0,0,420,120);
+ g.strokeStyle='#3ddc84';g.strokeRect(10,40,70,40);g.strokeRect(340,40,70,40);
+ g.fillStyle='#9fd8b8';g.font='11px monospace';g.fillText('TX',38,64);g.fillText('RX',368,64);
+ g.strokeStyle='#1e3a2c';g.beginPath();g.moveTo(80,60);g.lineTo(340,60);g.stroke();}
+function dot(kind,corrupt){return new Promise(res=>{const t0=performance.now(),D=550;
+ function st(t){const p=Math.min(1,(t-t0)/D);drawNodes();let x;
+  if(kind=='data'){x=80+260*p;g.fillStyle=corrupt?'#ff5d5d':'#e8a33d';}
+  else{x=340-260*p;g.fillStyle=kind=='ack'?'#3ddc84':'#ff5d5d';}
+  g.beginPath();g.arc(x,60,6,0,7);g.fill();
+  if(p<1)requestAnimationFrame(st);else res();}
+ requestAnimationFrame(st);});}
+let busy=false,force=false,S={tx:0,pegos:0,re:0};
+function stats(){$('stats').innerHTML=`frames=${S.tx} · erros pegos=${S.pegos} · retrans=${S.re}`;}
+function copiar(){
+ const txt=`Protocolo J.N.A — relatório\nframes=${S.tx} erros_pegos=${S.pegos} retrans=${S.re}\n`+$('log').innerText;
+ const done=()=>alert('📋 copiado! cole pra mim.');
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(()=>fb());}
+ else fb();
+ function fb(){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);
+  ta.select();try{document.execCommand('copy');done();}catch(e){alert('não copiou :(');}document.body.removeChild(ta);}}
+async function send(){
+ if(busy)return;busy=true;S.tx++;
+ const v=+$('val').value,frame=buildFrame(v);
+ let corr=force||(Math.random()*100<+$('noise').value);force=false;
+ let wire=[...frame],bad=-1;
+ render($('tx'),frame,-1);
+ log(`TX#${S.tx} val=${v} chk=${hex(frame[5])}${corr?'  ⚡ canal corrompe 1 bit':''}`);
+ if(corr){bad=3;wire[3]^=0x10;}
+ await dot('data',corr);render($('rx'),wire,bad);
+ let s=0;for(let i=1;i<=4;i++)s+=wire[i];const calc=mod7u(s);
+ const ok=wire[0]==SYNC&&wire[6]==FIN&&calc===wire[5];
+ if(ok){log(`RX ok → <b>ACK</b> (chk confere)`);await dot('ack');}
+ else{S.pegos++;S.re++;
+  log(`RX chk rx=${hex(wire[5])} calc=${hex(calc)} → <b>DIVERGIU</b> → NAK`);
+  await dot('nak');
+  wire=[...frame];render($('tx'),wire,-1);
+  log(`retransmit limpo…`);await dot('data',false);
+  render($('rx'),wire,-1);log(`RX ok → <b>ACK</b> (recuperado)`);await dot('ack');}
+ stats();busy=false;}
+$('bSend').onclick=send;
+$('bCorr').onclick=()=>{force=true;send();};
+$('bCopy').onclick=copiar;
+let auto=null;
+$('bAuto').onclick=e=>{auto?clearInterval(auto):auto=setInterval(send,1400);
+ e.target.classList.toggle('off',!auto);};
+drawNodes();stats();
+log('frame: [AA sync][end][tam][Q8 lo][Q8 hi][chk7][55 fim] · chk7 = mod7u(soma) sem divisão');
+</script></body></html>

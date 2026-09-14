@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Mustang J.N.A Runner 3D</title>
+<style>
+ html,body{margin:0;height:100%;overflow:hidden;background:#0d1a14;touch-action:none;user-select:none}
+ #cv{width:100%;height:100%}
+ #hud{position:fixed;top:6px;left:8px;color:#9fd8b8;font:13px monospace;text-shadow:0 1px 2px #000}
+ #ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,20,.6)}
+ #jogar{font-size:22px;padding:14px 40px;border:0;border-radius:12px;background:#3ddc84;color:#06281a;font-weight:700}
+ #btns{position:fixed;bottom:12px;left:0;right:0;display:flex;justify-content:space-between;padding:0 14px}
+ .b{width:70px;height:70px;border-radius:50%;border:2px solid #3ddc84;background:rgba(61,220,132,.15);color:#9fd8b8;font-size:26px}
+</style></head><body>
+<canvas id="cv" width="360" height="480"></canvas>
+<div id="hud"></div>
+<div id="btns"><button class="b" id="bl">◀</button><button class="b" id="br">▶</button></div>
+<div id="ov"><button id="jogar" onclick="comecar()">▶ JOGAR</button></div>
+<script>
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+var W=cv.width,H=cv.height,horizon=H*0.4;
+var rodando=false,E=2,x=0,t=0,kl=false,kr=false;
+function vel(){return 1<<E;}                 // Regra-Mestra: v = 2^E
+function comecar(){document.getElementById('ov').style.display='none';rodando=true;requestAnimationFrame(loop);}
+function bin(v){return (v>>>0).toString(2);}
+// toque
+function seg(btn,v){var el=document.getElementById(btn);
+ el.addEventListener('pointerdown',function(e){e.preventDefault();v();});
+ el.addEventListener('pointerup',function(){kl=kr=false;});}
+seg('bl',function(){kl=true;}); seg('br',function(){kr=true;});
+addEventListener('keydown',function(e){if(e.key=='ArrowLeft')kl=true;if(e.key=='ArrowRight')kr=true;});
+addEventListener('keyup',function(){kl=kr=false;});
+function drawRoad(){
+ ctx.fillStyle='#87ceeb';ctx.fillRect(0,0,W,horizon);
+ ctx.fillStyle='#1c5a2e';ctx.fillRect(0,horizon,W,H-horizon);
+ var curve=Math.sin(t*0.0004)*0.6;
+ for(var y=Math.floor(horizon);y<H;y++){
+  var p=(y-horizon)/(H-horizon);
+  var rw=p*W*0.75+8;
+  var cx=W/2 + curve*(1-p)*(1-p)*W*0.35 - x*p*W*0.35;
+  ctx.fillStyle='#3a3a3a';ctx.fillRect(cx-rw/2,y,rw,1);
+  ctx.fillStyle='#eee';ctx.fillRect(cx-rw/2,y,3,1);ctx.fillRect(cx+rw/2-3,y,3,1);
+  var stripe=Math.floor((y*0.5 + t*0.02*(p*8)) /10)%2;
+  if(stripe){ctx.fillStyle='#ffd54f';ctx.fillRect(cx-2,y,4,1);}
+ }
+}
+function drawCar(){
+ var cx=W/2 + x*W*0.3, cy=H-46;
+ ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(cx,cy+16,46,10,0,0,7);ctx.fill();
+ ctx.fillStyle='#c62828';ctx.fillRect(cx-40,cy-14,80,26);
+ ctx.fillStyle='#8e1c1c';ctx.fillRect(cx-26,cy-32,52,20);
+ ctx.fillStyle='#bfe3ff';ctx.fillRect(cx-21,cy-28,42,13);
+ ctx.fillStyle='#111';ctx.fillRect(cx-44,cy+2,12,16);ctx.fillRect(cx+32,cy+2,12,16);
+}
+function loop(){
+ if(!rodando)return;
+ t+=16;
+ if(kl)x-=0.06; if(kr)x+=0.06;
+ if(x<-1)x=-1; if(x>1)x=1;              // Clamping preventivo (batente)
+ drawRoad(); drawCar();
+ document.getElementById('hud').innerHTML=
+   'E='+E+' · v=2^E='+(1<<E)+' · bin '+bin(1<<E)+' · x='+x.toFixed(2);
+ requestAnimationFrame(loop);
+}
+</script></body></html>

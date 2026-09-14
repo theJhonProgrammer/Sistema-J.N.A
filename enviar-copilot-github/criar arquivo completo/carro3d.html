@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Carro 3D — MRU e MRUV</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#000;touch-action:none;
+ -webkit-user-select:none;user-select:none;font-family:Arial,system-ui,sans-serif}
+#cv{position:fixed;inset:0;width:100%;height:100%}
+#hud{position:fixed;top:0;left:0;right:0;display:none;align-items:center;gap:8px;
+ padding:6px 8px;background:rgba(0,0,0,.5);color:#fff;font-size:12px;z-index:5}
+#eq{flex:1;line-height:1.25}
+#eq b{color:#ffd54f}
+#spd{white-space:nowrap}
+#kmh{font-size:20px;font-weight:bold;color:#7cfc9a}
+#mru{display:none;gap:4px;align-items:center}
+#mru button{width:30px;height:30px;border-radius:50%;border:1px solid #fff;background:#333;color:#fff;font-size:16px}
+#back{border:1px solid #fff;background:#333;color:#fff;border-radius:6px;padding:4px 8px;font-size:14px}
+#ctrl{position:fixed;bottom:0;left:0;right:0;display:none;justify-content:space-between;
+ padding:10px 12px calc(10px + env(safe-area-inset-bottom));z-index:5;pointer-events:none}
+#ctrl .grp{display:flex;gap:10px;pointer-events:auto}
+#ctrl button{width:64px;height:64px;border-radius:50%;border:2px solid rgba(255,255,255,.5);
+ background:rgba(255,255,255,.16);color:#fff;font-size:24px;touch-action:none}
+#ctrl button:active{background:rgba(255,255,255,.4)}
+#menu{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ gap:14px;background:rgba(0,0,20,.55);color:#fff;z-index:10;padding:16px;text-align:center}
+#menu h1{font-size:20px;margin:0}
+#menu p{margin:0;font-size:12px;opacity:.85}
+.opt{width:min(92vw,420px);padding:12px;border-radius:12px;border:2px solid #4fc3f7;background:rgba(10,40,80,.8);
+ color:#fff;font-size:14px;line-height:1.4}
+.opt b{color:#ffd54f}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+
+<div id="hud">
+  <div id="eq"></div>
+  <div id="mru"><button id="m-">−</button><span id="vs">72</span> km/h<button id="m+">+</button></div>
+  <div id="spd"><span id="kmh">0</span> km/h</div>
+  <button id="back">☰</button>
+</div>
+
+<div id="ctrl">
+  <div class="grp"><button id="bL">◀</button><button id="bR">▶</button></div>
+  <div class="grp"><button id="bB">🛑</button><button id="bA">🚀</button></div>
+</div>
+
+<div id="menu">
+  <h1>🚗 Carro 3D — joguinho de Física</h1>
+  <p>Gire o celular em <b>paisagem</b>. Funciona offline.</p>
+  <button class="opt" id="op1"><b>Equação 1 — MRU</b><br>S = S₀ + v·t (velocidade constante; ajuste com − / +; 🛑 para)</button>
+  <button class="opt" id="op2"><b>Equação 2 — MRUV</b><br>v = v₀ + a·t · S = S₀ + v₀·t + ½·a·t² (🚀 acelera, 🛑 freia)</button>
+  <p>Dirija com ◀ ▶ nas curvas e ladeiras. Se sair da pista, o carro perde velocidade.</p>
+</div>
+
+<script>
+'use strict';
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d',{alpha:false});
+var W=640,H=360;cv.width=W;cv.height=H; /* resolução leve p/ Galaxy A12 */
+function $(id){return document.getElementById(id)}
+var menu=$('menu'),hud=$('hud'),ctrl=$('ctrl'),eq=$('eq'),kmh=$('kmh'),mru=$('mru'),vs=$('vs');
+
+/* ===== pista (curvas + ladeiras) ===== */
+var N=1400,SEG=200,RW=2100,DRAW=90,CAMH=1150,DEPTH=0.84,UPM=100,VMAX=40,i;
+var segs=[];
+for(i=0;i<N;i++)segs.push({c:2.4*Math.sin(i/64)+1.5*Math.sin(i/27+2),
+ y:1000*Math.sin(i/95)+600*Math.sin(i/41+1),sp:[],sc:0,sx:0,sy:0});
+for(i=8;i<N;i+=6){var sd=(i%12<6)?-1:1;segs[i].sp.push({o:sd*(1.7+((i*13)%9)/9),t:i%2});}
+
+/* ===== estado ===== */
+var running=false,mode=1,pos=0,px=0,steer=0,v=0,vSet=20,Sd=0,tPh=0,v0=0,S0=0,aPh=0,hudT=0;
+var inL=false,inR=false,inA=false,inB=false;
+function phase(){tPh=0;v0=v;S0=Sd;}
+function start(m){mode=m;running=true;pos=0;px=0;steer=0;Sd=0;aPh=99;v=(m===1?vSet:0);phase();
+ menu.style.display='none';hud.style.display='flex';ctrl.style.display='flex';
+ mru.style.display=(m===1?'flex':'none');vs.textContent=Math.round(vSet*3.6);}
+function toMenu(){running=false;menu.style.display='flex';hud.style.display='none';ctrl.style.display='none';}
+
+/* ===== botões de toque (multi-toque ok) ===== */
+function bind(id,on,off){var el=$(id);
+ function d(e){e.preventDefault();if(el.setPointerCapture)el.setPointerCapture(e.pointerId);on();}
+ function u(e){e.preventDefault();off();}
+ el.addEventListener('pointerdown',d);el.addEventListener('pointerup',u);
+ el.addEventListener('pointercancel',u);el.addEventListener('lostpointercapture',u);
+ el.addEventListener('contextmenu',function(e){e.preventDefault();});}
+bind('bL',function(){inL=true},function(){inL=false});
+bind('bR',function(){inR=true},function(){inR=false});
+bind('bA',function(){inA=true},function(){inA=false});
+bind('bB',function(){inB=true},function(){inB=false});
+addEventListener('keydown',function(e){k(e,true)});addEventListener('keyup',function(e){k(e,false)});
+function k(e,d){if(e.key==='ArrowLeft')inL=d;else if(e.key==='ArrowRight')inR=d;
+ else if(e.key==='ArrowUp')inA=d;else if(e.key==='ArrowDown')inB=d;}
+$('op1').onclick=function(){start(1)};$('op2').onclick=function(){start(2)};$('back').onclick=toMenu;
+$('m-').onclick=function(){vSet=Math.max(5,vSet-2);if(mode===1)v=vSet-1;phase();if(mode===1)v=vSet;vs.textContent=Math.round(vSet*3.6);};
+$('m+').onclick=function(){vSet=Math.min(VMAX,vSet+2);if(mode===1){v=vSet;phase();}vs.textContent=Math.round(vSet*3.6);};
+document.addEventListener('touchmove',function(e){e.preventDefault();},{passive:false});
+
+/* ===== física (as duas equações) ===== */
+function step(dt){
+ var sr=v/VMAX;
+ if(mode===1){var tv=inB?0:vSet;if(tv!==v){v=tv;phase();}}           /* MRU: v constante */
+ else{var a=(inA?2:0)+(inB?-3.2:0);if(a!==aPh){aPh=a;phase();}       /* MRUV: a = acelera/freia */
+      v+=a*dt;if(v<0)v=0;if(v>VMAX)v=VMAX;}
+ Sd+=v*dt;tPh+=dt;
+ var cur=segs[Math.floor(pos/SEG)%N].c;
+ var sdd=(inL?-1:0)+(inR?1:0);
+ steer+=(sdd-steer)*Math.min(1,dt*9);
+ px+=steer*dt*2.0*(0.25+sr);          /* direção */
+ px-=dt*sr*sr*cur*0.5;                /* força centrifuga nas curvas */
+ if(mode===2&&Math.abs(px)>1.1&&v>4)v=Math.max(4,v-6*dt); /* grama freia */
+ if(px<-2.2)px=-2.2;if(px>2.2)px=2.2;
+ pos+=v*UPM*dt;var TL=N*SEG;if(pos>=TL)pos-=TL;
+ hudT+=dt;
+ if(hudT>0.12){hudT=0;kmh.textContent=Math.round(v*3.6);
+  if(mode===1)eq.innerHTML='MRU: S = S₀ + v·t = '+S0.toFixed(0)+' + '+v.toFixed(1)+'×'+tPh.toFixed(1)+
+    ' = <b>'+(S0+v*tPh).toFixed(0)+' m</b>';
+  else eq.innerHTML='MRUV: v = v₀+a·t = <b>'+v.toFixed(1)+' m/s</b> · S = S₀+v₀t+½at² = <b>'+
+    (S0+v0*tPh+0.5*aPh*tPh*tPh).toFixed(0)+' m</b>';}
+}
+
+/* ===== desenho 3D (perspectiva) ===== */
+var sky=ctx.createLinearGradient(0,0,0,H);
+sky.addColorStop(0,'#2b6fd4');sky.addColorStop(0.6,'#9fd0f2');sky.addColorStop(1,'#eaf7ff');
+function ridge(by,amp,f,off,col){ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(0,H);
+ for(var x=0;x<=W;x+=32)ctx.lineTo(x,by-amp*(0.55+0.45*Math.sin((x+off)*f))-amp*0.25*Math.sin((x+off)*f*2.3));
+ ctx.lineTo(W,H);ctx.closePath();ctx.fill();}
+function quad(x1,y1,x2,y2,x3,y3,x4,y4,col){ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(x1,y1);
+ ctx.lineTo(x2,y2);ctx.lineTo(x3,y3);ctx.lineTo(x4,y4);ctx.closePath();ctx.fill();}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);
+ ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+
+function render(ts){
+ ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='rgba(255,244,180,.95)';ctx.beginPath();ctx.arc(W*0.78,H*0.20,24,0,6.2832);ctx.fill();
+ var offp=pos*0.01+px*30;
+ ridge(H*0.40,46,0.012,offp*0.5,'#7fa7c9');
+ ridge(H*0.46,34,0.017,offp,'#5d8f66');
+ var baseI=Math.floor(pos/SEG),pct=(pos/SEG)%1;
+ var b0=segs[baseI%N],b1=segs[(baseI+1)%N];
+ var camY=CAMH+b0.y+(b1.y-b0.y)*pct,camX=px*RW;
+ var x=0,dx=-(b0.c*pct),maxy=H,drawn=[],n,s,s2,z1,z2,X1,X2,sc1,sc2,sx1,sx2,sy1,sy2,w1,w2;
+ for(n=0;n<DRAW;n++){
+  s=segs[(baseI+n)%N];s2=segs[(baseI+n+1)%N];
+  z1=n*SEG-pct*SEG+1;z2=z1+SEG;X1=x;X2=x+dx;x+=dx;dx+=s.c;s.sc=0;
+  if(z1<30)continue;
+  sc1=DEPTH/z1;sc2=DEPTH/z2;
+  sx1=W/2+sc1*(X1-camX)*W/2;sx2=W/2+sc2*(X2-camX)*W/2;
+  sy1=H/2-sc1*(s.y-camY)*H/2;sy2=H/2-sc2*(s2.y-camY)*H/2;
+  w1=sc1*RW*W/2;w2=sc2*RW*W/2;
+  if(sy2>=maxy)continue;
+  var alt=((baseI+n)>>2)%2;
+  ctx.fillStyle=alt?'#1c9640':'#188a3a';ctx.fillRect(0,sy2|0,W,(sy1-sy2)+1);
+  var r1=w1*0.13,r2=w2*0.13;
+  quad(sx1-w1-r1,sy1,sx1+w1+r1,sy1,sx2+w2+r2,sy2,sx2-w2-r2,sy2,alt?'#e8e8e8':'#d23b3b');
+  quad(sx1-w1,sy1,sx1+w1,sy1,sx2+w2,sy2,sx2-w2,sy2,alt?'#696969':'#646464');
+  if(alt)quad(sx1-w1*0.02,sy1,sx1+w1*0.02,sy1,sx2+w2*0.02,sy2,sx2-w2*0.02,sy2,'#f4f4f4');
+  s.sc=sc1;s.sx=sx1;s.sy=sy1;drawn.push(s);
+  maxy=sy2;
+ }
+ for(n=drawn.length-1;n>=0;n--){s=drawn[n];
+  for(var j=0;j<s.sp.length;j++){var sp=s.sp[j],u=s.sc*W/2,xx=s.sx+s.sc*sp.o*RW*W/2;
+   if(sp.t===0){ctx.fillStyle='#5b3a1e';ctx.fillRect(xx-u*40,s.sy-u*250,u*80,u*250);
+    ctx.fillStyle='#0e6b2f';ctx.beginPath();ctx.moveTo(xx,s.sy-u*1000);
+    ctx.lineTo(xx-u*260,s.sy-u*220);ctx.lineTo(xx+u*260,s.sy-u*220);ctx.closePath();ctx.fill();}
+   else{ctx.fillStyle='#5b3a1e';ctx.fillRect(xx-u*40,s.sy-u*320,u*80,u*320);
+    ctx.fillStyle='#1f8c3b';ctx.beginPath();ctx.arc(xx,s.sy-u*520,u*260,0,6.2832);ctx.fill();}}}
+ /* carro */
+ var sr=v/VMAX,cx=W/2+steer*10,cy=H-46+Math.sin(ts/90)*1.6*sr;
+ ctx.save();ctx.translate(cx,cy);ctx.rotate(steer*0.05);
+ ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(0,16,46,10,0,0,6.2832);ctx.fill();
+ ctx.fillStyle='#111';rr(-44,2,12,16,3);ctx.fill();rr(32,2,12,16,3);ctx.fill();
+ ctx.fillStyle='#c62828';rr(-40,-14,80,26,6);ctx.fill();
+ ctx.fillStyle='#8e1c1c';rr(-40,4,80,8,4);ctx.fill();
+ ctx.fillStyle='#b71c1c';rr(-26,-32,52,22,6);ctx.fill();
+ ctx.fillStyle='#bfe3ff';rr(-21,-28,42,13,3);ctx.fill();
+ ctx.fillStyle=(inB&&mode===2)?'#ff5252':'#7a1010';
+ ctx.fillRect(-38,-8,10,5);ctx.fillRect(28,-8,10,5);
+ ctx.restore();
+}
+
+var last=0;
+function loop(ts){requestAnimationFrame(loop);var dt=(ts-last)/1000;last=ts;
+ if(!(dt>0)||dt>0.05)dt=0.016;
+ if(running)step(dt);
+ render(ts);}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

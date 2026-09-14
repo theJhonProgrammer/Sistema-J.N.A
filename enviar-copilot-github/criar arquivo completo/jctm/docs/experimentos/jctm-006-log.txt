@@ -1,0 +1,5 @@
+=== JCTM-006: CORRUPÇÃO SISTEMÁTICA ===
+Total de alterações testadas: 48
+Frames rejeitados: 48
+Aceitos incorretamente: 0
+SUCESSO: todas as alterações foram rejeitadas.

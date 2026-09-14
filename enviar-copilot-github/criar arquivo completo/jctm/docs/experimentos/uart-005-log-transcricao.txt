@@ -1,0 +1,20 @@
+UART-005 — Transcrição do Monitor Serial ESP32
+Data: 2026-08-28
+Ambiente: Arduino Uno → ESP32
+Baud rate: 9600
+Formato: SERIAL_8N1
+
+Padrão do Transmissor:
+3 frames válidos -> 1 frame truncado -> 3 frames válidos
+
+Resultado observado no trecho (21 ciclos completos):
+- Frames válidos aceitos: 126
+- Frames truncados rejeitados: 21
+- Aceitos incorretamente observados: 0
+- Recuperações após truncamento: 21
+
+Mensagem de rejeição:
+ERRO: tamanho decodificado inválido
+
+Conclusão: Após cada rejeição, o buffer foi limpo pelo delimitador 0x00
+e os frames seguintes foram aceitos normalmente.

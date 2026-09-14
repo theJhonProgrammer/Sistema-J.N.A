@@ -1,0 +1,19 @@
+==========================================
+ AUDITORIA J.N.A - TERMUX (ALTA RESOLUCAO)
+==========================================
+
+Iteracoes totais: 1000000
+
+1. Metodo Tradicional (Div/Mod): 5322538 ns totais (5.32254 ns/chamada)
+2. Metodo J.N.A Bitwise (>>/&):  5321231 ns totais (5.32123 ns/chamada)
+3. Metodo J.N.A LUT (Array):     8738615 ns totais (8.73861 ns/chamada)
+
+--- ANALISE DE DESEMPENHO ---
+✅ O metodo J.N.A Bitwise eh IGUAL ou MAIS RAPIDO que o tradicional.
+   (Nota: Compiladores modernos ja convertem '/ 64' em '>> 6' automaticamente).
+⚠️ A LUT foi mais lenta que o bitwise puro devido ao custo de acesso a memoria.
+
+==========================================
+ RESULTADO SALVO COM SUCESSO
+==========================================
+Checksum final para evitar otimizacao: 0 | 9

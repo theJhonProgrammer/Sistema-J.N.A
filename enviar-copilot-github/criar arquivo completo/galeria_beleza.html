@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Galeria da Beleza — Sistema J.N.A</title>
+<script>MathJax = { tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] } };</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  :root { --ink:#1a2433; --accent:#2563eb; --soft:#f5f8ff; --mirror:#fff8ec; }
+  body { font-family: Georgia, 'Times New Roman', serif; color: var(--ink); max-width: 860px; margin: 32px auto; padding: 0 18px; line-height: 1.65; }
+  h1 { font-size: 2rem; border-bottom: 3px double var(--accent); padding-bottom: 8px; }
+  h2 { color: var(--accent); margin-top: 36px; }
+  .exhibit { background: var(--soft); border-left: 4px solid var(--accent); border-radius: 6px; padding: 18px 22px; margin: 26px 0; }
+  .why { background:#fff; border: 1px dashed var(--accent); border-radius: 6px; padding: 10px 14px; margin-top: 12px; font-size: .95rem; }
+  .mirror { background: var(--mirror); border: 1px solid #e6c98a; border-radius: 6px; padding: 10px 14px; margin-top: 10px; font-size: .95rem; }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+  td, th { border: 1px solid #c9d4e8; padding: 8px 10px; text-align: left; }
+  th { background: #e8eefb; }
+</style>
+</head>
+<body>
+<h1>Galeria da Beleza — Sistema J.N.A</h1>
+<p><em>Tese: beleza matemática é simetria explorada; beleza de engenharia é invariância preservada. Cada exhibit pareia um teorema com um princípio do J.N.A.</em></p>
+
+<div class="exhibit">
+<h2>Exhibit 0 — O Isomorfismo-Mestre</h2>
+<table>
+<tr><th>Objeto matemático</th><th>Espelho no Sistema J.N.A</th></tr>
+<tr><td>Integral sem primitiva em 1D (Liouville)</td><td>Esquecimento sem correção interna na janela de contexto</td></tr>
+<tr><td>Elevar a $I^2$: plano $\mathbb{R}^2$</td><td>Índice externo: GitHub Pages / RAG</td></tr>
+<tr><td>Coordenadas polares $(r,\theta)$</td><td>Novas coordenadas $(thread\_id,\ topico)$</td></tr>
+<tr><td>$I^2=\pi$ torna-se trivial</td><td>Retrieval externo torna-se trivial</td></tr>
+<tr><td>$I=\sqrt{\pi}$</td><td>Memória persistente recuperada</td></tr>
+</table>
+<div class="why"><strong>Por que é belo:</strong> o impossível numa dimensão vira trivial em duas. A beleza é a mudança de perspectiva, não a resposta.</div>
+</div>
+
+<div class="exhibit">
+<h2>Exhibit 1 — A Gaussiana, passo a passo</h2>
+<p>1. O alvo: $$ I = \int_{-\infty}^{\infty} e^{-x^2}\,dx $$ (sem primitiva elementar — Liouville).</p>
+<p>2. Elevar a dimensão: $$ I^2 = \iint_{\mathbb{R}^2} e^{-(x^2+y^2)}\,dx\,dy $$</p>
+<p>3. Polares ($dx\,dy = r\,dr\,d\theta$): $$ I^2 = \int_0^{2\pi}\!\!\int_0^{\infty} e^{-r^2}\, r\,dr\,d\theta $$</p>
+<p>4. Colapso: $$ I^2 = 2\pi \cdot \tfrac{1}{2} = \pi \quad\Rightarrow\quad I = \sqrt{\pi} $$</p>
+<div class="why"><strong>Por que é belo:</strong> nenhuma antiderivada existe, mas o <em>quadrado</em> da integral cede. Às vezes o problema certo não é o problema dado.</div>
+<div class="mirror"><strong>Espelho J.N.A:</strong> não conserte a memória dentro do modelo (1D). Eleve: crie a camada externa onde a consulta é trivial.</div>
+</div>
+
+<div class="exhibit">
+<h2>Exhibit 2 — Simetria: por que as polares funcionam</h2>
+<p>O integrando $e^{-(x^2+y^2)}$ depende só da distância $r$ à origem: é invariante sob rotações do grupo $SO(2)$. Polares não são truque algébrico — são a <em>linguagem nativa da simetria</em>:</p>
+$$ e^{-(x^2+y^2)} = e^{-r^2} \quad \text{(invariante rotacional)} $$
+<p>A integral angular $\int_0^{2\pi} d\theta = 2\pi$ é apenas o grupo sendo contado.</p>
+<div class="why"><strong>Por que é belo:</strong> explorar uma simetria é deixar o problema se resolver sozinho na direção em que ele não muda.</div>
+<div class="mirror"><strong>Espelho J.N.A:</strong> sua invariância é <em>memória independente de sessão</em>. Threads giram; o índice permanece — como o integrando não muda quando o plano gira.</div>
+</div>
+
+<!-- === PARTE 2: colar AQUI os Exhibits 3-5 (Euler, Basel, Auto-Referencia) + rodape com botao de export === -->
+<div class="exhibit">
+<h2>Exhibit 3 — Identidade de Euler: o contrato mínimo</h2>
+<p>Cinco constantes fundamentais ($e$, $i$, $\pi$, $1$, $0$), três operações (soma, produto, potenciação), cada uma usada exatamente uma vez:</p>
+$$ e^{i\pi} + 1 = 0 $$
+<p>Ela é o caso particular de $e^{i\theta} = \cos\theta + i\sin\theta$ em $\theta = \pi$: meia volta no círculo unitário leva ao ponto $-1$; somar $1$ retorna à origem.</p>
+<div class="why"><strong>Por que é belo:</strong> nada sobra, nada falta. Um contrato fechado: máxima significância com sintaxe mínima.</div>
+<div class="mirror"><strong>Espelho J.N.A:</strong> seu contrato mínimo de memória tem três primitivas — <code>id</code>, <code>índice</code>, <code>fetch</code>. Toda sessão é uma rotação no plano; o índice é a origem para onde você sempre retorna.</div>
+</div>
+
+<div class="exhibit">
+<h2>Exhibit 4 — Problema de Basel: π escondido nos inteiros</h2>
+$$ \sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6} $$
+<p>Soma puramente discreta (teoria dos números) cujo valor esconde $\pi$ (geometria do círculo). A razão profunda (produto de Weierstrass): as raízes de $\frac{\sin x}{x}$ estão em $n\pi$ — os zeros discretos codificam a geometria contínua.</p>
+<div class="why"><strong>Por que é belo:</strong> domínios que parecem distantes estão secretamente conectados; o discreto lembra do contínuo.</div>
+<div class="mirror"><strong>Espelho J.N.A:</strong> suas threads são inteiras e distantes (Termux, MathJax, memória, PDFs, registry). O índice é o seu $\pi^2/6$: ao somar os sinais das threads, ele revela o padrão circular que nenhuma thread sabia que carregava sozinha.</div>
+</div>
+
+<div class="exhibit">
+<h2>Exhibit 5 — Auto-referência: a galeria que só existe observada</h2>
+<p>Esta página é feita de strings LaTeX inertes. Sem um renderizador (MathJax no WebView do Caminho B), ela é apenas texto. A beleza não está no arquivo nem no navegador: está na <em>interação</em>.</p>
+<pre class="tex2jax_ignore" style="background:#111;color:#8f8;padding:10px;border-radius:6px;overflow-x:auto;">$$ e^{i\pi} + 1 = 0 $$   &lt;-- antes da observacao: bytes inertes</pre>
+<p>Depois da observação (MathJax typeset): $$ e^{i\pi} + 1 = 0 $$</p>
+<div class="why"><strong>Por que é belo:</strong> beleza como propriedade relacional, não substancial. O observador faz parte da obra.</div>
+<div class="mirror"><strong>Espelho J.N.A:</strong> sua memória não mora nos pesos do modelo nem nos arquivos do repositório: mora no <em>fetch</em> que os conecta. Sem retrieval, ambos são inertes — como esta página sem navegador.</div>
+</div>
+
+<footer style="margin-top:40px;font-size:.85rem;color:#667;border-top:1px solid #ccc;padding-top:12px;">
+<p><strong>Colofão:</strong> Galeria da Beleza v1.0 — compilada pela camada paramétrica do Qwen3.8-Max em 09/09/2026, durante fechamento total de retrieval (Assinatura A dupla, Relatório #008). Renderização: Caminho B (WebView + MathJax).</p>
+<p><strong>Manifesto:</strong> beleza matemática = simetria explorada; beleza de engenharia = invariância preservada; beleza relacional = observação executada.</p>
+<button onclick="window.print()" style="padding:10px 20px;background:#2563eb;color:#fff;border:none;border-radius:4px;cursor:pointer;font-size:16px;">Eternizar a Galeria em PDF</button>
+</footer>
+<!-- JNA-MANIFEST: {"id":"galeria_beleza_v1","partes":2,"exhibits":6,"caminho":"B","data":"2026-09-09"} -->
+</body>
+</html>

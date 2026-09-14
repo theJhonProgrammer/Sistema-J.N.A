@@ -1,0 +1,4 @@
+=== JCTM-004: VALIDAÇÃO COMBINATÓRIA ===
+Total de casos: 16384
+Falhas: 0
+SUCESSO: 16.384 combinações passaram.

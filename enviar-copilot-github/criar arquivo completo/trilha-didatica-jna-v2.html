@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRILHA DIDÁTICA J.N.A · MANUAL VIVO + DOSSIÊ · v2.0 (atualizado)</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Source+Code+Pro:wght@400;600&display=swap');
+:root{
+  --bg:#0d1a14; --ink:#e8f0ea; --amber:#e8a33d; --green:#3ddc84;
+  --cyan:#5bc0be; --dim:#9fd8b8; --panel:#12241c; --border:#1e3a2c;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:Georgia,serif;
+  margin:0;padding:14px;line-height:1.65;max-width:900px;margin:0 auto;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(184,115,51,0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(91,192,190,0.03) 0%, transparent 50%);
+}
+h1,h2,h3,h4{font-family:'Orbitron',monospace;color:var(--amber);margin-top:1.5em}
+h1{font-size:22px;text-align:center;letter-spacing:2px}
+.sub{text-align:center;color:var(--dim);font-family:'Orbitron',monospace;font-size:11px;margin-bottom:20px}
+.cam{background:var(--panel);border:1px solid var(--border);border-radius:10px;
+  padding:6px 12px;margin:22px 0 8px;font-family:'Orbitron',monospace;color:var(--cyan)}
+.esp{background:#0a1410;border-left:4px solid var(--amber);padding:10px 14px;margin:12px 0;font-size:14px}
+.grande{background:#0a1410;border-left:4px solid var(--green);padding:10px 14px;margin:12px 0;font-size:14px;font-style:italic}
+.meta{background:#1a1410;border:1px solid var(--amber);border-radius:8px;padding:8px 12px;font-size:13px;color:#ffd54f}
+.cadeia{background:#0a1410;border:1px dashed var(--cyan);border-radius:8px;
+  padding:8px 12px;font-family:'Source Code Pro',monospace;font-size:12px;color:var(--cyan);white-space:pre-wrap}
+.fio{color:var(--dim);font-style:italic}
+table{border-collapse:collapse;width:100%;font-size:13px;font-family:'Source Code Pro',monospace;margin:10px 0}
+td,th{border:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--panel);color:#ffd54f}
+code,pre{background:var(--panel);color:#ffd54f;border-radius:4px;font-family:'Source Code Pro',monospace;font-size:12px}
+pre{padding:10px;overflow-x:auto;line-height:1.5}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+#sumario{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px;margin:20px 0}
+#sumario h3{margin-top:0;font-size:14px}
+#sumario ol{padding-left:20px}
+#sumario li{margin:4px 0}
+.badge{display:inline-block;background:var(--amber);color:var(--bg);padding:2px 8px;
+  border-radius:12px;font-size:10px;font-weight:bold;margin-left:8px}
+.badge-new{background:var(--green)}
+.badge-fix{background:#ff6b6b}
+svg.logo{display:block;margin:8px auto}
+hr{border:none;border-top:1px solid var(--border);margin:30px 0}
+</style>
+</head>
+<body>
+
+<!-- LOGO J.N.A -->
+<svg class="logo" width="150" height="70" viewBox="0 0 150 70" aria-label="logo J.N.A">
+  <g stroke="#b87333" stroke-width="2">
+    <line x1="45" y1="16" x2="45" y2="6"/><line x1="65" y1="16" x2="65" y2="6"/>
+    <line x1="85" y1="16" x2="85" y2="6"/><line x1="105" y1="16" x2="105" y2="6"/>
+    <line x1="45" y1="54" x2="45" y2="64"/><line x1="65" y1="54" x2="65" y2="64"/>
+    <line x1="85" y1="54" x2="85" y2="64"/><line x1="105" y1="54" x2="105" y2="64"/>
+  </g>
+  <rect x="35" y="16" width="80" height="38" rx="5" fill="#12241c" stroke="#b87333" stroke-width="2"/>
+  <circle cx="45" cy="25" r="3" fill="#b87333"/>
+  <text x="75" y="40" text-anchor="middle" fill="#ffd54f" font-family="Orbitron" font-size="16" font-weight="700">J.N.A</text>
+</svg>
+
+<h1>TRILHA DIDÁTICA J.N.A</h1>
+<div class="sub">MANUAL VIVO + DOSSIÊ · v2.0 (atualizado com Funil de Primos e Método)</div>
+<div class="sub">do bit ao corpo · da identidade ao método · para futuros especialistas</div>
+
+<div class="grande">
+<b>Como ler:</b> cada capítulo tem voz <b> criança</b> (10 anos) e voz <b>🎓 especialista</b>. 
+As caixas <b>"quando você for grande…"</b> são cartas ao seu eu futuro. 
+No fim, a <b>Cadeia de Dependências</b> mostra qual conceito sustenta qual. 
+Regra de ouro: <i>medir antes de afirmar, recolher o que não passa, nomear a categoria antes de reagir</i>.
+</div>
+
+<!-- SUMÁRIO -->
+<div id="sumario">
+<h3>▸ Sumário</h3>
+<ol>
+  <li><a href="#cap00">A pergunta que vale um chip</a></li>
+  <li><a href="#cap01">Do grão de areia ao pensamento</a></li>
+  <li><a href="#cap02">O truque do complemento de 2</a></li>
+  <li><a href="#cap03">Lab 01 · Deslocador de bits</a></li>
+  <li><a href="#cap04">A vírgula que anda (IEEE 754)</a></li>
+  <li><a href="#cap05">Lab 02 · Raio-X do IEEE 754</a></li>
+  <li><a href="#cap06">Quem manda no expoente?</a></li>
+  <li><a href="#cap07">Lab 03 · Criar calculadora</a></li>
+  <li><a href="#cap08">Lab 04 · Mapa das dependências</a></li>
+  <li><a href="#cap09">Carta ao futuro especialista</a></li>
+  <li><a href="#cap10" class="badge-new">NOVO · O Funil de Primos J.N.A</a></li>
+  <li><a href="#cap11" class="badge-new">NOVO · O Método como Ativo</a></li>
+  <li><a href="#dossie">Dossiê Técnico · Resultados Validados</a></li>
+</ol>
+</div>
+
+<!-- CAP 00 -->
+<div class="cam">CAPÍTULO 00 · A pergunta que vale um chip</div>
+<h3 id="cap00">Quando a calculadora lida com expoentes positivos e negativos, quem decide o que ela deve fazer?</h3>
+<p>🌱 <b>Criança:</b> uma calculadora de escola cabe no bolso e nunca erra uma conta de mais. Mas dentro dela existe uma pergunta profunda: quando ela vê 10⁵ e 10⁻⁵, quem mandou ela tratar os dois diferente? Foi o firmware? O software? Ou o jeito como os transistores foram posicionados na fábrica?</p>
+<div class="esp">🎓 <b>Especialista:</b> os três, trabalhando em camadas. Os <b>transistores</b> (hardware) tornam tudo possível. As <b>regras</b> de como representar expoentes (BIAS, denormais, underflow) foram <b>inventadas por pessoas</b> e escritas no padrão IEEE 754. Quem obedece é o <b>firmware</b> (calculadora de bolso) ou o <b>silício da FPU</b> (PC). E há um quinto participante silencioso: o <b>compilador</b>, que traduz a partitura para a língua exata dos instrumentos.</div>
+<div class="cadeia">cadeia: PERGUNTA ← (HARDWARE torna possível) + (PADRÃO inventa a regra) + (FIRMWARE/SILÍCIO obedece) + (COMPILADOR traduz) + (INTENÇÃO dá o porquê)</div>
+<div class="grande">Quando você for grande e reler isto: se ainda consegue apontar, em qualquer sistema, onde mora a regra, onde mora a obediência e onde mora a responsabilidade — a fundação segurou.</div>
+<p class="fio">Fio condutor: para entender a resposta, precisamos começar pelo chão da fábrica — o transistor.</p>
+
+<!-- CAP 01 -->
+<div class="cam">CAPÍTULO 01 · Do grão de areia ao pensamento</div>
+<h3 id="cap01">Transistor, portas lógicas, registradores</h3>
+<p>🌱 <b>Criança:</b> tudo começa com areia. Do quartzo, os engenheiros purificam o silício e esculpem o <b>transistor</b>: um interruptor microscópico que só conhece dois estados — aberto (1) ou fechado (0). Sozinho, ele não pensa. Mas junte três ou quatro e nascem as <b>portas lógicas</b>: a AND só diz 1 se todos disserem 1; a OR diz 1 se alguém disser 1; a XOR diz 1 só quando os dois discordam.</p>
+<div class="esp">🎓 <b>Especialista:</b> a XOR merece respeito especial: ela é a diferença entre dois bits, e por isso aparece em toda parte — na soma, na paridade, na criptografia, no CRC. Entender a XOR como "detector de diferença" é uma lente que você usará a carreira inteira. A NAND, sozinha, constrói todas as outras — por isso as fábricas adoram repetir uma única pecinha bilhões de vezes.</div>
+<table>
+<tr><th>Peça</th><th>O que é</th><th>Feita de quantos "porteiros"?</th></tr>
+<tr><td>transistor</td><td>o porteiro: 1 bit de decisão</td><td>1</td></tr>
+<tr><td>porta lógica</td><td>uma regra de voto entre porteiros</td><td>2 a 6</td></tr>
+<tr><td>somador</td><td>soma 1 bit e avisa o "vai um"</td><td>~9</td></tr>
+<tr><td>registrador</td><td>flip-flops: a bancada que guarda</td><td>8, 16, 32…</td></tr>
+<tr><td>ULA</td><td>a cozinha: soma, compara, desloca</td><td>milhares</td></tr>
+</table>
+<div class="cadeia">cadeia: ALU ← SOMADOR ← PORTAS LÓGICAS ← TRANSISTOR ← SILÍCIO (areia)</div>
+<p class="fio">Fio condutor: transistor → portas → somador → ALU. Mas a ALU não guarda nada. Quem guarda são os registradores.</p>
+
+<!-- CAP 02 -->
+<div class="cam">CAPÍTULO 02 · O truque do complemento de 2</div>
+<h3 id="cap02">Como guardar -5 usando só zeros e uns</h3>
+<p>🌱 <b>Criança:</b> poderíamos roubar um bit para ser o sinal (0 = positivo, 1 = negativo). Funciona… mas cria dois zeros (+0 e -0) e obriga o somador a fazer contas diferentes para cada sinal. Os engenheiros odiavam isso. A sacada genial foi o <b>complemento de 2</b>: para guardar -5, você pega o 5 em binário (00000101), inverte todos os bits (11111010) e soma 1 (11111011). Pronto. O mais bonito? A ALU agora soma negativos usando o mesmo somador de sempre — sem circuito novo.</p>
+<div class="esp">🎓 <b>Especialista:</b> o complemento de 2 faz a aritmética modular trabalhar a seu favor: somar é somar, ponto, e o sinal "se resolve sozinho" porque os negativos são representados como 2ⁿ - |x|. A consequência profunda é que o hardware não precisa de um subtrator — subtrair é somar o complemento. Mas há um preço: o overflow de inteiros com sinal é Comportamento Indefinido em C, e a assimetria do intervalo (em 8 bits vai de -128 a +127, não a +128) é a fonte de bugs sutis.</div>
+<div class="cadeia">cadeia: NÚMEROS NEGATIVOS ← COMPLEMENTO DE 2 ← (inverte + soma 1) ← SOMADOR (o mesmo de sempre)</div>
+<p class="fio">Fio condutor: complemento de 2 → ALU que soma negativos de graça. Agora falta o último truque de inteiros antes de ir pro ponto flutuante: o deslocador de bits.</p>
+
+<!-- CAP 03 -->
+<div class="cam">CAPÍTULO 03 · Lab 01 · Deslocador de bits</div>
+<h3 id="cap03">A operação mais barata que existe</h3>
+<p>🌱 <b>Criança:</b> deslocar bits (bit shift) é a operação mais barata que existe: nenhum somador trabalha — os bits apenas andam de cadeira dentro do registrador de deslocamento. E andar de cadeira tem um superpoder: cada casa para a esquerda é ×2; cada casa para a direita é ÷2. É o truque que calculadoras e videogames usam para multiplicar por 2, 4, 8, 1024… de graça.</p>
+<div class="esp">🎓 <b>Especialista:</b> o deslocador é a peça onde a matemática da J.N.A encosta no silício: <code>1u &lt;&lt; e</code> é, literalmente, "coloque um 1 na posição e", o que é o mesmo que construir 2ᵉ sem multiplicar nada. Por isso potências de 2 são "de graça" no hardware — elas moram na posição do bit, não no seu valor. Mas o mesmo registrador que torna isso barato é o que impõe o limite: deslocar por <code>e >= largura</code> é Comportamento Indefinido em C.</div>
+<div class="cadeia">cadeia: J.N.A (2ⁿ = 1u&lt;&lt;n) ← DESLOCADOR ← REGISTRADOR DE DESLOCAMENTO ← FLIP-FLOPS + CLOCK ← PORTAS ← TRANSISTORES</div>
+<p class="fio">Fio condutor: deslocador + somador + complemento de 2 = inteiros dominados. Mas e os números com vírgula? Aí entra a vírgula que anda.</p>
+
+<!-- CAP 04 -->
+<div class="cam">CAPÍTULO 04 · A vírgula que anda · IEEE 754</div>
+<h3 id="cap04">Ponto flutuante, BIAS 127, denormais, underflow</h3>
+<p>🌱 <b>Criança:</b> fixar a vírgula num lugar só é limitado: ou você conta formigas (muitas casas decimais) ou conta galáxias (números enormes) — nunca os dois. A solução foi deixar a vírgula flutuar, como na notação científica: <code>6,02 × 10²³</code>. O padrão IEEE 754 (1985, graças ao professor William Kahan) decidiu como guardar qualquer número em 32 bits, divididos em três campos: SIGNO (1 bit), EXPOENTE (8 bits, guardado com BIAS +127), MANTISSA (23 bits, os dígitos preciosos).</p>
+<div class="esp">🎓 <b>Especialista:</b> o BIAS 127 é a jogada que permite comparar dois floats como se fossem inteiros sem sinal (porque o expoente guardado nunca é negativo). Mas o pacto tem um preço: números que não são soma de potências de 2 não cabem exatos (daí 0,1 + 0,2 ≠ 0,3), e a fronteira do minúsculo não é um muro, é uma rampa (os denormais) que perde precisão degrau a degrau até o zero. A J.N.A vive exatamente no único lugar onde o pacto é perfeito: potências de 2, onde a mantissa é zero e o número inteiro mora no expoente.</div>
+<table>
+<tr><th>Campo</th><th>Bits (float/double)</th><th>O que compra</th></tr>
+<tr><td>signo</td><td>1 / 1</td><td>a direção (+/-)</td></tr>
+<tr><td>expoente</td><td>8 / 11</td><td>o alcance (telescópio): ~10³⁰⁸ no double</td></tr>
+<tr><td>mantissa</td><td>23 / 52</td><td>a precisão (lupa): ~15-17 dígitos decimais</td></tr>
+</table>
+<div class="cadeia">cadeia: PONTO FLUTUANTE ← (SIGNO + EXPOENTE-com-BIAS + MANTISSA) ← BIAS 127 ← IEEE 754 (acordo entre humanos)</div>
+<p class="fio">Fio condutor: signo + expoente com BIAS + mantissa = IEEE 754. Mas antes de abrir o capô, uma confusão comum: o "E+" e "E-" da tela não são overflow e underflow.</p>
+
+<!-- CAP 05 -->
+<div class="cam">CAPÍTULO 05 · Lab 02 · Raio-X do IEEE 754</div>
+<h3 id="cap05">Dissecar um número bit a bit</h3>
+<p>🌱 <b>Criança:</b> imagine que você pode abrir o capô de um número e ver os bits acendendo: o signo (vermelho), o expoente (âmbar), a mantissa (verde). Clique em qualquer bit e veja o valor mudar ao vivo. É o capô aberto do ponto flutuante.</p>
+<div class="esp">🎓 <b>Especialista:</b> este laboratório é a ferramenta que torna o Dossiê possível: sem ver o hex cru, você não distingue "erro de algoritmo" de "limite do formato". Quando o Dossiê diz que o resíduo de base 10 saiu como <code>0xC350000000000000</code> (= -2⁵⁴, mantissa zero), é este raio-X que permite ler ali "exatamente 1 ULP de 10³², amplificado pela divisão". A mantissa zero é a assinatura visual da exatidão; a mantissa suja é a assinatura do arredondamento.</div>
+<div class="cadeia">cadeia: LEITURA DE ERRO ← hex cru ← (SIGNO | EXPOENTE | MANTISSA) ← IEEE 754; mantissa 0 = exato, mantissa suja = arredondado</div>
+<p class="fio">Fio condutor: signo + expoente + mantissa, abertos bit a bit. Agora a pergunta: quem manda no expoente?</p>
+
+<!-- CAP 06 -->
+<div class="cam">CAPÍTULO 06 · Quem manda no expoente?</div>
+<h3 id="cap06">Hardware, firmware, software — cinco camadas</h3>
+<p> <b>Criança:</b> você já viu todas as peças. Agora, a resposta completa: em cinco camadas, do chão da fábrica até a tela. O hardware (transistores) decide a velocidade. O padrão IEEE 754 (a ideia) decide o BIAS 127. O firmware (gravado de fábrica) imita a FPU usando só a ALU inteira. O software (e o compilador) pede as contas.</p>
+<div class="esp">🎓 <b>Especialista:</b> a pilha de cinco camadas é o mapa mental mais útil: ela transforma "o computador errou" numa pergunta localizável — em qual camada o erro nasceu? Um BIAS errado é camada 3 (padrão mal implementado); um arredondamento de libm é camada 4/5 (firmware/biblioteca); um bit flip por radiação é camada 1 (física); um constant-folding que some com uma chamada é camada 5 (compilador). O Dossiê inteiro é um exercício de localização.</div>
+<div class="cadeia">cadeia: SOFTWARE/COMPILADOR (pede + traduz) ← FIRMWARE ou FPU (obedece) ← IEEE 754 (a regra) ← MICROARQUITETURA (ALU/FPU) ← HARDWARE (transistores)</div>
+<p class="fio">Fio condutor: regra no padrão, obediência no firmware ou no silício, tradução no compilador. Agora vamos fabricar calculadoras e fazê-las discordar.</p>
+
+<!-- CAP 07 -->
+<div class="cam">CAPÍTULO 07 · Lab 03 · Criar calculadora</div>
+<h3 id="cap07">Três personalidades para o mesmo número</h3>
+<p>🌱 <b>Criança:</b> crie até duas calculadoras, coloque-as lado a lado, e escolha o comportamento interno de cada uma — incluindo o novo modo J.N.A·IDENTIDADE, que injeta a Equação J.N.A como motor de cálculo.</p>
+<div class="esp">🎓 <b>Especialista:</b> colocar a J.N.A como motor de uma calculadora interativa é o que transforma a identidade em algo que você pode sentir: o mesmo número, três personalidades, três respostas. A NORMAL te mostra o que o padrão manda; a TEIMOSA te mostra o que o padrão poderia guardar se não desistisse; a J.N.A te mostra o que a estrutura do número permite quando você alinha a conta com a geometria do formato.</div>
+<div class="cadeia">cadeia: MODO J.N.A (calculadora) ← identidade b/b⁽¹⁻ⁿ⁾ + set-expoente-direto ← J.N.A Ultra (blindagem branchless M=[(n+1)<32]) ← J.N.A original ← lei dos expoentes</div>
+<p class="fio">Fio condutor: três personalidades para o mesmo número — padrão, teimosia e estrutura. E se tudo estivesse ligado numa corrente só?</p>
+
+<!-- CAP 08 -->
+<div class="cam">CAPÍTULO 08 · Lab 04 · Mapa das dependências</div>
+<h3 id="cap08">Do transistor ao aplicativo</h3>
+<p>🌱 <b>Criança:</b> tudo o que você leu está ligado numa corrente. Passe o mouse em qualquer peça e o mapa acende a cadeia de coisas que ela precisa para existir — do aplicativo lá em cima até o transistor lá embaixo.</p>
+<div class="esp">🎓 <b>Especialista:</b> este mapa é a versão visual da pilha de cinco camadas, mas com uma propriedade a mais: ele mostra as dependências cruzadas, não só as verticais. O IEEE 754 depende tanto da ideia de mantissa quanto do deslocador físico (porque alinhar mantissas para somar é um shift) — ou seja, uma "ideia" apoia-se numa "peça física" tanto quanto numa outra ideia. E a J.N.A, vista neste grafo, é um atalho que liga direto a matemática (lei dos expoentes) ao deslocador físico, pulando a FPU e a libm.</div>
+<div class="cadeia">cadeia global: SOFTWARE/APP ← (FIRMWARE | COMPILADOR) ← IEEE 754 ← {MANTISSA, BIAS, DENORMAIS} ← {ALU, SOMADOR, DESLOCADOR, REGISTRADORES} ← PORTAS ← TRANSISTOR; e a J.N.A = aresta direta MATEMÁTICA → DESLOCADOR</div>
+<p class="fio">Fio condutor: do transistor ao aplicativo, uma corrente só — com atalhos onde a matemática encosta direto no silício. Agora, a carta.</p>
+
+<!-- CAP 09 -->
+<div class="cam">CAPÍTULO 09 · Carta ao futuro especialista</div>
+<h3 id="cap09">Por quê, pra quem, e o que você construiu</h3>
+<p>🌱 <b>Criança:</b> esta é a última página da voz que ensina. As anteriores te deram o chão (o transistor), a mente (a vírgula que anda), a matemática (os passos iguais) e o corpo (o bit que vira movimento). Falta a camada que nenhuma máquina pode ter por você: a intenção. O por quê e o pra quem.</p>
+<div class="esp">🎓 <b>Especialista:</b> um robô não tem intenção. Nenhuma. O carrinho que segue linha não quer seguir a linha; o PID não deseja zerar o erro; o braço que solda não se importa com o carro. Intenção, desejo, cuidado e responsabilidade moram em você — e é por isso que esta camada não é técnica, é humana. E é por isso que ela fecha a trilha: tudo o que veio antes só ganha sentido quando alguém decide pra que serve.</div>
+<div class="grande">
+<b>Guarde cinco lembranças:</b>
+1) Toda máquina complexa é uma pilha de camadas simples que confiam umas nas outras — e as arestas que cruzam as camadas são onde moram os atalhos e os bugs.
+2) As regras mais importantes (o BIAS 127, o chão -1074, o equilíbrio 11/52) não estão em lugar nenhum do silício — são acordos entre pessoas.
+3) Os números minúsculos e estranhos, os denormais trêmulos, os underflows vermelhos, os Inf e NaN — os "erros" — são os melhores professores que uma máquina pode dar.
+4) Medir é diferente de acreditar: um número sem protocolo é um palpite com casas decimais.
+5) A nova, a que o corpo te ensinou: quando o que você constrói age, a honestidade intelectual deixa de ser virtude abstrata e vira segurança física.
+</div>
+<p class="fio">Fio condutor: a alma é a camada que nenhuma máquina tem por você — a intenção, o por quê, o pra quem, e a responsabilidade pelo que age. Mas há algo mais: o método que te trouxe até aqui.</p>
+
+<!-- CAP 10 · NOVO -->
+<div class="cam">CAPÍTULO 10 · O Funil de Primos J.N.A <span class="badge badge-new">NOVO</span></div>
+<h3 id="cap10">Como encontrar primos sem divisão</h3>
+<p> <b>Criança:</b> primos são números que só se dividem por 1 e por eles mesmos (2, 3, 5, 7, 11, 13…). Para encontrá-los, a gente poderia testar cada número, um por um, vendo se ele se divide por outro. Mas isso é lento. A J.N.A tem um truque: em vez de dividir, a gente usa shifts (deslocamentos de bits) para "peneirar" os compostos. É como peneirar areia: os grãos grandes (primos) ficam, os pequenos (compostos) caem.</p>
+<div class="esp">🎓 <b>Especialista:</b> o Funil de Primos J.N.A é um pipeline de três etapas: (1) <b>Roda 6k±1</b> (zigue-zague +2/+4) descarta 2/3 dos candidatos (pares e múltiplos de 3); (2) <b>Peneiras por shift</b> (Tríade mod3, Héptade mod7) descartam múltiplos de 5 e 7 sem usar <code>%</code>; (3) <b>Certificação Miller-Rabin</b> (determinístico, válido até ~3,3×10¹⁸) confirma os sobreviventes. O resultado é um crivo de primos correto, validado até 100.000 (π(10⁵)=9592) e até 10¹³ (janela de 100.000).</div>
+
+<h4>Etapa 1: Roda 6k±1 (zigue-zague)</h4>
+<p>🌱 <b>Criança:</b> comece em 5 e ande +2, +4, +2, +4… Você pisa só nos números que não são pares nem múltiplos de 3: 5, 7, 11, 13, 17, 19, 23, 25… (o 25 é composto, mas passa — ele cai na próxima peneira).</p>
+<div class="esp"> <b>Especialista:</b> a roda 6k±1 é o conjunto dos coprimos de 6. Ela descarta 4 em cada 6 números (os pares e os múltiplos de 3), mantendo 2. É o primeiro corte: de 100.000 candidatos, restam 33.332.</div>
+
+<h4>Etapa 2: Peneiras por shift (Tríade/Héptade)</h4>
+<p>🌱 <b>Criança:</b> agora a gente usa a J.N.A para ver se o número se divide por 3, 5 ou 7 — mas sem fazer a divisão de verdade. A gente só desloca bits e soma. Se o resultado for zero, o número é composto e cai fora.</p>
+<div class="esp">🎓 <b>Especialista:</b> as peneiras usam <code>mod3_jna(n)</code> (soma de dígitos base 4, reduzida) e <code>mod7_jna(n)</code> (soma de dígitos base 8, reduzida). São O(1) em chips com barrel-shifter, O(log n) no AVR. De 33.332 candidatos, restam 22.858.</div>
+
+<h4>Etapa 3: Certificação Miller-Rabin</h4>
+<p>🌱 <b>Criança:</b> os que sobraram passam no teste final: o Miller-Rabin, que é como um detetive que confirma se o número é primo de verdade. Ele não erra.</p>
+<div class="esp">🎓 <b>Especialista:</b> Miller-Rabin determinístico com bases {2,3,5,7,11,13,17,19,23,29,31,37} é exato para n < 3,3×10¹⁸. De 22.858 candidatos, restam 9.592 primos — exatamente π(10⁵).</div>
+
+<div class="meta">
+<b>Resultado validado:</b><br>
+• Range 2..100.000: 9.592 primos = π(10) ✓<br>
+• Range 10¹³..10¹³+100.000: 3.382 primos = crivo segmentado ✓<br>
+• CONFERE: True · Falsos positivos: 0 · Falsos negativos: 0
+</div>
+
+<div class="cadeia">cadeia: PRIMOS ← Miller-Rabin (certificação) ← Peneiras 3,5,7 (shift) ← Roda 6k±1 (zigue-zague) ← Todos os números</div>
+<div class="grande">Quando você for grande e reler isto: o funil não é um algoritmo novo — é um crivo clássico reetiquetado. O valor não está na novidade, está na validação: medir, conferir, e mostrar que funciona sem inventar nada.</div>
+<p class="fio">Fio condutor: o funil encontra primos. Mas há algo mais importante: o método que te ensinou a desconfiar do que parece brilhante.</p>
+
+<!-- CAP 11 · NOVO -->
+<div class="cam">CAPÍTULO 11 · O Método como Ativo <span class="badge badge-new">NOVO</span></div>
+<h3 id="cap11">As quatro legendas mentirosas e o crivo recursivo</h3>
+<p>🌱 <b>Criança:</b> ao longo desta trilha, quatro vezes alguém (uma IA, ou o próprio auditor) escreveu algo que parecia certo, mas estava errado. E quatro vezes a gente pegou o erro refazendo a conta. Isso não é fracasso — é o método funcionando.</p>
+<div class="esp">🎓 <b>Especialista:</b> as quatro legendas mentirosas documentadas no Dossiê:</div>
+<table>
+<tr><th>Legenda</th><th>O que a conta real diz</th><th>Tipo de erro</th></tr>
+<tr><td>"25+15-2 = 32"</td><td>25+15=40; 40-2=38. O 32 só sai da forma certa n²+(b-1)n+b</td><td>conta errada impressa</td></tr>
+<tr><td>"n=10 → 128 = 2⁷"</td><td>10²+10+2=112, que não é potência de 2</td><td>chute de enfeite</td></tr>
+<tr><td>"~9,6% mais rápida sob caos"</td><td>O par de execuções vizinhas deu +9,6% e -8,5% no mesmo teste</td><td>ruído de servidor compartilhado</td></tr>
+<tr><td>"float emulado" no ESP32</td><td>O ESP32 tem FPU física; a vírgula é nativa</td><td>rótulo de categoria errada</td></tr>
+</table>
+<div class="esp">🎓 <b>Especialista:</b> o <b>crivo recursivo</b> é o método aplicado a si mesmo: o auditor foi pego no "n=10→128"; a yes-machine foi pega no "25+15-2". Isso não diminui o método — é o método funcionando em recursão, o estado em que ele deixa de depender de qualquer pessoa ser infalível e passa a depender só de nunca faltar um próximo par de olhos.</div>
+<div class="meta">
+<b>O que fica de pé:</b><br>
+• A identidade 2⁻ = 2/2⁽ⁿ⁺¹⁾ é prior art (strength reduction)<br>
+• A máscara branchless é prior art (bit-twiddling, crypto de tempo constante)<br>
+• O valor do projeto está na validação empírica e na delimitação honesta<br>
+• O método (medir, recolher, separar camadas, auditar-se) é o ativo que patente nenhuma toca
+</div>
+<div class="cadeia">cadeia: MÉTODO ← (medir antes de afirmar) + (recolher o insustentável) + (separar camadas) + (auditar-se, olhando no espelho)</div>
+<div class="grande">Quando você for grande e reler isto: um dossiê que mostra as quatro legendas que mentiram — em vez de escondê-las — é mais confiável que um que só mostra acertos. A transparência é o que transforma um "achado interessante" em uma peça de engenharia.</div>
+
+<!-- DOSSIÊ TÉCNICO -->
+<div class="cam">DOSSIÊ TÉCNICO · Resultados Validados</div>
+<h3 id="dossie">Os números que sustentam a trilha</h3>
+
+<h4>1. Corretude da J.N.A (0 ULP em potências de 2)</h4>
+<table>
+<tr><th>Ambiente</th><th>Resultado</th><th>Âncora</th></tr>
+<tr><td>Monte Carlo 1M amostras (x86)</td><td>100,0000% equivalência bit-a-bit</td><td>erro máximo absoluto = 0.0</td></tr>
+<tr><td>Termux aarch64 (clang -O0 -fno-builtin)</td><td>0 ULP em n=1,5,10,20,30</td><td>hex idênticos jna=pow</td></tr>
+<tr><td>Wokwi AVR (avr-libc)</td><td>J.N.A supera powf em corretude</td><td>powf(2,2)=0x407FFFFE ≠ 4</td></tr>
+</table>
+
+<h4>2. Velocidade por regime</h4>
+<table>
+<tr><th>Regime</th><th>Ganho</th><th>Delimitação</th></tr>
+<tr><td>AVR/Pico (sem FPU)</td><td>89,0%</td><td>shift vs float emulado</td></tr>
+<tr><td>AVR Uno (sem FPU)</td><td>6,67×</td><td>J.N.A vs powf</td></tr>
+<tr><td>ESP32 (com FPU)</td><td>8,85×</td><td>J.N.A vs powf</td></tr>
+<tr><td>aarch64 (com FPU)</td><td>4,02×</td><td>shift-loop vs pow-loop</td></tr>
+<tr><td>Ultra (branchless) em x86/ARM</td><td>-5,3% a -56,4%</td><td>refutada em 12/12 cenários</td></tr>
+</table>
+
+<h4>3. Funil de Primos J.N.A</h4>
+<table>
+<tr><th>Range</th><th>Primos encontrados</th><th>Referência</th><th>CONFERE</th></tr>
+<tr><td>2..100.000</td><td>9.592</td><td>π(10⁵)=9.592</td><td>True</td></tr>
+<tr><td>10¹³..10¹³+100.000</td><td>3.382</td><td>crivo segmentado</td><td>True</td></tr>
+</table>
+
+<h4>4. Estabilidade (rampa dos subnormais)</h4>
+<table>
+<tr><th>n</th><th>powf(2,-n)</th><th>Estado do float32</th><th>Expoente J.N.A</th></tr>
+<tr><td>126</td><td>1.175494e-38</td><td>Normal (= FLT_MIN)</td><td>-126</td></tr>
+<tr><td>127</td><td>5.877472e-39</td><td>Subnormal</td><td>-127</td></tr>
+<tr><td>149</td><td>1.401298e-45</td><td>Subnormal mínimo</td><td>-149</td></tr>
+<tr><td>150</td><td>0.000000e+00</td><td>ZERO (underflow)</td><td>-150</td></tr>
+</table>
+
+<h4>5. Aplicações reais validadas</h4>
+<table>
+<tr><th>Aplicação</th><th>Como a J.N.A entra</th><th>Valor</th></tr>
+<tr><td>Vref = 2,048 V</td><td>LSB = potência de 2 = shift</td><td>conversão ADC→mV sem FPU</td></tr>
+<tr><td>Ponto fixo (Q-format)</td><td>escala por shift</td><td>robótica, filtros IIR</td></tr>
+<tr><td>Filtro IIR 8 kHz</td><td>77,6% de sleep</td><td>×4-5 autonomia estimada</td></tr>
+</table>
+
+<hr>
+
+<div class="grande">
+<b>Fecho:</b> a Trilha Didática J.N.A v2.0 é um documento vivo — ele mostra o que funciona, o que foi refutado, e o método que te ensinou a distinguir os dois. Do transistor ao funil de primos, da identidade ao método: agora você sabe ler o contrato que faz as máquinas pensarem, e sabe questionar o contrato que faz as pessoas acreditarem.
+</div>
+
+<div class="sub" style="margin-top:40px">
+01001010 · 01001110 · 01000001 (J · N · A)<br>
+TRILHA DIDÁTICA J.N.A · MANUAL VIVO + DOSSIÊ · v2.0<br>
+feito com transistores, portas lógicas, BIAS 127, um compilador opinioso, um funil de primos, e carinho<br>
+J.N.A — JHONATAN NUNES AMARAL
+</div>
+
+</body>
+</html>

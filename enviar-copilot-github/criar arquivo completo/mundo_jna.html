@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mundo Procedural com Geometria Modulada J.N.A</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: linear-gradient(135deg, #1a2f1a 0%, #0a1f0a 100%);
+      color: #e8f0ea;
+      font-family: 'Courier New', monospace;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container { max-width: 800px; width: 100%; }
+    h1 { color: #ffd54f; font-size: 20px; margin-bottom: 5px; text-align: center; }
+    .subtitle { color: #5bc0be; font-size: 12px; margin-bottom: 20px; text-align: center; }
+    
+    .card {
+      background: rgba(13, 26, 20, 0.95);
+      border: 1px solid #1e3a2c;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    }
+    
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    
+    .control-group label {
+      font-size: 11px;
+      color: #5bc0be;
+    }
+    
+    input[type="number"], input[type="range"] {
+      background: #060d09;
+      border: 1px solid #1e3a2c;
+      color: #e8f0ea;
+      padding: 6px 10px;
+      border-radius: 5px;
+      font-family: monospace;
+      font-size: 12px;
+      width: 100px;
+    }
+    
+    button {
+      background: #3ddc84;
+      color: #0a0f0d;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 5px;
+      font-family: monospace;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 12px;
+      transition: 0.2s;
+    }
+    
+    button:hover { background: #5bc0be; }
+    button:active { background: #ffd54f; }
+    
+    .toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 10px;
+    }
+    
+    .toggle-btn {
+      background: #1e3a2c;
+      color: #e8f0ea;
+      padding: 6px 12px;
+      border-radius: 5px;
+      font-size: 11px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: 0.2s;
+    }
+    
+    .toggle-btn.active {
+      background: #3ddc84;
+      color: #0a0f0d;
+      border-color: #ffd54f;
+    }
+    
+    canvas {
+      background: #060d09;
+      border: 2px solid #3ddc84;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 600px;
+      height: 600px;
+      cursor: crosshair;
+    }
+    
+    .info {
+      font-size: 11px;
+      line-height: 1.6;
+      color: #5bc0be;
+    }
+    
+    .info strong { color: #ffd54f; }
+    
+    .info .jna { color: #3ddc84; font-weight: bold; }
+    .info .prior { color: #74b9ff; }
+    
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 10px;
+      font-size: 10px;
+    }
+    
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    
+    .legend-color {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+    }
+    
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    
+    .stat-box {
+      background: rgba(6, 13, 9, 0.8);
+      border: 1px solid #12241c;
+      padding: 8px;
+      border-radius: 5px;
+      font-size: 10px;
+      text-align: center;
+    }
+    
+    .stat-box span {
+      color: #ffd54f;
+      font-weight: bold;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🌳 Mundo Procedural com Geometria Modulada J.N.A</h1>
+    <div class="subtitle">Árvores hexagonais (div3) + Flores fractais (s4) + Pedras facetadas (base-4)</div>
+
+    <div class="card">
+      <div class="controls">
+        <div class="control-group">
+          <label>Seed:</label>
+          <input type="number" id="seedInput" value="1337">
+        </div>
+        
+        <div class="control-group">
+          <label>Zoom: <span id="zoomVal">1.0</span>x</label>
+          <input type="range" id="zoomSlider" min="0.5" max="3" step="0.1" value="1">
+        </div>
+        
+        <button id="regenBtn">🔄 Regenerar</button>
+      </div>
+      
+      <div class="toggles">
+        <div class="toggle-btn active" data-layer="terrain">🏔️ Terreno</div>
+        <div class="toggle-btn active" data-layer="trees">🌳 Árvores J.N.A</div>
+        <div class="toggle-btn active" data-layer="flowers">🌸 Flores J.N.A</div>
+        <div class="toggle-btn active" data-layer="rocks">🪨 Pedras J.N.A</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <canvas id="cvMap"></canvas>
+      
+      <div class="legend">
+        <div class="legend-item"><div class="legend-color" style="background:#1b4965"></div>Água</div>
+        <div class="legend-item"><div class="legend-color" style="background:#3ddc84"></div>Grama</div>
+        <div class="legend-item"><div class="legend-color" style="background:#2d6a4f"></div>Floresta</div>
+        <div class="legend-item"><div class="legend-color" style="background:#6c757d"></div>Montanha</div>
+        <div class="legend-item"><div class="legend-color" style="background:#2d5016"></div>Árvores (J.N.A)</div>
+        <div class="legend-item"><div class="legend-color" style="background:#e84393"></div>Flores (J.N.A)</div>
+        <div class="legend-item"><div class="legend-color" style="background:#6c757d"></div>Pedras (J.N.A)</div>
+      </div>
+      
+      <div class="stats">
+        <div class="stat-box">Árvores: <span id="statTrees">0</span></div>
+        <div class="stat-box">Flores: <span id="statFlowers">0</span></div>
+        <div class="stat-box">Pedras: <span id="statRocks">0</span></div>
+        <div class="stat-box">Tempo: <span id="statTime">0</span>ms</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="info">
+        <strong>🧮 Geometria Modulada J.N.A (genuína, não só hash):</strong>
+        
+        <p><strong class="jna">1. Árvores Hexagonais (div3):</strong> 
+        Posicionadas onde <code>(div3(x) + div3(y)) % 3 == 0</code> (padrão determinístico ~33% das células). 
+        Galhos crescem em ângulos de 60° (360°/6), criando simetria hexagonal. 
+        Profundidade fractal = <code>s4(posição) % 4</code> (1-4 níveis de ramificação).</p>
+        
+        <p><strong class="jna">2. Flores Fractais (s4):</strong> 
+        Número de pétalas = <code>s4(posição) % 4 + 4</code> (4-7 pétalas determinísticas). 
+        Ramificação fractal com profundidade = <code>s4(posição) % 3</code>. 
+        Cada pétala é um sub-fractal recursivo.</p>
+        
+        <p><strong class="jna">3. Pedras Facetadas (base-4):</strong> 
+        Número de lados = <code>s4(posição) % 4 + 3</code> (3-6 lados). 
+        Geometria poligonal determinística, não circular.</p>
+        
+        <p><strong class="prior">Terreno base (prior art):</strong> 
+        Value noise fractal com interpolação bilinear (técnica clássica de Perlin/Simplex). 
+        O hash usa <code>s4(x·A + y·B + seed)</code> como gerador determinístico stateless.</p>
+        
+        <p><strong>Propriedade chave:</strong> 
+        Mesma seed = mesmo mundo, sempre (diferente de <code>Math.random()</code>). 
+        Stateless por coordenada: pode renderizar qualquer região sem estado global.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    "use strict";
+
+    // ============================================
+    // NÚCLEO MATEMÁTICO J.N.A
+    // ============================================
+    
+    function s4(n) {
+      n = Math.abs(Math.floor(n));
+      let s = 0;
+      while (n > 0) {
+        s += (n & 3);
+        n >>= 2;
+      }
+      return s;
+    }
+
+    function div3(N) {
+      N = Math.floor(N);
+      const gg = N < 0;
+      let n = Math.abs(N), s = 0, k = 2;
+      while (n >> k) {
+        s += n >> k;
+        k += 2;
+      }
+      const r = s + Math.round((s4(n) - n % 3) / 3);
+      return gg ? -r : r;
+    }
+
+    // ============================================
+    // ESTADO GLOBAL
+    // ============================================
+    
+    const state = {
+      seed: 1337,
+      zoom: 1.0,
+      layers: {
+        terrain: true,
+        trees: true,
+        flowers: true,
+        rocks: true
+      }
+    };
+
+    // ============================================
+    // HASH DETERMINÍSTICO (STATELESS)
+    // ============================================
+    
+    function hash4(x, y, seed) {
+      const n = Math.abs(Math.floor(x * 374761393 + y * 668265263 + seed));
+      return (s4(n) % 25) / 24.0; // Normaliza para [0, 1]
+    }
+
+    // ============================================
+    // VALUE NOISE (PRIOR ART - NÃO É J.N.A)
+    // ============================================
+    
+    function smoothstep(t) {
+      return t * t * (3 - 2 * t);
+    }
+
+    function valueNoise(x, y, seed) {
+      const x0 = Math.floor(x);
+      const y0 = Math.floor(y);
+      const x1 = x0 + 1;
+      const y1 = y0 + 1;
+
+      const fx = smoothstep(x - x0);
+      const fy = smoothstep(y - y0);
+
+      const v00 = hash4(x0, y0, seed);
+      const v10 = hash4(x1, y0, seed);
+      const v01 = hash4(x0, y1, seed);
+      const v11 = hash4(x1, y1, seed);
+
+      const i0 = v00 * (1 - fx) + v10 * fx;
+      const i1 = v01 * (1 - fx) + v11 * fx;
+
+      return i0 * (1 - fy) + i1 * fy;
+    }
+
+    function fractalNoise(x, y, seed, octaves = 4) {
+      let value = 0;
+      let amplitude = 1.0;
+      let frequency = 1.0;
+      let maxValue = 0;
+
+      for (let i = 0; i < octaves; i++) {
+        value += valueNoise(x * frequency, y * frequency, seed + i * 1000) * amplitude;
+        maxValue += amplitude;
+        amplitude *= 0.5;
+        frequency *= 2.0;
+      }
+
+      return value / maxValue;
+    }
+
+    // ============================================
+    // GEOMETRIA MODULADA J.N.A (GENUÍNA)
+    // ============================================
+    
+    // ÁRVORES HEXAGONAIS (div3)
+    function shouldDrawTree(x, y) {
+      return (div3(x) + div3(y)) % 3 === 0;
+    }
+
+    function drawTree(ctx, cx, cy, size, seed, depth = 0, maxDepth = null) {
+      if (maxDepth === null) {
+        maxDepth = s4(Math.abs(seed)) % 4 + 1; // 1-4 níveis
+      }
+      
+      if (depth >= maxDepth) return;
+
+      const trunkHeight = size * (1 - depth * 0.15);
+      const trunkWidth = Math.max(1, size * 0.15 * (1 - depth * 0.2));
+      
+      // Tronco
+      ctx.fillStyle = depth === 0 ? '#4a3728' : '#6b5642';
+      ctx.fillRect(cx - trunkWidth/2, cy, trunkWidth, trunkHeight);
+      
+      // Copa (hexagonal para árvore principal)
+      if (depth === 0) {
+        const crownRadius = size * 0.6;
+        ctx.fillStyle = '#2d5016';
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const angle = (i / 6) * Math.PI * 2;
+          const x = cx + Math.cos(angle) * crownRadius;
+          const y = cy - trunkHeight - crownRadius + Math.sin(angle) * crownRadius * 0.5;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.fill();
+      }
+      
+      // Galhos (simetria hexagonal - ângulos de 60°)
+      if (depth < maxDepth - 1) {
+        const branchAngles = [60, 120, 240, 300]; // Ângulos hexagonais
+        const branchLength = trunkHeight * 0.7;
+        
+        branchAngles.forEach(angle => {
+          const rad = (angle - 90) * Math.PI / 180;
+          const bx = cx + Math.cos(rad) * branchLength;
+          const by = cy - trunkHeight + Math.sin(rad) * branchLength;
+          
+          ctx.strokeStyle = '#6b5642';
+          ctx.lineWidth = Math.max(1, trunkWidth * 0.5);
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - trunkHeight);
+          ctx.lineTo(bx, by);
+          ctx.stroke();
+          
+          // Sub-árvore recursiva
+          drawTree(ctx, bx, by, size * 0.5, seed + angle, depth + 1, maxDepth);
+        });
+      }
+    }
+
+    // FLORES FRACTAIS (s4)
+    function drawFlower(ctx, cx, cy, size, seed) {
+      const petalCount = s4(Math.abs(seed)) % 4 + 4; // 4-7 pétalas
+      const maxDepth = s4(Math.abs(seed + 100)) % 3; // 0-2 níveis de ramificação
+      
+      // Centro da flor
+      ctx.fillStyle = '#ffd54f';
+      ctx.beginPath();
+      ctx.arc(cx, cy, size * 0.2, 0, Math.PI * 2);
+      ctx.fill();
+      
+      // Pétalas fractais
+      for (let i = 0; i < petalCount; i++) {
+        const angle = (i / petalCount) * Math.PI * 2;
+        drawPetal(ctx, cx, cy, angle, size, seed + i, 0, maxDepth);
+      }
+    }
+
+    function drawPetal(ctx, cx, cy, angle, size, seed, depth, maxDepth) {
+      if (depth > maxDepth) return;
+      
+      const petalLength = size * (1 - depth * 0.3);
+      const petalWidth = size * 0.3 * (1 - depth * 0.2);
+      
+      const colors = ['#e84393', '#fd79a8', '#ff6b9d', '#f8a5c2'];
+      ctx.fillStyle = colors[depth % colors.length];
+      
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(angle);
+      
+      // Pétala elíptica
+      ctx.beginPath();
+      ctx.ellipse(petalLength * 0.5, 0, petalLength, petalWidth, 0, 0, Math.PI * 2);
+      ctx.fill();
+      
+      ctx.restore();
+      
+      // Ramificação fractal
+      if (depth < maxDepth) {
+        const branchAngle1 = angle - 0.3;
+        const branchAngle2 = angle + 0.3;
+        const branchDist = petalLength * 0.7;
+        
+        const bx1 = cx + Math.cos(branchAngle1) * branchDist;
+        const by1 = cy + Math.sin(branchAngle1) * branchDist;
+        const bx2 = cx + Math.cos(branchAngle2) * branchDist;
+        const by2 = cy + Math.sin(branchAngle2) * branchDist;
+        
+        drawPetal(ctx, bx1, by1, branchAngle1, size * 0.5, seed + 10, depth + 1, maxDepth);
+        drawPetal(ctx, bx2, by2, branchAngle2, size * 0.5, seed + 20, depth + 1, maxDepth);
+      }
+    }
+
+    // PEDRAS FACETADAS (base-4)
+    function drawRock(ctx, cx, cy, size, seed) {
+      const sides = s4(Math.abs(seed)) % 4 + 3; // 3-6 lados
+      const rotation = hash4(cx, cy, seed) * Math.PI * 2;
+      
+      ctx.fillStyle = '#6c757d';
+      ctx.strokeStyle = '#495057';
+      ctx.lineWidth = 2;
+      
+      ctx.beginPath();
+      for (let i = 0; i < sides; i++) {
+        const angle = rotation + (i / sides) * Math.PI * 2;
+        const r = size * (0.8 + hash4(i, seed, cx + cy) * 0.4); // Variação determinística
+        const x = cx + Math.cos(angle) * r;
+        const y = cy + Math.sin(angle) * r;
+        
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    // ============================================
+    // RENDERIZAÇÃO PRINCIPAL
+    // ============================================
+    
+    const canvas = document.getElementById('cvMap');
+    const ctx = canvas.getContext('2d');
+
+    function render() {
+      const startTime = performance.now();
+      
+      canvas.width = 600;
+      canvas.height = 600;
+      
+      ctx.fillStyle = '#060d09';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const gridSize = 30;
+      const cellSize = (canvas.width / gridSize) * state.zoom;
+      const offsetX = (canvas.width - gridSize * cellSize) / 2;
+      const offsetY = (canvas.height - gridSize * cellSize) / 2;
+
+      let treeCount = 0, flowerCount = 0, rockCount = 0;
+
+      // Renderizar terreno (prior art)
+      if (state.layers.terrain) {
+        const scale = 0.08;
+        for (let y = 0; y < gridSize; y++) {
+          for (let x = 0; x < gridSize; x++) {
+            const noiseValue = fractalNoise(x * scale, y * scale, state.seed);
+            
+            let color;
+            if (noiseValue < 0.35) color = '#1b4965';
+            else if (noiseValue < 0.40) color = '#5fa8d3';
+            else if (noiseValue < 0.45) color = '#f4d35e';
+            else if (noiseValue < 0.70) color = '#3ddc84';
+            else if (noiseValue < 0.85) color = '#2d6a4f';
+            else if (noiseValue < 0.92) color = '#6c757d';
+            else color = '#f8f9fa';
+            
+            ctx.fillStyle = color;
+            ctx.fillRect(
+              offsetX + x * cellSize,
+              offsetY + y * cellSize,
+              cellSize,
+              cellSize
+            );
+          }
+        }
+      }
+
+      // Renderizar elementos J.N.A
+      for (let y = 0; y < gridSize; y++) {
+        for (let x = 0; x < gridSize; x++) {
+          const cx = offsetX + x * cellSize + cellSize / 2;
+          const cy = offsetY + y * cellSize + cellSize / 2;
+          const noiseValue = fractalNoise(x * 0.08, y * 0.08, state.seed);
+          
+          // Árvores hexagonais (só em floresta/montanha)
+          if (state.layers.trees && noiseValue > 0.70 && noiseValue < 0.92) {
+            if (shouldDrawTree(x, y)) {
+              drawTree(ctx, cx, cy, cellSize * 0.8, state.seed + x * 1000 + y);
+              treeCount++;
+            }
+          }
+          
+          // Flores fractais (só em grama)
+          if (state.layers.flowers && noiseValue > 0.45 && noiseValue < 0.70) {
+            const flowerHash = hash4(x, y, state.seed + 500);
+            if (flowerHash > 0.85) { // ~15% das células de grama
+              drawFlower(ctx, cx, cy, cellSize * 0.4, state.seed + x * 100 + y);
+              flowerCount++;
+            }
+          }
+          
+          // Pedras facetadas (em montanha/neve)
+          if (state.layers.rocks && noiseValue > 0.85) {
+            const rockHash = hash4(x, y, state.seed + 200);
+            if (rockHash > 0.90) { // ~10% das células de montanha
+              drawRock(ctx, cx, cy, cellSize * 0.3, state.seed + x * 50 + y);
+              rockCount++;
+            }
+          }
+        }
+      }
+
+      const endTime = performance.now();
+      const renderTime = (endTime - startTime).toFixed(1);
+
+      document.getElementById('statTrees').textContent = treeCount;
+      document.getElementById('statFlowers').textContent = flowerCount;
+      document.getElementById('statRocks').textContent = rockCount;
+      document.getElementById('statTime').textContent = renderTime;
+    }
+
+    // ============================================
+    // CONTROLES
+    // ============================================
+    
+    document.getElementById('seedInput').addEventListener('input', (e) => {
+      state.seed = parseInt(e.target.value) || 0;
+      render();
+    });
+
+    document.getElementById('zoomSlider').addEventListener('input', (e) => {
+      state.zoom = parseFloat(e.target.value);
+      document.getElementById('zoomVal').textContent = state.zoom.toFixed(1);
+      render();
+    });
+
+    document.getElementById('regenBtn').addEventListener('click', () => {
+      state.seed = Math.floor(Math.random() * 100000);
+      document.getElementById('seedInput').value = state.seed;
+      render();
+    });
+
+    document.querySelectorAll('.toggle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const layer = btn.dataset.layer;
+        state.layers[layer] = !state.layers[layer];
+        btn.classList.toggle('active');
+        render();
+      });
+    });
+
+    // Renderização inicial
+    render();
+  </script>
+</body>
+</html>

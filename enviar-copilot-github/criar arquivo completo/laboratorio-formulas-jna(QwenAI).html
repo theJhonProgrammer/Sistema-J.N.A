@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratório de Fórmulas J.N.A · QwenAI</title>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Atkinson+Hyperlegible:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#061712;--panel:#0d3123;--panel2:#0f3a2b;--line:#1c5a41;--silk:#e9f3ea;--dim:#9dbfae;
+--copper:#e09a3c;--copper-hi:#f6b94f;--led:#4ef08a;--cyan:#7fd4ff;--magenta:#ff8fd0;--red:#ff6b57;--gray:#b9c2bb;--gray-bg:#1d2620;
+--disp:'Bungee';--body:'Atkinson Hyperlegible';--mono:'Space Mono'}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--body);color:var(--silk);background:var(--deep);line-height:1.55;
+background-image:radial-gradient(900px 480px at 85% -10%,rgba(78,240,138,.07),transparent 60%),
+url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cpath d='M0 40h50l18 18h82M75 0v28l14 14h22' fill='none' stroke='%23153f2f'/%3E%3C/svg%3E")}
+.wrap{max-width:1100px;margin:0 auto;padding:30px 20px 70px}
+h1{font-family:var(--disp);font-size:clamp(24px,4vw,40px);text-transform:uppercase;color:var(--silk);text-shadow:3px 3px 0 rgba(224,154,60,.3)}
+h1 em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--copper)}
+.sub{color:var(--dim);max-width:75ch;font-size:15px;margin:8px 0}
+h2.sec{font-family:var(--disp);font-size:19px;text-transform:uppercase;color:var(--copper-hi);margin:40px 0 6px;border-left:5px solid var(--copper);padding-left:10px}
+p.note{color:var(--dim);font-size:13.5px;max-width:80ch;margin:6px 0 14px}
+p.note b{color:var(--amber)}
+.card{border:1px solid var(--line);background:linear-gradient(160deg,var(--panel),var(--panel2));padding:18px;margin:16px 0;box-shadow:5px 5px 0 rgba(0,0,0,.35)}
+.card h3{font-family:var(--disp);font-size:14px;text-transform:uppercase;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tag{font-family:var(--mono);font-size:10px;padding:3px 8px;border:1px solid;border-radius:2px}
+.t-id{color:var(--led);border-color:var(--led)}.t-b2{color:var(--amber);border-color:var(--amber)}
+.t-rule{color:var(--cyan);border-color:var(--cyan)}.t-inv{color:var(--magenta);border-color:var(--magenta)}
+.masters{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:12px 0}
+.mlab{font-family:var(--mono);font-size:10px;color:var(--dim);display:flex;flex-direction:column;gap:4px}
+.fx{display:flex;flex-wrap:wrap;gap:4px;align-items:center;background:rgba(6,23,18,.6);border:1px dashed var(--line);padding:12px;margin:8px 0;font-family:var(--mono);font-size:15px}
+.op{color:var(--dim);padding:0 2px}
+.cellwrap{position:relative;display:inline-block}
+.cellwrap.detached input{border-style:dashed;opacity:.85}
+input[type=number],input[type=text]{font-family:var(--mono);font-weight:700;font-size:14px;width:64px;padding:6px;border-radius:3px;border:2px solid;background:var(--gray-bg);color:var(--silk);outline:none}
+input.wide{width:150px}
+.in-base{border-color:var(--copper);color:var(--copper-hi)}.in-exp{border-color:var(--led);color:var(--led)}
+.in-coef{border-color:var(--cyan);color:var(--cyan)}.in-extra{border-color:var(--magenta);color:var(--magenta)}
+.in-fixed{border-color:#5a6a61;color:var(--gray)}
+.lk{position:absolute;top:-8px;right:-6px;width:16px;height:16px;font-size:9px;border:none;border-radius:50%;background:#26332c;color:var(--dim);cursor:pointer}
+.out{font-family:var(--mono);font-size:13px;border-left:3px solid var(--copper);padding:8px 10px;background:rgba(6,23,18,.5);margin-top:8px}
+.out .ok{color:var(--led);font-weight:700}.out .bad{color:var(--red);font-weight:700}.out .mut{color:var(--dim)}
+.btn{font-family:var(--mono);font-size:11px;background:var(--panel2);color:var(--silk);border:1px solid var(--line);padding:6px 10px;cursor:pointer;border-radius:3px}
+table{border-collapse:collapse;width:100%;font-family:var(--mono);font-size:12px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;color:var(--dim)}
+th{color:var(--copper-hi)}
+pre.code{font-family:var(--mono);font-size:12px;color:var(--led);background:#07130c;border:1px solid var(--line);padding:14px;overflow-x:auto;white-space:pre}
+</style></head>
+<body><div class="wrap">
+<h1>Laboratório de <em>Fórmulas J.N.A</em></h1>
+<p class="sub">Cada número é uma <b>célula editável</b>. Células com ⛓ estão <b>sincronizadas</b> ao mestre do grupo (editar uma atualiza todas); clique no ⛓ pra virar ✂ (<b>livre</b>) e mudar só ela. Use <b>↺ re‑sincronizar</b> pra religar tudo. Isso deixa você testar se um “2” é a <b>base</b> ou só um número que atrapalha.</p>
+
+<h2 class="sec">Fórmulas como você escreveu (célula por célula)</h2>
+
+<div class="card"><h3>J.N.A Original <span class="tag t-id">identidade · shift</span></h3>
+<div class="masters" id="ms_orig"></div><div class="fx" id="fx_orig"></div><div class="out" id="out_orig"></div></div>
+
+<div class="card"><h3>J.N.A Universal <span class="tag t-id">qualquer base</span></h3>
+<div class="masters" id="ms_univ"></div><div class="fx" id="fx_univ"></div><div class="out" id="out_univ"></div></div>
+
+<div class="card"><h3>Regra‑Mestra Melhorada <span class="tag t-rule">forma fechada</span></h3>
+<div class="masters" id="ms_melh"></div><div class="fx" id="fx_melh"></div><div class="out" id="out_melh"></div></div>
+
+<div class="card"><h3>Família do Compensador <span class="tag t-inv">o n se cancela</span></h3>
+<div class="masters" id="ms_comp"></div><div class="fx" id="fx_comp"></div><div class="out" id="out_comp"></div></div>
+
+<div class="card"><h3>Andar pelas Casas (F3) <span class="tag t-b2">b=2</span></h3>
+<div class="masters" id="ms_casas"></div><div class="fx" id="fx_casas"></div><div class="out" id="out_casas"></div></div>
+
+<h2 class="sec">Acumulador com teste real (MAC + requantização)</h2>
+<p class="note">Digite <b>entradas</b>, <b>pesos</b> e os <b>expoentes das escalas</b>. O laboratório soma os expoentes em <b>E</b>, mostra <b>pra qual lado vai o shift</b> (E&gt;0 → <b>&lt;&lt;</b> esquerda/multiplica; E&lt;0 → <b>&gt;&gt;</b> direita/divide) e calcula o acumulador e a saída.</p>
+<div class="card"><h3>Acumulador / MAC</h3>
+<div class="masters">
+ <label class="mlab">entradas<input class="wide" id="ac_in" type="text" value="3,5,2"></label>
+ <label class="mlab">pesos<input class="wide" id="ac_w" type="text" value="4,2,8"></label>
+ <label class="mlab">expoentes das escalas<input class="wide" id="ac_e" type="text" value="-2"></label>
+</div>
+<div class="out" id="out_ac"></div></div>
+
+<h2 class="sec">Conversor: escala float → potência de 2 (o “achar o shift”)</h2>
+<p class="note">É a equação que “encontra” a escala: <b>shift = arredondar(−log₂(escala))</b>. Mostro a potência de 2 mais próxima e o erro de aproximar.</p>
+<div class="card"><h3>Encontrar escala</h3>
+<div class="masters"><label class="mlab">escala float<input id="sc_s" type="number" step="any" value="0.03125"></label></div>
+<div class="out" id="out_sc"></div></div>
+
+<h2 class="sec">Mais exemplos de MAC (entradas × pesos → acc → shift)</h2>
+<div class="card"><div id="ex_tab"></div>
+<p class="note"><b>Quem escolhe os pesos?</b> Numa IA real, o <b>treinamento</b> (otimização) aprende os pesos; aqui nós escolhemos pra ensinar. <b>Pesos ≠ criptografia</b>: pesos são valores aprendidos; criptografia usa <b>chaves/segredos</b> e aritmética modular. Ambos gostam de operações baratas (shift é barato), mas os propósitos são diferentes.</p></div>
+
+<h2 class="sec">Sketch Wokwi (teste real no chip)</h2>
+<pre class="code" id="wokwi"></pre>
+<p class="note">Cole no <b>Arduino Uno</b> do Wokwi, rode e abra o Serial Monitor. Ele faz o MAC, soma os expoentes em E, mostra o lado do shift e compara com o float.</p>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=x=>{if(x===undefined||isNaN(x))return'—';if(!isFinite(x))return x>0?'+∞':'−∞';
+ if(Number.isInteger(x)&&Math.abs(x)<1e15)return x.toLocaleString('pt-BR');
+ if(x!==0&&(Math.abs(x)<1e-6||Math.abs(x)>=1e12))return x.toExponential(6);return parseFloat(x.toFixed(9))+'';};
+const eq=(a,b)=>{const t=Math.max(1,Math.abs(a),Math.abs(b));return Math.abs(a-b)<=1e-9*t;};
+const okf=o=>o?'<span class="ok">✓</span>':'<span class="bad">✗</span>';
+const N=(role,group,val)=>({t:'num',role,group,val,linked:true});
+const OP=s=>({t:'op',s});
+const FORMS={};
+function reg(id,tokens,compute,masters){FORMS[id]={tokens,compute,masters};}
+
+reg('orig',[N('base','b',2),OP('^'),N('exp','n',5),OP('='),N('base','b',2),OP('÷'),N('base','b',2),OP('^'),OP('('),N('exp','n',5),OP('+'),N('fixed',null,1),OP(')')],
+t=>{const b0=t[0].val,n0=t[2].val,b1=t[4].val,b2=t[6].val,n1=t[9].val,f=t[11].val;
+const lhs=Math.pow(b0,-n0),rhs=b1/Math.pow(b2,n1+f);
+return `2^−n = ${fmt(lhs)} | via divisão = ${fmt(rhs)} ${okf(eq(lhs,rhs))} <span class="mut">shift: ${(-n0)>=0?'1<<'+(-n0):'2÷2^'+(n1+f)}</span>`;},
+[{group:'b',role:'base',label:'base b'},{group:'n',role:'exp',label:'expoente n'}]);
+
+reg('univ',[OP('(('),N('base','b',3),OP('÷'),N('base','b',3),OP('^'),OP('('),N('exp','n',-4),OP('×'),OP('('),N('fixed',null,-1),OP(')'),OP(')'),OP('−'),N('fixed',null,1),OP('×'),OP('('),OP('('),N('base','b',3),OP('−'),N('fixed',null,1),OP(')'),OP('×'),N('base','b',3),OP('^'),N('exp','n',-4),OP(')'),OP(')')],
+t=>{const bA=t[1].val,bB=t[3].val,n0=t[6].val,m=t[9].val,one=t[13].val,bC=t[17].val,one2=t[19].val,bD=t[22].val,n1=t[24].val;
+const res=(bA/Math.pow(bB,n0*m))-one*((bC-one2)*Math.pow(bD,n1));const rhs=Math.pow(bD,n1);
+return `resultado = ${fmt(res)} | b^n = ${fmt(rhs)} ${okf(eq(res,rhs))} <span class="mut">resíduo ${fmt(res-rhs)}</span>`;},
+[{group:'b',role:'base',label:'base b'},{group:'n',role:'exp',label:'expoente n'}]);
+
+reg('melh',[OP('2^('),N('exp','n',5),OP('+'),N('coef','k',1),OP('×('),N('base','b',2),OP('−'),N('fixed',null,2),OP(')+'),N('coef','aj',0),OP(')')],
+t=>{const n=t[1].val,k=t[3].val,b=t[5].val,m2=t[7].val,aj=t[9].val;
+const E=n+k*(b-m2)+aj,val=Math.pow(2,E),bn=Math.pow(b,n);
+return `E = ${fmt(E)} → 2^E = ${fmt(val)} | b^n = ${fmt(bn)} ${okf(eq(val,bn))} <span class="mut">${E>=0?'1<<'+E+' (esquerda)':'>>'+(-E)+' (direita)'}</span>`;},
+[{group:'b',role:'base',label:'base b'},{group:'n',role:'exp',label:'expoente n'},{group:'k',role:'coef',label:'coef k'}]);
+
+reg('comp',[OP('(('),N('base','b',11),OP('×'),N('exp','n',90),OP(')+(2÷2^(−'),N('base','b',11),OP('+1)))−('),N('fixed',null,10),OP('+'),N('base','b',11),OP('+((('),N('base','b',11),OP('−1)×'),N('exp','n',90),OP(')+('),N('exp','n',90),OP('+'),N('extra','x',2037),OP('))))')],
+t=>{const b1=t[1].val,n1=t[3].val,b2=t[5].val,ten=t[7].val,b3=t[9].val,b4=t[11].val,n2=t[13].val,n3=t[15].val,x=t[17].val;
+const expr=(b1*n1)+(2/Math.pow(2,(-b2+1)))-(ten+(b3+(((b4-1)*n2)+(n3+x))));
+const xrec=Math.pow(2,b1)-b1-ten;
+return `resultado = ${fmt(expr)} | x p/ zerar = ${fmt(xrec)} ${okf(Math.abs(expr)<1e-9)} <span class="mut">(o n se cancela)</span>`;},
+[{group:'b',role:'base',label:'base b'},{group:'n',role:'exp',label:'expoente n'},{group:'x',role:'extra',label:'x'}]);
+
+reg('casas',[OP('((('),N('fixed',null,2),OP('^'),N('fixed',null,2),OP('×'),N('fixed',null,2),OP('^('),N('fixed',null,2),OP('+'),N('extra','casas',10),OP(')×'),N('fixed',null,2),OP('^('),N('fixed',null,-3),OP('))×'),N('fixed',null,4),OP('^(('),N('exp','n',5),OP('−'),N('fixed',null,1),OP(')÷'),N('fixed',null,2),OP('))')],
+t=>{const casas=t[9].val,m3=t[13].val,n=t[17].val;
+const val=Math.pow(2,2)*Math.pow(2,2+casas)*Math.pow(2,m3)*Math.pow(4,(n-1)/2);
+const alvo=Math.pow(2,n+casas);
+return `calculado = ${fmt(val)} | 2^(n±casas) = ${fmt(alvo)} ${okf(eq(val,alvo))} <span class="mut">casas pode ser negativo p/ recuar</span>`;},
+[{group:'n',role:'exp',label:'expoente n'},{group:'casas',role:'extra',label:'casas'}]);
+
+function syncInput(id,idx,v){const i=document.querySelector(`.cellin[data-card="${id}"][data-idx="${idx}"]`);if(i)i.value=v;}
+function renderForm(id){const F=FORMS[id];const fx=$('fx_'+id);fx.innerHTML='';
+ F.tokens.forEach((tok,idx)=>{
+  if(tok.t==='op'){const s=document.createElement('span');s.className='op';s.textContent=tok.s;fx.appendChild(s);}
+  else{const w=document.createElement('span');w.className='cellwrap'+(tok.linked?'':' detached');
+   const inp=document.createElement('input');inp.type='number';inp.step='any';inp.value=tok.val;
+   inp.className='cellin in-'+tok.role;inp.dataset.card=id;inp.dataset.idx=idx;w.appendChild(inp);
+   if(tok.group){const b=document.createElement('button');b.className='lk';b.dataset.card=id;b.dataset.idx=idx;b.textContent=tok.linked?'⛓':'✂';w.appendChild(b);}
+   fx.appendChild(w);}});
+ const ms=$('ms_'+id);ms.innerHTML='';
+ (F.masters||[]).forEach(g=>{const first=F.tokens.find(t=>t.group===g.group);const lab=document.createElement('label');lab.className='mlab';lab.textContent=g.label;
+  const inp=document.createElement('input');inp.type='number';inp.step='any';inp.value=first?first.val:0;inp.className='in-'+g.role;inp.id='m_'+id+'_'+g.group;inp.dataset.card=id;inp.dataset.group=g.group;inp.dataset.master='1';
+  lab.appendChild(inp);ms.appendChild(lab);
+  F.tokens.forEach((t,i)=>{if(t.group===g.group&&t.linked){t.val=inp.value*1;syncInput(id,i,t.val);}});});
+ const rb=document.createElement('button');rb.className='btn';rb.textContent='↺ re-sincronizar';rb.dataset.card=id;rb.dataset.resync='1';ms.appendChild(rb);
+ recompute(id);}
+function recompute(id){$('out_'+id).innerHTML=FORMS[id].compute(FORMS[id].tokens);}
+Object.keys(FORMS).forEach(renderForm);
+
+document.addEventListener('input',e=>{const el=e.target;
+ if(el.dataset.master){const id=el.dataset.card,g=el.dataset.group,v=parseFloat(el.value);
+  FORMS[id].tokens.forEach((t,i)=>{if(t.group===g&&t.linked){t.val=v;syncInput(id,i,v);}});recompute(id);return;}
+ if(el.classList.contains('cellin')){const id=el.dataset.card,idx=+el.dataset.idx,F=FORMS[id],tok=F.tokens[idx];
+  tok.val=parseFloat(el.value);
+  if(tok.group&&tok.linked){const m=$('m_'+id+'_'+tok.group);if(m)m.value=tok.val;
+   F.tokens.forEach((t,i)=>{if(i!==idx&&t.group===tok.group&&t.linked){t.val=tok.val;syncInput(id,i,tok.val);}});}
+  recompute(id);}});
+document.addEventListener('click',e=>{const b=e.target;
+ if(b.classList.contains('lk')){const id=b.dataset.card,idx=+b.dataset.idx,F=FORMS[id],tok=F.tokens[idx];
+  tok.linked=!tok.linked;
+  if(tok.linked){const m=$('m_'+id+'_'+tok.group);if(m){tok.val=parseFloat(m.value);}syncInput(id,idx,tok.val);}
+  b.textContent=tok.linked?'⛓':'✂';b.closest('.cellwrap').classList.toggle('detached',!tok.linked);recompute(id);}
+ if(b.dataset.resync){const id=b.dataset.card,F=FORMS[id];
+  F.tokens.forEach((t,i)=>{if(t.group){t.linked=true;const m=$('m_'+id+'_'+t.group);if(m){t.val=parseFloat(m.value);syncInput(id,i,t.val);}
+   const btn=document.querySelector(`.lk[data-card="${id}"][data-idx="${i}"]`);if(btn){btn.textContent='⛓';btn.closest('.cellwrap').classList.remove('detached');}}});
+  recompute(id);}});
+
+// ---------- Acumulador ----------
+function calcAC(){const ins=$('ac_in').value.split(/[,;\s]+/).map(Number).filter(x=>!isNaN(x));
+ const ws=$('ac_w').value.split(/[,;\s]+/).map(Number).filter(x=>!isNaN(x));
+ const es=$('ac_e').value.split(/[,;\s]+/).map(Number).filter(x=>!isNaN(x));
+ const n=Math.min(ins.length,ws.length);let acc=0,parts=[];
+ for(let i=0;i<n;i++){const p=ins[i]*ws[i];acc+=p;parts.push(ins[i]+'*'+ws[i]+'='+p);}
+ const E=es.reduce((a,b)=>a+b,0);
+ const out=E>=0?acc<<E:acc>>(-E);
+ const dir=E>0?'&lt;&lt; ESQUERDA (multiplica por 2^'+E+')':E<0?'&gt;&gt; DIREITA (divide por 2^'+(-E)+')':'sem shift (E=0)';
+ const fl=acc*Math.pow(2,E);
+ $('out_ac').innerHTML=`acc = ${parts.join(' + ')} = <b>${fmt(acc)}</b><br>E = Σ expoentes = ${fmt(E)} → ${dir}<br>saída = ${fmt(out)} | via float = ${fmt(fl)} <span class="mut">${eq(out,Math.floor(fl))?'':'(float pode diferir p/ acc grande)'}</span>`;}
+['ac_in','ac_w','ac_e'].forEach(id=>$(id).addEventListener('input',calcAC));calcAC();
+
+// ---------- Conversor de escala ----------
+function calcSC(){const s=parseFloat($('sc_s').value);if(!(s>0)){$('out_sc').innerHTML='escala deve ser > 0';return;}
+ const E=Math.round(-Math.log2(s));const p2=Math.pow(2,-E);const err=Math.abs(p2-s)/s*100;
+ const dir=E>=0?'multiplica (&lt;&lt; '+E+')':'divide (&gt;&gt; '+(-E)+')';
+ $('out_sc').innerHTML=`escala ${fmt(s)} → shift E = ${fmt(E)} (2^${-E} = ${fmt(p2)}) → ${dir} | erro da aproximação = ${fmt(err)}%`;}
+$('sc_s').addEventListener('input',calcSC);calcSC();
+
+// ---------- Exemplos ----------
+(function(){const rows=[[[3,5,2],[4,2,8],-2],[[1,2,3,4],[2,2,2,2],-3],[[10,20,30],[1,1,1],-5],[[7,7,7],[8,8,8],-4]];
+ let h='<table><tr><th>entradas</th><th>pesos</th><th>acc</th><th>shift</th><th>saída</th></tr>';
+ rows.forEach(r=>{const[ins,ws,sh]=r;let acc=0;for(let i=0;i<ins.length;i++)acc+=ins[i]*ws[i];
+  const out=sh>=0?acc<<sh:acc>>(-sh);
+  h+=`<tr><td>[${ins}]</td><td>[${ws}]</td><td>${acc}</td><td>&gt;&gt;${-sh}</td><td>${out}</td></tr>`;});
+ $('ex_tab').innerHTML=h+'</table>';})();
+
+// ---------- Wokwi ----------
+$('wokwi').textContent=`// MAC + Regra-Mestra no Uno (sem FPU)
+#define N 3
+volatile int ent[N] = {3,5,2};
+volatile int pes[N] = {4,2,8};
+volatile int expoentes[] = {-2};      // soma dos expoentes = E
+void setup(){
+  Serial.begin(115200); while(!Serial){}
+  long acc=0;
+  for(int i=0;i<N;i++) acc += (long)ent[i]*pes[i];   // MAC
+  int E=0; for(int i=0;i<1;i++) E+=expoentes[i];     // E = soma expoentes
+  long out = (E>=0)? (acc<<E) : (acc>>(-E));          // lado do shift
+  float fl = (float)acc * pow(2.0, E);
+  Serial.print("acc="); Serial.println(acc);
+  Serial.print("E="); Serial.print(E); Serial.print(" lado="); Serial.println(E>=0?"<<":">>");
+  Serial.print("out(shift)="); Serial.print(out);
+  Serial.print(" out(float)="); Serial.println((long)fl);
+}
+void loop(){}`;
+</script></body></html>

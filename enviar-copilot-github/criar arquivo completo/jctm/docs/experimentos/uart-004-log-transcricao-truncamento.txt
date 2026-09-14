@@ -1,0 +1,14 @@
+UART-004 — Transcrição do Monitor Serial (Truncamento)
+Data: 2026-08-28
+Ambiente: Arduino Uno → ESP32
+Baud rate: 9600
+Formato: SERIAL_8N1
+
+Padrão observado:
+- Frame válido aceito
+- Frame truncado rejeitado com mensagem: "❌ ERRO: tamanho decodificado inválido"
+- Frame válido seguinte aceito (recuperação de sincronismo bem-sucedida)
+
+Observação técnica:
+A rejeição ocorreu na validação de tamanho (dec_len != 5) após a decodificação COBS,
+e não necessariamente por uma falha interna do decodificador COBS.

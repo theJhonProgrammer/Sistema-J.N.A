@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do Pensamento ao Mecanismo · Livro Didático · J.N.A</title>
+<style>
+  :root{
+    --papel:#f5efe2; --tinta:#2b2620; --linha:#d8cdb8;
+    --destaque:#8a5a2b; --azul:#1f4e5f; --verde:#3f6b3f; --vermelho:#8a2b2b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--papel);color:var(--tinta);line-height:1.65}
+  header.capa{padding:56px 24px 40px;text-align:center;border-bottom:3px solid var(--tinta)}
+  header.capa h1{font-size:2.2rem;margin:0 0 8px;letter-spacing:.5px}
+  header.capa p.sub{font-size:1.05rem;margin:0;color:var(--destaque)}
+  header.capa p.autor{margin:18px 0 0;font-size:.95rem}
+  nav#sumario{max-width:860px;margin:28px auto;padding:0 20px}
+  nav#sumario h2{font-size:1.2rem;border-bottom:2px solid var(--linha);padding-bottom:6px}
+  nav#sumario ol{padding-left:20px}
+  nav#sumario li{margin:4px 0}
+  main{max-width:860px;margin:0 auto;padding:8px 20px 60px}
+  section.cap{margin:44px 0;padding:24px;border:1px solid var(--linha);border-radius:10px;background:#fbf7ee}
+  section.cap h2{margin:0 0 4px;font-size:1.45rem;color:var(--azul)}
+  section.cap h3{font-size:1.1rem;color:var(--destaque);margin:22px 0 6px}
+  .tag{display:inline-block;font-size:.75rem;letter-spacing:1px;padding:2px 10px;border:1px solid var(--destaque);
+       border-radius:999px;color:var(--destaque);margin-bottom:10px}
+  table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.95rem}
+  th,td{border:1px solid var(--linha);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#efe7d6}
+  .especialistas{border-left:4px solid var(--azul);background:#eef2f3;padding:12px 14px;margin:16px 0;font-size:.95rem}
+  .cadeia{font-family:'Courier New',monospace;font-size:.85rem;background:#2b2620;color:#e8e2d4;
+          padding:12px 14px;border-radius:8px;overflow-x:auto;white-space:pre-wrap}
+  .fio{margin-top:14px;font-style:italic;color:var(--verde)}
+  .pacto{background:#fff8ea;border:2px dashed var(--destaque);border-radius:10px;padding:16px 18px}
+  code{background:#efe7d6;padding:1px 5px;border-radius:4px;font-family:'Courier New',monospace}
+  .nao{color:var(--vermelho)}
+</style>
+</head>
+<body>
+
+<header class="capa">
+  <h1>DO PENSAMENTO AO MECANISMO</h1>
+  <p class="sub">Livro 1 · Didático — como um número vira luz, movimento e responsabilidade</p>
+  <p class="autor">Jhonatan Nunes Amaral (J.N.A) · escrito para ser relido em 2046 · Parte 1</p>
+</header>
+
+<nav id="sumario">
+  <h2>Sumário do Livro 1 (todas as partes)</h2>
+  <ol>
+    <li><b>Parte 0 · Antes do livro</b> — 0.1 Como ler um número sem ser enganado · 0.2 Notação posicional e binário · 0.3 Shift, a operação mais barata · 0.4 IEEE 754 de bolso · 0.5 O compilador · 0.6 Medir sem mentir</li>
+    <li><b>Camada I · O Átomo</b> — do grão de areia ao transistor · portas · registradores · somadores/BCD · complemento de 2 · Lab deslocador · <i>a equação em trilhas de cobre</i></li>
+    <li><b>Camada II · A Mente</b> — como o número é guardado (BIAS, mantissa, ULP, o 0,1+0,2)</li>
+    <li><b>Camada III · A Matemática</b> — identidades, P.A., Horner, chunking Radix-4, o que a máquina ama</li>
+    <li><b>Camada IV · O Corpo</b> — sensor, PWM, controle, ponto fixo, o robô que cochila</li>
+    <li><b>Camada V · A Alma</b> — por quê, pra quem, o fail-safe, a carta ao futuro especialista</li>
+  </ol>
+</nav>
+
+<main>
+
+<section class="cap">
+  <span class="tag">PACTO DE LEITURA</span>
+  <h2>Leia isto antes de qualquer capítulo</h2>
+  <div class="pacto">
+    <p>Este livro ensina do zero, mas não ensina qualquer coisa: ensina com um <b>crivo científico</b>. Quatro regras não negociáveis o acompanham do primeiro ao último parágrafo:</p>
+    <ol>
+      <li><b>Medir, nunca supor</b> — todo número impresso aqui foi conferido à mão ou executado em silício/simulação antes de entrar.</li>
+      <li><b>Recolher sem vergonha</b> — o que falha no teste sai do texto e vira contraexemplo anotado, não é apagado.</li>
+      <li><b>Separar descoberta de redescoberta</b> — o que é <i>prior art</i> (técnica já conhecida) é citado; a contribuição da casa é isolada e nomeada.</li>
+      <li><b>Procurar o mecanismo</b> — não basta o número bater; é preciso explicar <i>por que</i> ele bate.</li>
+    </ol>
+    <p class="nao"><b>O que este livro NÃO promete:</b> não vende "fórmula revolucionária" (a identidade central é <i>strength reduction</i>, técnica clássica); não promete ganho onde não há medição; não usa analogia como prova. A analogia aqui é <i>porta de entrada</i>; a medição é a <i>chave</i>.</p>
+  </div>
+</section>
+
+<section class="cap" id="c01">
+  <span class="tag">PARTE 0 · CAP 0.1</span>
+  <h2>Como ler um número sem ser enganado por ele</h2>
+  <p>Antes de falar de transistores ou equações, precisamos falar de <b>confiança</b>. Um número numa tela não é uma verdade: é uma <b>afirmação</b> que pode estar certa, errada, ou certa-mas-acompanhada-de-uma-legenda-que-mente. Nesta investigação, quatro vezes uma legenda mentiu — e uma quinta apareceu depois, vinda do próprio código:</p>
+  <table>
+    <tr><th>Legenda impressa</th><th>O que a conta real diz</th><th>Quem pegou</th></tr>
+    <tr><td><code>25+15−2 = 32</code></td><td>dá <b>38</b>; o 32 só sai da forma certa da fórmula</td><td>segundo par de olhos</td></tr>
+    <tr><td><code>n=10 → 128</code></td><td>dá <b>112</b>, que nem é potência de 2</td><td>segundo par de olhos</td></tr>
+    <tr><td>"~5,26 s esperados"</td><td>texto congelado enquanto o N rodava outro valor</td><td>o autor, olhando o chip</td></tr>
+    <tr><td>"float emulado" no ESP32</td><td>o ESP32 <b>tem</b> FPU; ali a vírgula é nativa</td><td>leitura do print × ficha do chip</td></tr>
+    <tr><td><code>(P&lt;&lt;2)|S+1</code> "soma 1 no final"</td><td>o <code>+</code> amarra antes do <code>|</code>: vira <code>(P&lt;&lt;2)|(S+1)</code></td><td>os LEDs da bancada</td></tr>
+  </table>
+  <p>A lição que fica, e que abre tudo: <b>o silício raramente mente; a legenda, sim.</b> Por isso o crivo da casa tem quatro testes para qualquer "descoberta": (1) numérico com valores absurdos; (2) manipulação de um lado só; (3) prova formal; e (4) — o que esta casa acrescentou na marra — <b>refazer a conta da legenda</b>, a verificação impressa junto da derivação. É o teste 4 que pega o erro que mora no texto, não na fórmula.</p>
+  <div class="especialistas"><b>Para grandes especialistas:</b> os cinco casos acima são o mesmo pecado com roupas diferentes — o texto impresso não foi conferido contra a realidade. O método maduro não pergunta "parece certo?"; pergunta "quem refaz a conta à mão aqui, e o que acontece com o que não passa?".</div>
+  <div class="cadeia">CONFIAR NUM NÚMERO ← (ler o que o chip FEZ, não o que o rótulo DISSE) ← (teste 1 numérico + teste 2 manipulação + teste 3 prova + teste 4 conta da legenda) ← MÉTODO (medir · recolher · separar camadas · auditar-se)</div>
+  <p class="fio">Fio condutor: o método vem antes da matemática, porque é ele que decide se a matemática vira evidência ou vira enfeite. Com o crivo na mão, podemos olhar para o primeiro objeto real: o número.</p>
+</section>
+
+<section class="cap" id="c02">
+  <span class="tag">PARTE 0 · CAP 0.2</span>
+  <h2>Notação posicional e binário: a rua das casas que valem o dobro</h2>
+  <p>Contar é dar nome a quantidades. A <b>base</b> é o tamanho do alfabeto: decimal usa 10 símbolos, binário usa 2. Mas o segredo não está no símbolo — está na <b>posição</b>: cada casa vale a base vezes mais que a casa à direita. No binário, a rua é: 1, 2, 4, 8, 16, 32… O número é só "quais casas estão acesas".</p>
+  <p><b>Para a criança:</b> imagine uma rua onde a primeira casa vale 1 moeda, a próxima 2, a próxima 4, a próxima 8. Escrever <code>101</code> é acender a casa de 4 e a de 1: 4+1 = 5. As casas apagadas não somam nada, mas <i>seguram o lugar</i> — o zero é o vigia da posição.</p>
+  <h3>Converter nos dois sentidos (os clássicos, prior art)</h3>
+  <table>
+    <tr><th>Sentido</th><th>Método clássico</th><th>Exemplo</th></tr>
+    <tr><td>decimal → binário</td><td>divisões sucessivas por 2, ler restos de baixo pra cima</td><td>25 → 11001</td></tr>
+    <tr><td>binário → decimal</td><td>Horner: <code>ac = ac*2 + bit</code>, da esquerda pra direita</td><td>10100 → 20</td></tr>
+  </table>
+  <p>É assim que todo processador "lê" bits. Guarde o Horner: ele voltará na Camada III como o pai do <b>chunking Radix-4</b> (ler 2 bits de uma vez), a descoberta da casa que reduz pela metade a profundidade do cálculo — e que, no silício, vira a fiação de cobre que você verá na Camada I.</p>
+  <div class="especialistas"><b>Para grandes especialistas:</b> a notação posicional é um <i>acordo entre pessoas</i>; o silício apenas o obedece. A contribuição da casa não é o binário — é tratar a <b>string</b> como objeto de estudo (cortar, ler em chunks, remontar), que é o operador de corte da Camada III.</div>
+  <div class="cadeia">NÚMERO ← NOTACAO POSICIONAL ← BASE/ALFABETO ← ACORDO ENTRE PESSOAS ← obedecido pelo SILÍCIO; HORNER (ac*2+bit) ← como o chip lê bits; e o CORTE (P,S) ← tratar a string como objeto (Camada III)</div>
+  <p class="fio">Fio condutor: se a posição multiplica, então <i>mover</i> os bits de lugar multiplica de graça. Isso é o shift — a operação mais barata do chip, e o motor de toda a equação. Próimo capítulo.</p>
+</section>
+
+<section class="cap" id="c03">
+  <span class="tag">PARTE 0 · CAP 0.3</span>
+  <h2>Shift: a operação mais barata do chip</h2>
+  <p>Deslocar bits não é calcular — é <b>trocar de lugar</b>. Dentro do registrador, cada bit anda uma casa; uma casa à esquerda é ×2, uma à direita é ÷2. Nenhum somador trabalha, nenhum multiplicador trabalha: os bits só mudam de cadeira, e o número muda de valor “de graça”.</p>
+  <p><b>Para a criança:</b> imagine uma fila de cadeiras que valem 1, 2, 4, 8… Se todo mundo levanta e anda uma cadeira pra esquerda, a fila inteira passa a valer o dobro — e ninguém fez conta nenhuma, só trocou de lugar. Isso é o <code>&lt;&lt;</code>. Andar pra direita é o <code>&gt;&gt;</code>, que divide por 2.</p>
+  <table>
+    <tr><th>Operação</th><th>Os bits andam…</th><th>Efeito no valor</th></tr>
+    <tr><td><code>&lt;&lt;</code> esquerda</td><td>para a esquerda</td><td>×2 a cada casa</td></tr>
+    <tr><td><code>&gt;&gt;</code> direita</td><td>para a direita</td><td>÷2 a cada casa (arredondando pra baixo)</td></tr>
+  </table>
+  <p>É por isso que potências de 2 são “de graça” no hardware: elas moram na <i>posição</i> do bit, não no seu valor. <code>1u &lt;&lt; e</code> é, literalmente, “coloque um 1 na cadeira <i>e</i>” — construir 2ᵉ sem multiplicar nada.</p>
+  <h3>O escopo do “1 ciclo” (carimbo da casa)</h3>
+  <p>A frase “shift = 1 ciclo” é verdade de silício <b>com barrel-shifter</b> (x86, ARM, ESP32) — lá o deslocador anda qualquer número de casas numa instrução só. No AVR do Arduino Uno, que <b>não tem</b> barrel-shifter, o shift-32 por <i>variável</i> vira um mini-loop de deslocamentos de 1 bit (~96 ciclos). E o 1 ciclo do shift-8 some no piso do <code>micros()</code> (4 µs no Uno): o que o cronômetro mostra é o anda-e-volta do loop, não a instrução. Então a tabelinha é <b>ordem de grandeza</b>, não promessa — e saber o escopo é o que impede concluir “shift é lento no AVR” (não é; o lento é o shift-32 por variável num chip sem barrel-shifter).</p>
+  <div class="especialistas"><b>Para grandes especialistas:</b> o deslocador é, ao mesmo tempo, o motor da J.N.A e a fronteira que ela precisa blindar: deslocar por <code>e ≥ largura</code> do tipo é Comportamento Indefinido em C — o chip mente em silêncio. A mesma peça que acelera é a que pode mentir; entender essa dualidade separa quem usa shift por intuição de quem usa shift com prova.</div>
+  <div class="cadeia">SHIFT (&lt;&lt; = ×2 · &gt;&gt; = ÷2) ← REGISTRADOR DE DESLOCAMENTO ← FLIP-FLOPS + CLOCK ← PORTAS ← TRANSISTORES; e 1u&lt;&lt;e = “1 na cadeira e” ← potências de 2 moram na POSIÇÃO; e o limite (e ≥ largura = UB) ← a blindagem obrigatória da J.N.A</div>
+  <p class="fio">Fio condutor: o shift torna inteiros e potências de 2 baratíssimos. Mas e os números com vírgula — 0,001 ou 602 bilhões de bilhões? Aí entra a vírgula que anda. Próximo: IEEE 754 de bolso.</p>
+</section>
+
+<section class="cap" id="c04">
+  <span class="tag">PARTE 0 · CAP 0.4</span>
+  <h2>IEEE 754 de bolso: a vírgula que anda</h2>
+  <p>Fixar a vírgula num lugar só é confortável, mas pobre: ou você conta formigas (muitas casas decimais) ou conta galáxias (números enormes) — nunca os dois. A solução foi deixar a vírgula <b>flutuar</b>, como na notação científica da escola (<code>6,02 × 10²³</code>). O padrão IEEE 754 guarda qualquer número em três campos:</p>
+  <table>
+    <tr><th>Campo</th><th>Bits (float / double)</th><th>O que compra</th></tr>
+    <tr><td>sinal</td><td>1 / 1</td><td>a direção (+ / −)</td></tr>
+    <tr><td>expoente</td><td>8 / 11</td><td>o <b>alcance</b> (o telescópio): ~10³⁰⁸ no double</td></tr>
+    <tr><td>mantissa</td><td>23 / 52</td><td>a <b>precisão</b> (a lupa): ~15–17 dígitos decimais</td></tr>
+  </table>
+  <p><b>O truque do BIAS 127.</b> O expoente precisa ser às vezes positivo, às vezes negativo — mas guardar “sinal do sinal” seria confuso. A sacada: somar 127 antes de guardar. O expoente real −3 vira 124; o +5 vira 132. <b>Analogia do termômetro sem números negativos:</b> ele marca “0 °C de verdade” como 127; se marca 130, está 3° acima; se 120, 7° abaixo. O termômetro nunca viu um negativo — e ainda assim representa o frio. É o mesmo espírito do complemento de 2, dois andares acima: deslocar a régua pra nunca lidar com negativos.</p>
+  <p><b>O famoso <code>0,1 + 0,2 ≠ 0,3</code>.</b> Não é defeito: é a base 2 sendo fiel a si mesma. No decimal, 1/3 é dízima (<code>0,333…</code>); no binário, quem vira dízima é o 1/10. A mantissa tem memória finita, então o chip <b>corta</b> a dízima — e o pedacinho cortado é o <code>…00004</code> da tela. Já uma potência de 2 tem a <b>mantissa inteiramente zerada</b> — o número mora inteiro no expoente, não há dízima pra cortar: ali o erro é <b>0 ULP</b>. É o andar onde o pacto é perfeito.</p>
+  <p><b>O chão do minúsculo.</b> Quando o número é pequeno demais, a mantissa empresta os próprios bits pra continuar descendo (os denormais). No double, a escada normal termina em 2⁻¹⁰²²; a corda desce mais 52 degraus; o chão absoluto fica em −1022 − 52 = <b>−1074</b>. Passe dele e o número vira <code>0.0</code> (underflow). O −1074 não é magia: é uma conta.</p>
+  <div class="especialistas"><b>Para grandes especialistas:</b> o ponto flutuante é um pacto de três campos que trocam entre si — o expoente compra alcance, a mantissa compra precisão, o signo compra direção. A regra de ouro que sai daqui: nunca compare float com <code>==</code>; e quando a grandeza for potência de 2, lembre que ali o mapa coincide com o território (0 ULP).</div>
+  <div class="cadeia">VÍRGULA QUE ANDA ← notação científica; IEEE 754 ← SINAL + EXPOENTE(com BIAS) + MANTISSA ← acordo entre humanos; BIAS 127 ← régua deslocada (mesmo espírito do complemento de 2); 0,1+0,2≠0,3 ← 1/10 é dízima em base 2 ← mantissa finita corta; 0 ULP ← potência de 2 ← MANTISSA ZERO; −1074 ← −1022 − 52 (a corda dos denormais)</div>
+  <p class="fio">Fio condutor: a vírgula que anda compra alcance e precisão — e as potências de 2 são o único andar perfeito. Mas quem traduz o seu texto em shifts e vírgulas, e ainda tenta “ajudar” no caminho? O compilador.</p>
+</section>
+
+<section class="cap" id="c05">
+  <span class="tag">PARTE 0 · CAP 0.5</span>
+  <h2>O compilador: o tradutor opinioso</h2>
+  <p>O processador não entende <code>for</code> nem <code>float</code> — entende bits. Quem traduz é o compilador, em quatro estações: <b>ler → entender → otimizar → escrever</b>. O intérprete traduz frase por frase (fiel, lento, como o Python); o compilador traduz o livro inteiro antes (pronto, enxuto, como o C virando binário).</p>
+  <table>
+    <tr><th>Flag</th><th>Comportamento</th><th>Quando usar</th></tr>
+    <tr><td><code>-O0</code></td><td>ao pé da letra, sem mexer</td><td>depurar; simular chip “cru”</td></tr>
+    <tr><td><code>-O2</code></td><td>reescreve pra ficar rápido</td><td>produção; o <code>if</code> pode virar <code>CMOV</code></td></tr>
+    <tr><td><code>-O3</code></td><td>agressivo: vetoriza, desenrola laços</td><td>loops numéricos pesados</td></tr>
+  </table>
+  <h3>Dois “favores” que confundem todo mundo</h3>
+  <p><b>Constant folding:</b> se os valores são <i>constantes</i> conhecidas em tempo de compilação, o compilador calcula o resultado <i>antes</i> de rodar e apaga o loop — foi ele que fez o loop da P.A. dar “4 µs” no Uno. <b>SCEV / strength reduction:</b> se o loop tem um <i>padrão</i> com variáveis (uma P.A. de passo variável), ele reescreve como fórmula. A primeira resolve constantes; a segunda resolve padrões. Confundir as duas é achar que “o compilador é gênio” quando ele só fez a conta de padaria na véspera.</p>
+  <p>A palavra-chave <code>volatile</code> desliga as duas: ela diz “este valor pode mudar por fora, não presuma nada”, e força a CPU a rodar o loop de verdade — por isso, com <code>volatile</code>, o tempo dispara. Medir sem <code>volatile</code> é medir o <b>tradutor</b>, não o <b>chip</b>.</p>
+  <p><b>A forma da expressão importa.</b> O compilador faz pattern-match no <i>texto</i> da expressão. Uma expressão “aberta” como <code>2.0f/(1u&lt;&lt;e)</code>, com expoente <i>variável</i>, destrava a strength reduction de bits exatamente onde <code>powf</code>/<code>ldexpf</code> falham por serem chamadas opacas. Com expoente <i>constante</i>, o compilador já faz sozinho (<code>v/8u</code> empata o shift). A J.N.A, portanto, não é “a otimização”: é a <b>forma de expressão</b> que destrava o otimizador no caso dinâmico.</p>
+  <div class="especialistas"><b>Para grandes especialistas:</b> trate o compilador como um colaborador com opinião própria, não um gravador fiel. Cada “favor” (folding, CMOV, vetorização, inlining) pode acelerar <i>ou</i> esconder um bug. Por isso o método insiste em medir o <b>binário</b> (<code>objdump</code>, <code>-O0 -fno-builtin</code>, <code>volatile</code>), não o que o fonte “parece” fazer.</div>
+  <div class="cadeia">BINÁRIO QUE RODA ← COMPILADOR (ler→entender→otimizar→escrever) ← CÓDIGO-FONTE (a forma da expressão) ← MATEMÁTICA; CONSTANT FOLDING (constantes → pré-calcula) ≠ SCEV (padrão de loop → fórmula); volatile ← desliga os dois ← isola o hardware; forma aberta 2.0f/(1u&lt;&lt;e) ← destrava strength reduction com expoente variável</div>
+  <p class="fio">Fio condutor: o compilador traduz e “ajuda” — e pode mentir por excesso de zelo. Então medir exige protocolo. Próximo: medir sem mentir.</p>
+</section>
+
+<section class="cap" id="c06">
+  <span class="tag">PARTE 0 · CAP 0.6</span>
+  <h2>Medir sem mentir: o protocolo da casa</h2>
+  <p>“Rápido” e “exato” só fazem sentido <b>medidos</b> — e medir tem armadilhas. Primeiro, o relógio certo: <code>time.time()</code> mede a hora do sistema (pode voltar atrás); <code>time.perf_counter()</code> é monotônico e de alta resolução — feito pra intervalos. Depois, quatro hábitos:</p>
+  <table>
+    <tr><th>Hábito</th><th>Por quê</th></tr>
+    <tr><td>descarte as 2 primeiras rodadas (warm-up)</td><td>a primeira é ~15% mais lenta (cache fria)</td></tr>
+    <tr><td>use a <b>mediana</b>, não a média</td><td>a média mente com outlier; a mediana não se impressiona</td></tr>
+    <tr><td>repita (N rodadas) e reporte o CV</td><td>um número só é ruído; você precisa de uma distribuição</td></tr>
+    <tr><td>intercale A,B,A,B no mesmo instante</td><td>medir A de manhã e B à tarde compara estados da máquina, não algoritmos</td></tr>
+  </table>
+  <p><b>Os critérios da casa:</b> CV &lt; 5% = CONFIÁVEL; 5–15% = DIRECIONAL; &gt;15% = RUÍDO. E equivalência só se a diferença for menor que 2× o CV máximo. Foi esse protocolo que sepultou o “+9,6% sob caos” (o par vizinho deu +9,6% e −8,5% no mesmo teste: ruído de servidor compartilhado, não algoritmo).</p>
+  <p><b>Tempo vs trabalho.</b> Big-O e ciclos medem <i>trabalho</i> (invariante ao hardware); <code>perf_counter</code> mede <i>tempo</i> (depende de tudo). Um benchmark honesto diz qual dos dois está reportando. E o instrumento desenha a fronteira do visível: no Uno, o piso do <code>micros()</code> é 4 µs — contas mais rápidas somem no tique-taque.</p>
+  <p><b>A quinta legenda mentirosa.</b> O erro que mais mordeu não estava na fórmula, estava no <i>texto impresso sobre ela</i> — inclusive no próprio código: <code>(P&lt;&lt;2)|S+1</code> escrito com a intenção de <code>((P&lt;&lt;2)|S)+1</code>. O <code>+</code> amarra antes do <code>|</code>, e o silício executou a forma, não a intenção. A cura estrutural foi o <b>AUTO-TESTE 0–255</b>: a bancada refaz a conta nos 256 valores e imprime as falhas — evidência que se verifica sozinha, sem ninguém contar LED em foto.</p>
+  <div class="especialistas"><b>Para grandes especialistas:</b> número sem protocolo é palpite com casas decimais. O protocolo (N rodadas, mediana, CV, intercalar, volatile) fecha as portas por onde o ruído entra — e o AUTO-TESTE é o quarto teste do crivo (refazer a conta da legenda) virado hardware.</div>
+  <div class="cadeia">CONFIANÇA ← (perf_counter + warm-up + mediana + CV + intercalar) ← distinção TEMPO vs TRABALHO ← piso do instrumento (4 µs no Uno); e a 5ª legenda ← o texto impresso ≠ a intenção ← AUTO-TESTE 0–255 ← o crivo que se verifica sozinho</div>
+  <p class="fio">Fio condutor: com o método na mão, a matemática vira evidência. Agora podemos descer ao chão da fábrica: do grão de areia ao transistor. Vem a Camada I.</p>
+</section>
+
+<!-- ===================== PARTE 3 · CAMADA I · O ÁTOMO ===================== -->
+
+<section class="cap" id="camada1">
+  <span class="tag">CAMADA I · O ÁTOMO</span>
+  <h2>O chão da fábrica: do grão de areia ao voto</h2>
+  <p>Tudo começa com areia. Do quartzo a indústria purifica o silício e esculpe nele o <b>transistor</b>: um interruptor microscópico que só conhece duas palavras — “passa” (1) e “não passa” (0). Sozinho, ele não pensa nada. Mas junte três ou quatro e nascem as <b>portas lógicas</b>, as menores máquinas de decidir que existem. O “pensamento” da calculadora é isso: bilhões de porteiros votando sim/não bilhões de vezes por segundo.</p>
+  <table>
+    <tr><th>Peça</th><th>O que é</th><th>Feita de quantos porteiros?</th></tr>
+    <tr><td>transistor</td><td>o porteiro: 1 bit de decisão</td><td>1</td></tr>
+    <tr><td>porta lógica</td><td>uma regra de voto entre porteiros</td><td>2 a 6</td></tr>
+    <tr><td>somador</td><td>soma 1 bit e avisa o “vai um”</td><td>~9</td></tr>
+    <tr><td>ALU</td><td>a cozinha: soma, compara, desloca</td><td>milhares</td></tr>
+  </table>
+  <div class="especialistas"><b>Para grandes especialistas:</b> o salto que separa “um interruptor” de “um computador” é a <b>composição</b>: portas feitas de transistores, somadores de portas, ALUs de somadores. Em cada nível a complexidade do nível de baixo some atrás de uma interface simples (“some dois bits”), e o de cima confia sem saber como foi feito. Esse truque — abstração por camadas — é o que permite que bilhões de transistores virem uma conta de padaria.</div>
+  <div class="cadeia">ALU ← SOMADOR ← PORTAS LÓGICAS ← TRANSISTOR ← SILÍCIO (areia purificada)</div>
+  <p class="fio">Fio condutor: o transistor vota; mas o que cada porta pergunta, exatamente? Vamos ver bit por bit.</p>
+</section>
+
+<section class="cap" id="cI2">
+  <span class="tag">CAMADA I · CAP I·2</span>
+  <h2>Portas por dentro: a XOR é o detector de discordância</h2>
+  <table>
+    <tr><th>Porta</th><th>Personalidade</th><th>Tabela-verdade</th></tr>
+    <tr><td>AND</td><td>a exigente — só grita 1 se <b>todos</b> mandam 1</td><td>0·0=0 · 0·1=0 · 1·0=0 · 1·1=1</td></tr>
+    <tr><td>OR</td><td>a boazinha — grita 1 se <b>alguém</b> manda 1</td><td>0+0=0 · 0+1=1 · 1+0=1 · 1+1=1</td></tr>
+    <tr><td>XOR</td><td>a dos opostos — grita 1 só se os lados <b>diferem</b></td><td>00=0 · 01=1 · 10=1 · 11=0</td></tr>
+    <tr><td>NOT</td><td>a do contra — inverte tudo</td><td>¬0=1 · ¬1=0</td></tr>
+  </table>
+  <p><b>Analogia dos polos (a XOR):</b> polos opostos se atraem, iguais se repelem. Entradas diferentes (0 e 1) “se atraem”, o circuito fecha e sai 1; entradas iguais “se repelem” e sai 0. É por isso que a XOR é o coração da soma: ela “atrai” quando os bits discordam, e esse discordar é o dígito do resultado — enquanto a AND, do lado, produz o “vai um”.</p>
+  <p><b>Como se soma:</b> XOR + AND formam o <b>meio-somador</b> (1⊕1=0 e “vai 1”). Junte o “vai um” da coluna anterior e você tem o <b>somador completo</b>; encadeie 32 e a ALU soma qualquer número de 32 bits — carry correndo da direita pra esquerda, como a conta de caderno.</p>
+  <p><b>O segredo BCD:</b> muitas calculadoras não usam binário puro — guardam cada dígito decimal em 4 bits (<code>59 → 0101 1001</code>), pra tela receber os dígitos prontos. É a mesma raiz do problema que a matriz 4×N da casa estuda: dígitos decimais não são exatos em binário puro. O BCD resolve pro humano; a J.N.A resolve pras potências de 2. Dois capítulos do mesmo livro: <i>como representar para que a conta saia exata onde importa</i>.</p>
+  <div class="especialistas"><b>Para grandes especialistas:</b> a tabela-verdade é a especificação mais pura da engenharia: diz o que a porta faz, não como é feita — por isso dá pra trocar válvulas por transistores por CMOS sem mudar o comportamento. E a analogia “AND = multiplicar / OR = somar” vale pra <b>álgebra</b>, não pro <b>cronômetro</b>: no silício, AND, OR e XOR custam o mesmo (~1 ciclo). Uma analogia que ensina uma coisa não pode ser estendida pra ensinar outra sem aviso.</div>
+  <div class="cadeia">MEIO-SOMADOR ← (XOR = dígito · AND = vai-um) ← PORTAS ← TRANSISTORES; e o BCD ← escolha de formato (eficiente pro humano) vs binário (eficiente pro hardware)</div>
+  <p class="fio">Fio condutor: a ALU soma — mas não guarda nada. Quem segura os bits entre uma conta e outra? O registrador.</p>
+</section>
+
+<section class="cap" id="cI3">
+  <span class="tag">CAMADA I · CAP I·3</span>
+  <h2>Registradores, clock e o truque do complemento de 2</h2>
+  <p>O transistor comum esquece tudo quando a energia muda. O <b>flip-flop</b> é um transistor com memória: trava no último valor e fica ali até o próximo pulso do <b>clock</b> mandar trocar. Junte 8 flip-flops obedecendo ao mesmo clock e você tem um <b>registrador</b> de 8 bits — a memória mais rápida do chip, colada na ALU. O <b>registrador de deslocamento</b> é o primo que empurra todos os bits uma casa por pulso — é ele o <code>&lt;&lt;</code> e o <code>&gt;&gt;</code> do Cap 0.3.</p>
+  <p><b>Os negativos:</b> pra guardar <code>−5</code>, pega o 5 (<code>00000101</code>), inverte todos os bits e soma 1 (<code>11111011</code>). Aí o <b>mesmo</b> somador que soma positivos soma negativos, sem circuito novo — porque os negativos moram “no fim do odômetro”: em 000002, andar 3 pra trás dá a volta em 999999. É o mesmo espírito que, dois andares acima, fará o BIAS deslocar a régua dos expoentes pra nunca guardar expoente negativo.</p>
+  <div class="especialistas"><b>Para grandes especialistas:</b> o flip-flop é o momento em que o circuito vira <b>sequencial</b> (a saída depende do passado) — é o que separa uma calculadora de uma pedra. E o preço do complemento de 2 é o overflow de inteiros com sinal ser <b>UB em C</b>, com intervalo assimétrico (−128…+127): o mesmo tema do “expoente estourar o registrador” que a J.N.A blinda. Deslocar número negativo exige cuidado: o shift <b>aritmético</b> copia o bit de sinal; o <b>lógico</b> enche de zero e estraga o sinal.</div>
+  <div class="cadeia">PROGRAMA ← CICLO (buscar/ler/calcular/guardar) ← REGISTRADORES ← FLIP-FLOPS ← (PORTAS + realimentação) ← TRANSISTORES; tudo regido pelo CLOCK; e NEGATIVOS ← COMPLEMENTO DE 2 ← o mesmo somador</div>
+  <p class="fio">Fio condutor: portas somam, registradores guardam, o clock rege. Agora, o capítulo que tu pediste: a mesma equação de dois jeitos — executada pelo firmware, ou <b>vivida</b> pelas trilhas de cobre.</p>
+</section>
+
+<section class="cap" id="cI4">
+  <span class="tag">CAMADA I · CAP I·4 · CAPÍTULO NOVO</span>
+  <h2>A equação em trilhas de cobre: executada vs vivida</h2>
+  <p>Até aqui a equação <code>N = 4P + S</code> (o chunking Radix-4 do Cap 0.2) sempre apareceu como <b>instrução</b>: o chip lê <code>P&lt;&lt;2</code>, faz <code>|S</code>, gasta 1–2 ciclos. Mas existe uma segunda forma, a que o GoogleAI desenhou: a equação como <b>geometria</b>. Num FPGA, remontar <code>P</code> com <code>S</code> não é uma conta — é <b>soldar os fios de S nas duas casas vazias</b> que o deslocamento de P abriu:</p>
+  <pre class="cadeia">module corte_radix4 (input [7:0] N, output [7:0] R);
+  wire [5:0] P = N[7:2];   // o corte: parte esquerda
+  wire [1:0] S = N[1:0];   // a cauda de 2 bits
+  assign R = {P, S};       // remontar = concatenar barramentos
+endmodule</pre>
+  <p><b>Custo: zero portas, zero clock</b> — só o atraso de propagação dos elétrons. A equação deixou de ser um verbo (calcular) e virou um substantivo (a forma do circuito). <b>Executar</b> a equação custa ciclos; <b>ser</b> a equação custa só cobre.</p>
+  <h3>O gêmeo físico que mede: a Bancada 02</h3>
+  <p>A mesma equação, na forma <b>executada</b>, mora na bancada que soldamos: 8 chaves → <b>74HC165</b> (fotografa as chaves em paralelo, cospe serial) → <b>AVR</b> (faz o corte e remonta) → <b>74HC595</b> (recebe serial, acende 8 em paralelo) → resistores → <b>8 LEDs</b>. E é aí que a bancada vira o <b>quarto teste do Método da Casa em hardware</b>: trocando uma linha do <code>return</code>, os LEDs confessam a forma:</p>
+  <table>
+    <tr><th>Estado</th><th>Linha</th><th>Assinatura nos LEDs</th></tr>
+    <tr><td>Verdade</td><td><code>(P&lt;&lt;2)|S</code></td><td>espelho perfeito das chaves</td></tr>
+    <tr><td>Mentira blindada</td><td><code>((P&lt;&lt;2)|S)+1</code></td><td>+1 uniforme; 255→0 (odômetro)</td></tr>
+    <tr><td>Mentira silenciosa</td><td><code>(P&lt;&lt;2)|S+1</code></td><td>+1, mas N≡7 mod 8 → −3 (LED-fantasma quando S=0)</td></tr>
+  </table>
+  <p>E o <code>AUTO-TESTE 0–255 → 0/0/0</code> fecha os 256 valores <b>em texto</b>, sem ninguém contar LED em foto — a bancada audita a si mesma. A lição que fica é a do Cap 0.5 em luz: o compilador (e o cobre) leem a <b>forma</b>, não a <b>intenção</b> — a mentira silenciosa existe porque o <code>+</code> amarrou antes do <code>|</code>.</p>
+  <div class="especialistas"><b>Para grandes especialistas:</b> as duas formas ensinam a lição central em silício: a forma de expressão é o gatilho. No firmware, a expressão “aberta” destrava o otimizador; no FPGA, a expressão <i>é</i> o circuito. E o bug de precedência é o avesso didático: ele mostra que quem executa (compilador ou cobre) responde pela forma escrita, não pela intenção do autor. Por isso o capítulo fecha com a regra da casa: <i>quem projeta em cobre ou em código responde pela forma</i>.</div>
+  <div class="cadeia">{P,S} (concatenação) ← TRILHAS DE COBRE ← a equação como geometria (0 portas, só propagação); e (P&lt;&lt;2)|S ← FIRMWARE ← DESLOCADOR+OR ← PORTAS ← TRANSISTORES; e os 3 estados ← a FORMA da expressão ← o compilador/cobre leem forma, não intenção ← AUTO-TESTE 0–255 ← o 4º teste em hardware</div>
+  <p class="fio">Fio condutor: do transistor ao cobre, a equação pode ser executada ou vivida — e em ambas, é a forma que manda. Com o Átomo completo, subimos um andar: como o número é <b>guardado</b> quando ele tem vírgula, galáxias e vírus. Vem a Camada II · A Mente.</p>
+</section>
+
+<!-- ===================== PARTE 3.1 · O ÁTOMO, ENSINADO BRINCANDO (estilo Feynman) ===================== -->
+
+<section class="cap" id="cI-feynman">
+  <span class="tag">PARTE 3.1 · O ÁTOMO DE NOVO — MAS BRINCANDO DE CONSTRUIR</span>
+  <h2>Se não consigo criar, não entendo: o átomo montado à mão</h2>
+  <p>A Parte 3 te <i>contou</i> o átomo. Esta parte vai fazer diferente: vamos <i>construir</i>, peça por peça, porque a gente só entende de verdade o que consegue montar. E vamos começar de um lugar humilde — não de uma definição bonita, mas de uma coisinha que você pode quase tocar.</p>
+
+  <h3>1 · Comece pelo que você pode tocar: um interruptor</h3>
+  <p>Esquece “transistor” por um minuto. Pensa num interruptor de parede: ou deixa a corrente passar, ou não. Dois estados. Por que a máquina insiste em só dois estados, e não em dez, como o botão de volume? Porque com dois estados é <b>fácil ter certeza</b>. Se a luz está “meio acesa”, você não sabe se é sim ou não; mas “aceso/apagado” aguenta poeira, barulho, bateria fraca — e ainda dá pra ler certo. A máquina digital é isso: ela <b>joga informação fora de propósito</b> pra ganhar certeza. Todo o resto é nome: “transistor” é só o nome do interruptor de silício. Não se impressione com o nome; a coisa é simples.</p>
+
+  <h3>2 · Um jogo de duas perguntas: as portas</h3>
+  <p>Junte dois ou três interruptores e faça um jogo: “me diga quando a lâmpada acende”. Cada jeito de ligar é uma <b>porta</b>, e cada porta é, no fundo, <b>uma pergunta</b>:</p>
+  <table>
+    <tr><th>Porta</th><th>A pergunta que ela faz</th><th>Quando responde 1</th></tr>
+    <tr><td>AND</td><td>“os dois concordam?”</td><td>só 1·1</td></tr>
+    <tr><td>OR</td><td>“alguém concordou?”</td><td>se qualquer um for 1</td></tr>
+    <tr><td>XOR</td><td>“vocês são <b>diferentes</b>?”</td><td>só se diferirem</td></tr>
+    <tr><td>NOT</td><td>“qual é o contrário?”</td><td>inverte a entrada</td></tr>
+  </table>
+  <p>Repara na XOR: ela não soma, não multiplica — ela só pergunta <i>“são diferentes?”</i>. Guarda isso, porque é a semente de tudo.</p>
+
+  <h3>3 · A soma é só duas perguntas (e um boato que corre)</h3>
+  <p>Agora soma 1+1 como no caderno: dá “0 e vai 1”. Olha de novo: o <b>dígito</b> (0) é a resposta de “são diferentes?” (XOR), e o <b>“vai um”</b> (1) é a resposta de “os dois concordam?” (AND). Pronto — a soma de um bit é <b>duas perguntas</b>. E o pulo: o “vai um” de uma coluna é só mais uma pergunta na coluna seguinte. Então cola uma fileira dessas maquininhas e o vai-um <b>corre pela fileira como um boato</b>, de coluna em coluna, até a ponta. Você acabou de construir um somador — sem decorar nada, só perguntando.</p>
+
+  <h3>4 · Onde a resposta descansa: o registrador e o tambor</h3>
+  <p>O somador cospe a resposta, mas não guarda. A máquina precisa de um lugar pra segurar o número enquanto pensa no próximo passo. Como se guarda um bit? Com um circuito que <b>alimenta a si mesmo</b>: a saída volta pra entrada, como segurar uma porta aberta encostando nela. Isso é o flip-flop — um interruptor com memória. Enfileira oito e tens um registrador. E o clock? É só um <b>tambor que bate</b>: “agora! agora! agora!”. Sem o tambor, cada flip-flop escreveria na hora que quisesse e viraria bagunça. O clock não pensa; ele só marca o ritmo pra todo mundo escrever junto.</p>
+
+  <h3>5 · Nomes pros negativos: o truque do odômetro</h3>
+  <p>Queremos que a <b>mesma</b> máquina some e subtraia. Construir outra máquina seria burrice. Então fazemos o contrário: escolhemos um <b>jeito de escrever</b> os negativos pra que a soma de sempre dê certo. Olha o odômetro do carro: em 000002, anda 3 pra trás e ele não trava — dá a volta em 999999. Então os números “lá no fim” <i>são</i> os negativos. A máquina não sabe o que é negativo; nós é que arrumamos os nomes pra que a soma dela leia certo. Isso é o complemento de 2 — não um truque do silício, um truque da <b>escrita</b>.</p>
+
+  <h3>6 · A multiplicação que é só mudança de lugar</h3>
+  <p>Agora a joia. Multiplicar por 2 parece aritmética — mas olha: é só <b>empurrar todos os bits uma casa pra esquerda</b>. Ninguém multiplicou nada! O valor mudou porque <i>nós</i> combinamos que a casa vale o dobro. Então a “multiplicação” mais barata do chip é, na verdade, <b>mudança de lugar</b>. E aqui vem a parte deliciosa: pega um número, corta os dois últimos bits (chama de <code>S</code>) e o resto (chama de <code>P</code>). Remontar é <code>P×4 + S</code> — ou seja, empurrar P duas casas e encaixar S nas casas vazias. <b>Experimente:</b> 13 = <code>1101</code>; S=<code>01</code> (1), P=<code>11</code> (3); empurra P → <code>1100</code>, encaixa S → <code>1101</code> = 13. Você fez a conta com as mãos.</p>
+  <p>Agora o pulo que só quem constrói vê: num chip de <b>fios de verdade</b> (um FPGA), você nem empurra. Você <b>solta os fios de S nas duas trilhas vazias</b> que o deslocamento de P abriu. A “multiplicação” vira o <b>desenho da fiação</b>. A equação deixou de ser um verbo (calcular) e virou um substantivo (a forma do circuito). O que parecia aritmética era, o tempo todo, <b>geometria</b>.</p>
+
+  <h3>7 · Faça a máquina confessar</h3>
+  <p>O melhor jeito de entender uma máquina é <b>fazê-la mentir de propósito e assistir</b>. Montamos uma bancada: 8 chaves entram, o chip corta e remonta, 8 lâmpadas mostram. E dá pra trocar <i>uma linha</i> da receita:</p>
+  <table>
+    <tr><th>Receita</th><th>O que as lâmpadas confessam</th></tr>
+    <tr><td><code>(P&lt;&lt;2)|S</code> (verdade)</td><td>espelho perfeito das chaves</td></tr>
+    <tr><td><code>((P&lt;&lt;2)|S)+1</code></td><td>tudo uma casa adiante; 255 vira 0 (o odômetro)</td></tr>
+    <tr><td><code>(P&lt;&lt;2)|S+1</code></td><td>uma casa adiante, <b>exceto</b> quando a cauda é 3 — aí cai 3 pra trás (o +1 vazou pro lugar errado)</td></tr>
+  </table>
+  <p>E pra não confiar nem nos meus olhos, a bancada roda sozinha os 256 números e imprime quantas vezes a receita mentiu: <b>0 de 256</b> na verdade. Perguntar a todos, não a alguns — esse é o hábito.</p>
+
+  <div class="especialistas"><b>No espírito de Feynman:</b> o prazer aqui não está em decorar “ALU, registrador, flip-flop” — está em perceber que <i>nenhum desses nomes esconde magia</i>: são interruptores, perguntas, um tambor e um jeito esperto de escrever os números. Saber o nome não é saber a coisa; saber construir, sim. E a lição que fica pra carreira: quando algo parecer complicado, pergunte “que pergunta simples esta peça responde?” — e depois monte-a com as mãos (ou no papel). O que você consegue criar, você entende.</div>
+  <div class="cadeia">NOME ≠ COISA; e a coisa é: INTERRUPTOR (passa/não passa, 2 estados pra ter certeza) ← PORTA = UMA PERGUNTA (XOR “diferentes?”, AND “os dois?”) ← SOMADOR = duas perguntas + o boato do vai-um ← REGISTRADOR = porta que se segura aberta + CLOCK (o tambor) ← COMPLEMENTO DE 2 = escolher a escrita pra mesma máquina subtrair ← SHIFT = mudar de lugar, não multiplicar ← e 4P+S = a equação virando GEOMETRIA de fios; e a bancada que confessa ← fazer mentir de propósito ← perguntar aos 256, não a alguns</div>
+  <p class="fio">Fio condutor: construído o átomo à mão, ele deixa de ser mistério — vira interruptores, perguntas e um tambor. E a equação, vista de perto, é só fios bem soldados. Agora que o chão não assusta mais, podemos subir com calma: a vírgula que anda. Vem a Parte 4.</p>
+</section>
+
+<!-- ===================== PARTE 4 · CAMADA II · A MENTE ===================== -->
+
+<section class="cap" id="camada2">
+  <span class="tag">CAMADA II · A MENTE</span>
+  <h2>Como o número é guardado: a vírgula que anda</h2>
+  <p>Na Camada I o chip aprendeu a somar, deslocar e guardar <b>inteiros</b>. Mas o mundo não é inteiro: tem vírus de 10⁻⁷ e galáxias de 10³⁰⁸. Guardar a vírgula num lugar fixo seria confortável, porém pobre — ou você conta formigas, ou conta galáxias, nunca os dois. A solução foi deixar a vírgula <b>flutuar</b>, como na notação científica da escola: <code>6,02 × 10²³</code>. O padrão <b>IEEE 754</b> (1985, com William Kahan, o “pai do ponto flutuante”) decidiu guardar qualquer número em três campos:</p>
+  <table>
+    <tr><th>Campo</th><th>Bits (float / double)</th><th>O que compra</th></tr>
+    <tr><td>sinal</td><td>1 / 1</td><td>a direção (+ / −)</td></tr>
+    <tr><td>expoente</td><td>8 / 11</td><td>o <b>alcance</b> (o telescópio): ~10³⁰⁸ no double</td></tr>
+    <tr><td>mantissa</td><td>23 / 52</td><td>a <b>precisão</b> (a lupa): ~15–17 dígitos decimais</td></tr>
+  </table>
+  <p>A fórmula é <code>valor = (−1)ˢ × 1.mantissa × 2^(expoente − BIAS)</code>. E aqui mora o truque que responde à pergunta do CAP·00: o expoente precisa ser às vezes positivo, às vezes negativo — mas guardar “sinal do sinal” seria confuso. A sacada do <b>BIAS 127</b> é somar antes de guardar: o expoente real <code>−3</code> vira <code>124</code>; o <code>+5</code> vira <code>132</code>. <b>Analogia do termômetro sem números negativos:</b> ele marca “0 °C de verdade” como 127; se marca 130, está 3° acima; se 120, 7° abaixo. O termômetro nunca viu um negativo — e ainda assim representa o frio. É o mesmo espírito do complemento de 2, dois andares abaixo: <i>deslocar a régua pra nunca lidar com negativos</i>.</p>
+  <div class="especialistas"><b>Para grandes especialistas:</b> o BIAS tem um efeito colateral delicioso: com o expoente guardado sempre ≥ 0, dá pra comparar dois floats como se fossem inteiros sem sinal — um truque que acelera ordenação no hardware. E o BIAS não cai do céu: é <code>2^(k−1) − 1</code> (8 bits → 127; 11 bits → 1023). A regra, o −1074 e o 11/52 não estão em lugar nenhum do silício — são acordos entre pessoas; o silício só obedece.</div>
+  <div class="cadeia">VÍRGULA QUE ANDA ← notação científica; IEEE 754 ← SINAL + EXPOENTE(com BIAS) + MANTISSA ← acordo entre humanos; BIAS 127/1023 ← régua deslocada (2^(k−1)−1) ← mesmo espírito do complemento de 2 (Camada I); e o ALCANCE ← bits do expoente · a PRECISÃO ← bits da mantissa</div>
+  <p class="fio">Fio condutor: três campos que trocam entre si — alcance, precisão, direção. Mas o pacto tem um preço, e ele aparece na soma mais famosa da computação.</p>
+</section>
+
+<section class="cap" id="cII2">
+  <span class="tag">CAMADA II · CAP II·2</span>
+  <h2>O famoso 0,1 + 0,2 ≠ 0,3 — e o andar onde o erro é zero</h2>
+  <p>No decimal, <code>1/3</code> é dízima (<code>0,333…</code>); no binário, quem vira dízima é o <code>1/10</code>. Como a mantissa tem memória finita, o chip <b>corta</b> a dízima — e o pedacinho cortado é o <code>…00004</code> que assusta todo iniciante. Não é defeito: é a base 2 sendo fiel a si mesma. Some <code>0,1</code> um milhão de vezes em loop e os errinhos se acumulam; feche numa fórmula e o erro acontece uma vez só.</p>
+  <p>Mas há um andar onde o pacto é <b>perfeito</b>: as <b>potências de 2</b>. Nelas, a mantissa fica <b>inteiramente zerada</b> — o número mora inteiro no expoente, não há dízima pra cortar, e o erro é <b>0 ULP</b> (zero na menor unidade de erro que existe). <b>Analogia do elevador:</b> o prédio (o formato) marcou certos andares; o elevador só para neles. Querer o elevador pro “andar 2,718” é pedir o que o prédio não tem — aí é escada de novo. É exatamente esse andar que a Equação J.N.A usa: <code>2⁻ⁿ = 2 ÷ 2⁽ⁿ⁺¹⁾</code> vira “escreva o n no lugar certo do expoente”, e o mapa coincide bit a bit com o território.</p>
+  <table>
+    <tr><th>Grandeza</th><th>Em binário</th><th>Erro</th></tr>
+    <tr><td>0,1 / 0,2 / 0,3</td><td>dízima cortada pela mantissa finita</td><td>≠ 0 (o famoso …00004)</td></tr>
+    <tr><td>2, 4, 1024, 0,125…</td><td>mantissa <b>zero</b> — mora no expoente</td><td><b>0 ULP</b> (exato)</td></tr>
+  </table>
+  <div class="especialistas"><b>Para grandes especialistas:</b> a regra de ouro que sai daqui é dupla: <i>nunca compare float com <code>==</code></i> (use tolerância); e, quando a grandeza for potência de 2, lembre que ali o mapa coincide com o território. O 0 ULP da J.N.A não é sorte de implementação — é homomorfismo: a representação IEEE 754 da potência de 2 <i>é</i> o próprio expoente. E note a ponte com a Camada IV: o Vref de 2,048 V é querido na indústria porque faz o LSB do ADC virar potência de 2 — o mundo analógico cabendo exato no andar do elevador.</div>
+  <div class="cadeia">0,1+0,2≠0,3 ← 1/10 é dízima em base 2 ← mantissa finita corta; 0 ULP ← potência de 2 ← MANTISSA ZERO ← o número mora inteiro no expoente; e na Camada IV ← Vref 2,048 V ← LSB = potência de 2 ← o sensor vira shift</div>
+  <p class="fio">Fio condutor: o pacto compra alcance e precisão, e cobra em dízima — exceto no andar das potências de 2. Mas e quando o número é pequeno demais pro prédio? Aí a mantissa empresta os próprios bits, e o chão tem endereço exato.</p>
+</section>
+
+<section class="cap" id="cII3">
+  <span class="tag">CAMADA II · CAP II·3</span>
+  <h2>O fundo do poço é −1074 — e por que 11 e 52</h2>
+  <p>No double, a escada normal termina em <code>2⁻¹⁰²²</code>. Ali o padrão pendura uma <b>corda de emergência</b> (os <b>denormais</b>): a mantissa empresta os próprios 52 bits pra continuar descendo, degrau a degrau, até o fio 52. A conta do chão: <code>−1022 − 52 = −1074</code>. Passe dele (<code>2⁻¹⁰⁷⁵</code>) e não sobra bit: o número vira <code>0.0</code> (underflow). O −1074 não é magia — é uma soma: o fim da escada mais o comprimento da corda.</p>
+  <p><b>Por que 11 e 52?</b> Não é aleatório: é o equilíbrio entre o telescópio e a lupa. Com 11 bits de expoente o double alcança ~10³⁰⁸ (o universo observável tem “só” ~10⁸⁰ átomos); com 52 de mantissa, ~15–17 dígitos — o bastante pra medir a distância Terra–Lua com a nitidez de um fio de cabelo. Mais telescópio sem lupa é ver a galáxia como um borrão; mais lupa sem telescópio é ver o grão de areia nítido, mas nunca a galáxia.</p>
+  <div class="especialistas"><b>Para grandes especialistas:</b> o −1074 é derivado da divisão de bits (11/52), não uma constante da natureza — mude a divisão e o chão muda. Os denormais, que muitos tratam como lixo, são o que impede um buraco brusco perto do zero; desligá-los (flush-to-zero) troca continuidade por ciclos. E a J.N.A, ao trabalhar no expoente inteiro, preserva informação exatamente onde o float começa a tremer — o mesmo princípio que, na robótica, vira ponto fixo.</div>
+  <div class="cadeia">−1074 ← (−1022 do menor normal) − (52 bits da mantissa emprestados) ← divisão 11/52 ← IEEE 754; 2⁻¹⁰⁷⁵ → 0.0 ← underflow (acabou a corda); denormais ← continuidade perto do zero; e o 11/52 ← aposta do domínio (alcance × precisão)</div>
+  <p class="fio">Fio condutor: o formato é uma aposta; o chão, uma conta. Falta a distinção que separa os dois jeitos de o sistema “mentir” — e o remédio de cada um.</p>
+</section>
+
+<section class="cap" id="cII4">
+  <span class="tag">CAMADA II · CAP II·4</span>
+  <h2>0 ULP e UB blindado — o cinto que explode vs o airbag do manual</h2>
+  <p>Nem toda “operação perigosa” é igual. Há duas categorias, e o remédio é diferente: <b>(i) UB de linguagem C</b> — violação de contrato do padrão (shift por quantidade ≥ largura do tipo; divisão inteira por zero). Aqui o compilador pode fazer <i>qualquer coisa</i>: otimizar assumindo que não acontece, crashar, mentir em silêncio (o chip chegou a afirmar <code>2⁻³¹ = 2,0</code>). É o <b>cinto que explode</b>: o manual não promete nada. A cura é <b>prevenir</b>: <code>if (e &gt;= 32) return 0.0f;</code> ou a máscara seca <code>M = [(n+1) &lt; 32]</code>. <b>(ii) float-definido</b> — comportamento total e especificado pelo IEEE 754 (<code>x/+0.0 = +Inf</code>; <code>0.0/0.0 = NaN</code>; overflow → <code>Inf</code>). É o <b>airbag do manual</b>: não é confortável, mas o manual diz exatamente o que ele faz — então é <i>tratável</i> (<code>isinf</code>/<code>isnan</code>), não UB.</p>
+  <p>Juntando os quatro capítulos da Mente, os <b>quatro pilares</b> da corretude: (1) <b>base 2 com resíduo zero</b> — mantissa zero, 0 ULP; (2) <b>determinismo cross-platform</b> — é o padrão, não a biblioteca; (3) <b>domínio delimitado</b> — float32 até n≤30, double até n≤62; (4) <b>UB blindado</b> — a trava que intercepta o estouro antes do silício. Exatidão e segurança como duas faces da mesma estrutura: a geometria do formato dá o 0 ULP e impõe o registrador finito.</p>
+  <div class="especialistas"><b>Para grandes especialistas:</b> saber qual dos dois você está olhando muda o remédio: <i>UB se previne</i> (blindagem); <i>float-definido se trata</i> (testar <code>isinf</code>/<code>isnan</code>). Quando um log trouxer <code>Inf</code>/<code>NaN</code>, não entre em pânico: pergunte “é UB ou é float-definido?” — o primeiro é o sistema mentindo (cure a fronteira); o segundo é o sistema avisando (trate o sinal). E derive os quatro pilares de só duas premissas — “o formato é IEEE 754” e “o registrador tem largura finita”. Se conseguir, você não decorou: entendeu de dentro pra fora.</div>
+  <div class="cadeia">0 ULP ← mantissa 0 ← IEEE 754; UB BLINDADO ← intercepta o UB-de-C (shift ≥ largura) ANTES do silício ← if(e&gt;=32) / M=[(n+1)&lt;32]; float-definido (÷0.0, overflow, 0/0) ← DEFINIDO pelo IEEE-754 ← tratável com isinf/isnan; e os 4 pilares ← (base 2) + (padrão, não libm) + (domínio) + (blindagem) ← REGISTRADOR FINITO + FORMATO IEEE</div>
+  <p class="fio">Fio condutor: a Mente está completa — o número é guardado em três campos, mente por dízima, pesa só onde não há tradutor, e tem chão e teto com endereço exato. Com o átomo, o operário e a vírgula na mão, a máquina está pronta pra amar a matemática que combina com ela: a dos passos iguais. Vem a Camada III.</p>
+</section>
+
+<!-- ===================== PARTE 5 · CAMADA III · A MATEMÁTICA ===================== -->
+
+<section class="cap" id="camada3">
+  <span class="tag">CAMADA III · A MATEMÁTICA</span>
+  <h2>A máquina ama passos iguais — e formas que ela reconhece</h2>
+  <p>A Camada II mostrou como o número é <b>guardado</b>. Esta camada mostra qual matemática o silício <b>devora com prazer</b> — e qual ele engasga. A regra que atravessa tudo: a máquina não gosta de qualquer conta; gosta da conta que combina com o jeito que ela foi construída — <b>passos regulares</b> e <b>potências de 2</b>. Por isso, antes do corpo do robô, precisamos de quatro famílias de ideia: identidades, progressões, o operador de corte e a normalização local.</p>
+</section>
+
+<section class="cap" id="cIII1">
+  <span class="tag">CAMADA III · CAP III·1</span>
+  <h2>Identidades: a porta que abre com qualquer chave</h2>
+  <p>Uma <b>equação</b> é uma pergunta com resposta específica: em <code>2x = 4</code>, o <code>x</code> só pode ser 2. Uma <b>identidade</b> é diferente — é uma verdade que vale para <b>qualquer</b> número que você enfiar no lugar das letras. <code>(x+y)² = x² + 2xy + y²</code> funciona com 3 e 2, com um milhão e meio, com negativos: sempre. Por isso identidades são os pilares da matemática — elas não resolvem um problema, elas <b>organizam</b> todos os problemas de uma área.</p>
+  <p><b>Analogia da fechadura vs a porta sem tranca:</b> uma equação é uma fechadura que só abre com uma chave (a solução). Uma identidade é uma porta sem tranca — aberta para qualquer chave do universo, porque os dois lados são a mesma coisa vestida de roupa diferente. A Identidade de Euler, <code>e^(iπ) + 1 = 0</code>, é a porta mais famosa: junta as cinco constantes fundamentais num equilíbrio absoluto. A trigonométrica <code>sin²x + cos²x = 1</code> é o Teorema de Pitágoras morando num círculo.</p>
+  <h3>Como saber se é identidade — os três testes clássicos + o quarto da casa</h3>
+  <table>
+    <tr><th>Teste</th><th>Como fazer</th><th>O que prova (e o que NÃO prova)</th></tr>
+    <tr><td>1 · numérico (falsificação)</td><td>substitua por valores <b>absurdos</b> — evite só 0 e 1, que mascaram erros</td><td>se divergir, <b>não</b> é identidade; se coincidir, é só <b>candidata</b></td></tr>
+    <tr><td>2 · manipulação (de um lado só)</td><td>simplifique o lado complexo até igualar o outro, <b>sem</b> passar termo de um lado pro outro</td><td>transforma candidata em identidade por construção</td></tr>
+    <tr><td>3 · formal (expansão / indução)</td><td>substitua por definições mais fundamentais, ou prove por indução</td><td>garante a verdade para <b>todos</b> os valores</td></tr>
+    <tr><td>4 · a conta da legenda <i>(o que a casa acrescentou)</i></td><td>refaça, você mesmo, a verificação numérica impressa junto da derivação</td><td>pega o erro que mora na <b>legenda</b>, não na fórmula</td></tr>
+  </table>
+  <p>É o quarto teste que pegou as quatro legendas mentirosas do projeto (<code>25+15−2=32</code>, <code>n=10→128</code>, a legenda congelada, o rótulo “float emulado”). E a identidade da J.N.A, <code>2⁻ⁿ = 2/2⁽ⁿ⁺¹⁾</code>, passa nos três clássicos: numericamente (qualquer n), por manipulação (lei dos expoentes), e formalmente (é rearranjo algébrico). Por isso o 0 ULP medido não é sorte — é consequência de uma verdade universal aplicada ao formato IEEE 754.</p>
+  <div class="especialistas"><b>Para grandes especialistas:</b> identidades são isomorfismos disfarçados de igualdade — dizem que duas construções aparentemente distintas são o mesmo objeto visto de dois ângulos. E o método de testá-las (falsificação → manipulação → prova → conta da legenda) é o mesmo esqueleto de auditar um dossiê: <i>tente derrubar antes de aceitar</i>. Beleza sem prova é palpite; prova sem contraexemplo tentado é fé; legenda não conferida é o lugar onde o palpite se fantasia de prova.</div>
+  <div class="cadeia">IDENTIDADE ← verdade pra qualquer valor ← testada por (numérico + manipulação + prova formal + CONTA DA LEGENDA) ← mesmo gesto de auditar um dossiê; e a J.N.A 2⁻ⁿ=2/2⁽ⁿ⁺¹⁾ ← identidade por lei dos expoentes ← 0 ULP no IEEE 754 (mantissa zero)</div>
+  <p class="fio">Fio condutor: identidades organizam todos os problemas de uma área. A P.A. pega uma dessas verdades (a fórmula do termo geral) e a põe em movimento — criando sequências de passos iguais. E é aí que a matemática encontra o computador.</p>
+</section>
+
+<section class="cap" id="cIII2">
+  <span class="tag">CAMADA III · CAP III·2</span>
+  <h2>Progressão Aritmética: passos iguais, do cofrinho ao silício</h2>
+  <p>Uma <b>P.A.</b> é uma sequência em que você soma sempre o mesmo valor (a razão <code>r</code>): <code>3, 11, 19, 27, …</code> (razão 8). A fórmula do termo geral é <code>a_n = a_1 + r·(n−1)</code>. A sacada que tira o medo é separar <b>posição</b> de <b>valor</b>: a vaga 14 do estacionamento (<code>n=14</code>) não é o carro que está nela (<code>a_14</code>).</p>
+  <p><b>Analogia do estacionamento:</b> a fórmula te diz qual carro está em qual vaga sem você andar pelo estacionamento inteiro. E quando você quer saber <i>quais</i> termos caem num intervalo, monta uma <b>inequação</b> — e aqui vem a pegadinha que vale ouro: <code>n</code> é posição, e posição só pode ser <b>inteira</b>. Então você arredonda pra cima na ponta de baixo e pra baixo na ponta de cima. Guarde esse arredondamento: ele reaparece, quatro camadas acima, como o <b>clamp</b> que impede o acumulador do robô de estourar (o anti-windup do PID).</p>
+  <h3>A soma de Gauss: o primeiro “O(1)” que um estudante encontra</h3>
+  <p>O jovem Gauss, mandado somar 1+2+…+100, viu que <code>1+100 = 101</code>, <code>2+99 = 101</code>, <code>3+98 = 101</code> — sempre 101, em 50 pares — e respondeu <code>5050</code> em segundos. A fórmula <code>S_n = (a_1 + a_n)·n / 2</code> faz a soma em 3 operações, não importa se <code>n</code> é 100 ou 1 bilhão. Isso é <b>strength reduction</b>: trocar N somas por uma forma fechada — o mesmo princípio que, no silício, troca <code>pow</code> por shift na J.N.A. E o “÷2” da fórmula é de graça: no binário, dividir por 2 é só arrastar os bits (<code>&gt;&gt; 1</code>), 1 ciclo.</p>
+  <h3>A P.A. dentro do chip: por que a ULA a devora</h3>
+  <p>Quando o computador guarda uma lista na memória, põe os elementos <b>um depois do outro</b>. Se o primeiro está no endereço <code>1000</code> e cada inteiro ocupa 4 bytes, os endereços formam uma P.A. de razão 4 — e a fórmula <code>endereço(n) = base + tam·(n−1)</code> é o termo geral. Por isso acessar <code>v[n]</code> é <b>O(1)</b>: a CPU calcula o endereço sem percorrer nada. E um circuito esperto, o <b>Hardware Prefetcher</b>, percebe o padrão e busca o próximo da RAM <i>antes</i> de você pedir — 0 Cache Miss. Dados espalhados (lista encadeada) matam o prefetcher. Por isso “converter lista espalhada em vetor contíguo” é uma das otimizações mais baratas e poderosas que existem.</p>
+  <div class="especialistas"><b>Para grandes especialistas:</b> a P.A. é o ponto onde a matemática discreta e a arquitetura de memória viram a mesma coisa: localidade espacial É a regularidade da P.A. Junte com a soma de Gauss e você tem o mapa do desempenho real: mantenha os dados em P.A. (contíguos) e as contas em forma fechada (O(1)) — e o chip voa. E lembre do que você mediu no Uno: com constantes, o compilador dobrou o loop (constant folding, os “4 µs”); com <code>volatile</code>, o loop rodou de verdade. Medir sem <code>volatile</code> é medir o tradutor, não o chip.</div>
+  <div class="cadeia">P.A. ← passos iguais (razão r) ← termo geral a_n = a_1 + r(n−1); SOMA DE GAUSS ← strength reduction (O(N)→O(1)) ← mesmo princípio da J.N.A; “÷2” = &gt;&gt;1 (1 ciclo); ENDEREÇAMENTO ← P.A. de endereços ← acesso O(1) ← PREFETCHER (0 Cache Miss); e a INEQUAÇÃO de duas pontas ← n inteiro ← embrião do clamp/anti-windup (Camada IV)</div>
+  <p class="fio">Fio condutor: a P.A. dá à ULA adições de 1 ciclo e ao prefetcher endereços previsíveis; a forma fechada dá O(1) e exatidão. Mas há um jeito de ler bits que é, ele mesmo, uma P.A. de operações — o Horner — e a casa o estendeu. Próximo: o operador de corte.</p>
+</section>
+
+<section class="cap" id="cIII3">
+  <span class="tag">CAMADA III · CAP III·3 · CAPÍTULO DA CASA</span>
+  <h2>O operador de corte: Horner, chunking Radix-4 e as descobertas da casa</h2>
+  <p>O <b>Horner</b> (<code>ac = ac*2 + bit</code>) é como todo processador lê bits — e você já o viu na Parte 0. O <b>operador de corte</b> é o gesto de escolher <i>onde</i> cortar a string binária: <code>N = prefixo·2^k + cauda</code>. Cada escolha de <code>k</code> reproduz uma técnica conhecida (LSB, MSB, Horner, campos por posição). A casa o estendeu de dois jeitos.</p>
+  <h3>Chunking Radix-4: ler 2 bits de uma vez (a descoberta cognitiva)</h3>
+  <p>Cortar <code>k=2</code> dá <code>N = 4P + S</code>, com <code>P = N&gt;&gt;2</code> e <code>S = N &amp; 0x03</code>. Remontar é <code>(P&lt;&lt;2) | S</code> — que no Verilog vira <code>{P, S}</code>, a fiação de cobre da Camada I·4. Isso é o <b>Horner aplicado à base 4</b> (Radix-4): reduz pela metade a profundidade do cálculo. O GoogleAI confirmou: é co-descoberta de uma técnica de hardware industrial. Mas o valor <i>cognitivo</i> é da casa: no A/B do autor, <code>4P+S</code> venceu <code>3P+P+S</code> para o cérebro dele — porque expõe o ingrediente ativo (o corte) e esconde o ruído. A forma que encaixa no gargalo (memória de trabalho) é a que vence — a mesma tese do Capítulo 5 do outro livro.</p>
+  <h3>Produto de 2 fatores e a matriz 4×N (com as fronteiras carimbadas)</h3>
+  <table>
+    <tr><th>Peça da caderno</th><th>Regra</th><th>Fronteira carimbada</th></tr>
+    <tr><td>Produto de 2 fatores</td><td><code>A = N &amp; -N</code> (bit mais baixo), <code>B = N &gt;&gt; a</code>; <code>N = A×B</code></td><td>exato para <b>todo N ≥ 1</b>; a versão ingênua “segmentar a cada 1” falha (7 → 1×3×3 = 9) — exata só com popcount ≤ 2</td></tr>
+    <tr><td>Matriz 4×N</td><td><code>S = 100c + 34d − 15u + 32</code>; erro <code>= 8·(3d − 2u + 4)</code></td><td>com a correção, fecha para <b>todos os 900</b> números de 100–999; é <b>peça didática</b> (exige divisões por 10, caras em hardware), não algoritmo competitivo</td></tr>
+  </table>
+  <div class="especialistas"><b>Para grandes especialistas:</b> o operador de corte é a linguagem com escopo: nomear o corte mostra que paridade, intervalo, Horner, RGB565 e matriz são o mesmo gesto. A contribuição da casa não é o binário (prior art) — é tratar a <b>string</b> como objeto, com as fronteiras anotadas. E note o carimbo: o chunking Radix-4 é co-descoberta de técnica conhecida; o que é nosso é a leitura cognitiva e a delimitação.</div>
+  <div class="cadeia">CORTE (P,S) ← N = prefixo·2^k + cauda ← NOTACAO POSICIONAL; CHUNKING RADIX-4 (4P+S) ← HORNER em base 4 ← reduz profundidade pela metade; {P,S} ← TRILHAS DE COBRE (Camada I·4); PRODUTO 2 FATORES ← N &amp; -N ← exato ∀N≥1 (ingênua só popcount≤2); MATRIZ 4×N ← peça didática + correção 8·(3d−2u+4)</div>
+  <p class="fio">Fio condutor: o corte responde “o que perguntar ao número”. Mas e quando a conta produz dígitos <b>fora do alfabeto</b> (8, 9 na subtração; 2, 3 na soma)? Aí entra a normalização local — o mesmo gesto do meio-somador da Camada I.</p>
+</section>
+
+<section class="cap" id="cIII4">
+  <span class="tag">CAMADA III · CAP III·4</span>
+  <h2>Normalização local: quando a conta produz dígitos fora do alfabeto</h2>
+  <p>Some <code>1+1</code> em binário: dá <code>0</code> e “vai 1”. O dígito local é <code>t mod 2</code> (paridade) e o vizinho recebe <code>t // 2</code>. Reconheceu? É a tabela do <b>meio-somador</b> da Camada I·2 (XOR = dígito, AND = vai-um). A <b>normalização local</b> é isso: consertar o dígito fora do alfabeto olhando só para ele e o vizinho, sem propagar carry longo. Na subtração decimal, é o <code>9→1</code> e o <code>8→0</code> com empréstimo de 1 — o mesmo gesto, sinal trocado.</p>
+  <h3>O lema do bit isolado e o gap de 8</h3>
+  <p>Quando o dígito fora do lugar é uma potência de 2 (um “1” solto na casa <code>k</code>), a normalização ganha forma limpa: <code>x − (x &amp; 8) = x &amp; ~8</code> — subtrair o bit isolado é o mesmo que desligá-lo com uma máscara. É o caso particular do operador de corte em que a cauda é 1 bit — e é por isso que a J.N.A, na forma de máscara de bit, encosta nas portas lógicas no chão do Teste F. O <b>gap de 8</b>: para todo <code>n</code> com <code>(n &amp; 8) = 0</code>, <code>n &amp; ~8 = n</code> — o lema é identidade (não faz nada) sobre a metade dos inteiros. Não é defeito; é a fronteira natural.</p>
+  <p>E é aqui que a bancada da Camada I·4 vira a confissão em hardware: os três estados (<code>(P&lt;&lt;2)|S</code> espelho; <code>((P&lt;&lt;2)|S)+1</code> translação; <code>(P&lt;&lt;2)|S+1</code> o −3 quando N≡7 mod 8) são exatamente a normalização local sendo executada, quebrada e confessada pelos LEDs — com o AUTO-TESTE 0–255 fechando os 256 valores em texto.</p>
+  <div class="especialistas"><b>Para grandes especialistas:</b> a normalização local é o mesmo gesto em subtração e soma — só muda o sinal; e o lema do bit isolado é o corte quando a cauda é potência de 2. A fronteira (popcount, gap) é o que separa “identidade” de “caso particular”. E a bancada mostra ao vivo que a <b>forma</b> da expressão decide qual normalização o silício executa — o compilador e o cobre leem forma, não intenção.</div>
+  <div class="cadeia">NORMALIZAÇÃO LOCAL ← (t mod 2 = dígito · t//2 = vai-um) ← MEIO-SOMADOR (XOR+AND) ← PORTAS; 9→1 / 8→0 ← mesmo gesto, sinal trocado; LEMA DO BIT ISOLADO x−(x&amp;8)=x&amp;~8 ← corte com cauda=1 bit ← J.N.A como máscara; GAP DE 8 ← fronteira natural; e os 3 ESTADOS da bancada ← a normalização executada/quebrada/confessada</div>
+  <p class="fio">Fio condutor: a normalização local resolve um dígito por vez. Mas o que a máquina ama, no fundo, é quando ela <b>nem precisa</b> normalizar — quando a conta já vem em passos iguais e forma fechada. Próximo: o que a máquina ama, e as quatro caras do zero.</p>
+</section>
+
+<section class="cap" id="cIII5">
+  <span class="tag">CAMADA III · CAP III·5</span>
+  <h2>O que a máquina ama — e as quatro caras do “= 0”</h2>
+  <p>Juntando tudo: a máquina ama <b>passos iguais</b> (P.A.), <b>formas fechadas</b> (Gauss, O(1)) e <b>potências de 2</b> (shift). A <b>multiplicação</b> que ela devora é a soma deslocada: <code>N × M = Σ (N &lt;&lt; k)</code> para cada bit 1 de M — cada parcela é um corte, cada soma é normalização local. E a <b>divisão</b> que ela dá de graça é por potência de 2: <code>N / 2^k = N &gt;&gt; k</code> — o corte sozinho resolve, o resto é a cauda. Para outros divisores, <b>não há correção universal</b> — fronteira carimbada.</p>
+  <h3>As quatro caras do “= 0” (e a quinta que abre o corpo)</h3>
+  <table>
+    <tr><th>Leitura do “= 0”</th><th>O que significa</th><th>Onde aparece</th></tr>
+    <tr><td>equilíbrio absoluto</td><td>todos os termos se cancelaram</td><td><code>(n−b)+(b−n)=0</code>; Euler <code>e^(iπ)+1=0</code></td></tr>
+    <tr><td>raiz da função</td><td>o ponto onde a curva cruza o eixo X</td><td>inequações da P.A. (onde a sequência entra/sai do intervalo)</td></tr>
+    <tr><td>exit code (sucesso)</td><td>o programa terminou sem erro</td><td><code>return 0;</code> no C</td></tr>
+    <tr><td>erro nulo (0 ULP)</td><td>o mapa coincide com o território</td><td>a J.N.A em potências de 2 (mantissa zero)</td></tr>
+  </table>
+  <p>Confundir as quatro é confundir a resposta com a pergunta. E há uma quinta leitura, a mais pesada, que abre a próxima camada: <b>zero surpresas no pior caso</b> — o fail-safe é o zero que você garante quando todos os outros zeros somem. É a dobradiça para o Corpo.</p>
+  <div class="especialistas"><b>Para grandes especialistas:</b> reconhecer <i>qual</i> zero está em jogo é habilidade de leitura técnica que separa depuração de adivinhação. Quando um log trouxer <code>0</code>, pergunte: equilíbrio, raiz, sucesso ou erro nulo? E note a simetria com a Camada II: lá o <code>Inf</code>/<code>NaN</code> exigiam “UB ou float-definido?”; aqui o <code>0</code> exige “qual zero?”. As duas perguntas são o mesmo método — nomear a categoria antes de reagir — aplicado aos dois extremos da reta.</div>
+  <div class="cadeia">MÁQUINA AMA ← (passos iguais = P.A.) + (formas fechadas = O(1)) + (potências de 2 = shift); MULTIPLICAÇÃO ← soma deslocada Σ(N&lt;&lt;k) ← cada parcela um corte; DIVISÃO POR 2^k ← N&gt;&gt;k ← corte sozinho resolve; “= 0” ← (equilíbrio + raiz + exit code + 0 ULP) + 5ª leitura (zero surpresas / fail-safe) ← dobradiça pra Camada IV</div>
+  <p class="fio">Fio condutor: a matemática que o silício devora é a dos passos iguais e das potências de 2 — e o zero tem quatro caras, mais uma quinta que é responsabilidade. Com o átomo, a mente e a matemática na mão, falta ver o que acontece quando essa matemática sai do chip e toca o mundo: quando o bit vira movimento, luz e força. Vire a página — vem o Corpo.</p>
+</section>
+
+<!-- ===================== PARTE 6 · CAMADA IV · O CORPO ===================== -->
+
+<section class="cap" id="camada4">
+  <span class="tag">CAMADA IV · O CORPO</span>
+  <h2>O bit vira movimento — e o mundo responde</h2>
+  <p>Até aqui, tudo aconteceu <b>dentro</b> do chip: números entrando, números saindo, o mundo lá fora imóvel. Um <b>robô</b> é o que acontece quando o chip decide mexer no mundo — e, mais importante, quando o mundo responde, e a resposta volta pro chip na volta seguinte do loop. Essa ida-e-volta é a <b>malha fechada</b>, e é ela que separa uma calculadora (devolve um número e pronto) de um robô (age, o mundo muda, e a mudança vira a próxima leitura). Um termostato é um robô. Um carrinho que segue linha é um robô. O braço de uma fábrica é um robô. O que os une não é o tamanho nem a inteligência — é um ciclo de três passos rodando sozinho, para sempre, até tirar a bateria: <b>perceba → pense → aja</b>.</p>
+  <p><b>Para a criança:</b> atravessar a rua é um robô. Você <i>percebe</i> (olha o sinal e os carros), <i>pensa</i> (“posso ir? espero?”), <i>age</i> (anda ou para) — e repete a cada passo. O robô é isso, só que os “olhos” são sensores, o “cérebro” é um chip, e as “pernas” são motores. E o ciclo roda milhares de vezes por segundo, porque o mundo físico não espera.</p>
+  <div class="especialistas"><b>Para grandes especialistas:</b> a definição operacional de robô é <i>sistema em malha fechada com o mundo físico</i>. Cada pedaço é um conceito que você já tem: o sensor é um ADC, o cérebro é a pilha transistor→ALU→firmware da Camada I, o atuador é PWM, o loop é o <code>for</code> da Camada III. A robótica não acrescenta mágica — acrescenta o <b>mundo como variável do loop</b>. E é por isso que ela exige uma ética que a calculadora não exige: a calculadora erra um número na tela; o robô erra no mundo, onde há gente.</div>
+  <div class="cadeia">ROBÔ ← loop perceba‑pense‑aja (malha fechada: o mundo age de volta) ← (SENSOR ← ADC ← mundo analógico) + (CÉREBRO ← CPU+firmware ← CAMADA I) + (ATUADOR ← PWM/GPIO) ← e sobre o loop ← INTENÇÃO / fail‑safe (Camada V)</div>
+  <p class="fio">Fio condutor: o primeiro passo do loop é perceber — e perceber, num mundo contínuo, exige traduzir o analógico em bits.</p>
+</section>
+
+<section class="cap" id="cIV2">
+  <span class="tag">CAMADA IV · CAP IV·2</span>
+  <h2>Sensores: o mundo contínuo virando degraus</h2>
+  <p>O mundo é <b>contínuo</b>: a luz não vem em degraus, a temperatura não pula de 1 em 1 grau. Mas o cérebro do robô só entende bits. Quem traduz é o <b>sensor</b> mais o <b>ADC</b> (conversor analógico-digital): o sensor vira o fenômeno numa <b>tensão</b>, e o ADC fatia essa tensão em <b>degraus</b> — 1024 degraus num ADC de 10 bits, 4096 num de 12. Quanto mais degraus, mais fiel a tradução.</p>
+  <p><b>Analogia de medir chuva com copos:</b> a chuva cai contínua, mas você só sabe contar <i>copos cheios</i>. O <b>Vref</b> (tensão de referência) é o <i>tamanho do copo</i>. Se o copo vai até 5 V, cada degrau de 10 bits vale ~4,9 mV — um número feio. Se o copo vai até <b>2,048 V</b>, cada degrau vale exatamente <b>2 mV</b> — uma potência de 2 limpa. Reconheceu? Converter “degrau → milivolt” vira <b>shift</b>, não multiplicação por decimal. É por isso que 2,048 V é a referência querida na indústria: ela transforma uma grandeza decimal numa conta de inteiros e shifts — a língua nativa do silício.</p>
+  <p><b>E o ruído é o professor cruel:</b> o sensor mente um pouquinho a cada leitura (poeira, vibração, interferência). Por isso o robô nunca confia numa leitura só — ele <b>filtra</b> (média móvel, ou um filtro IIR — exatamente o filtro do dossiê que dorme 77,6% do tempo). Filtrar é “ouvir várias vezes e tirar a teimosia do acaso”. E filtrar sem float, num chip sem FPU, é <b>ponto fixo</b> — o próximo capítulo.</p>
+  <div class="especialistas"><b>Para grandes especialistas:</b> as três armadilhas do sensor: (1) <i>resolução</i> — um ADC de 10 bits num copo de 5 V não enxerga variação menor que ~5 mV; pedir além é pedir milagre. (2) <i>Vref</i> — se Vref deriva com a bateria, o degrau deriva e a leitura deriva junto; por isso referência estável, e por isso 2,048 V (LSB = potência de 2 = shift). (3) <i>ruído</i> — uma leitura é uma amostra, não a verdade; filtrar é obrigatório. O sensor entrega um número de <i>mantissa suja</i> (o mundo não é potência de 2); o robô sério converte pra ponto fixo antes de controlar.</div>
+  <div class="cadeia">LEITURA CONFIÁVEL ← filtro (média / IIR em ponto fixo) ← várias amostras ← ADC (degraus = bits) ← Vref (2,048 V = LSB potência de 2 = shift) ← sensor (fenômeno → tensão) ← mundo contínuo; e o ruído ← obriga a nunca confiar numa leitura só</div>
+  <p class="fio">Fio condutor: o sensor entrega bits ao cérebro; mas o robô não existe pra olhar o mundo — existe pra mexer nele. Próximo: os músculos.</p>
+</section>
+
+<section class="cap" id="cIV3">
+  <span class="tag">CAMADA IV · CAP IV·3</span>
+  <h2>Atuadores e PWM: dois estados virando um dial contínuo</h2>
+  <p>Se o sensor é o sentido, o <b>atuador</b> é o músculo: motor, LED, solenoide, alto-falante. E aqui vem a sacada: o cérebro só sabe mandar <b>0 ou 1</b> por pino. Então como ele diz ao motor “vá na metade da força”? Com <b>PWM</b> (modulação por largura de pulso): ele <i>pisca</i> o pino rápido demais pro motor perceber, e varia <i>quanto tempo</i> fica ligado em cada ciclo. 50% ligado = metade da força; 25% = um quarto. O motor, por inércia, <b>sente a média</b> — como o seu olho vê um LED piscando a 1 kHz como “meio aceso”.</p>
+  <p><b>Analogia da torneira que só abre ou fecha:</b> pra encher um copo “pela metade”, você abre 1 segundo, fecha 1 segundo, repete — o copo enche na média. O PWM é isso em elétrico: a torneira é o pino, o copo é o motor, e a fração de tempo aberto (o <i>duty cycle</i>) é a “força”. E a frequência do piscar é, na maioria dos timers, uma <b>potência de 2</b> — configurar o divisor do timer pra gerar 1 kHz, 4 kHz, 8 kHz é <b>shift</b> no registrador do clock. O PWM, portanto, é o deslocador do Lab 01 trabalhando no <i>tempo</i>.</p>
+  <div class="especialistas"><b>Para grandes especialistas:</b> o PWM prova que “só 0 e 1” não limita o robô a “ligado/desligado” — com o <i>tempo</i> como terceira dimensão, dois estados viram um dial contínuo. Mas atenção ao que o PWM <b>não</b> é: não é precisão de <i>posição</i> num motor DC sem encoder — pra isso você precisa <i>medir</i> o giro e fechar malha. O PWM sozinho é <i>malha aberta</i>: você manda 50% e <i>torce</i>. Com carga variável, não é metade. Daí o fio pro próximo: agir no escuro é chutar; o que transforma chute em controle é olhar o resultado e corrigir.</div>
+  <div class="cadeia">AÇÃO PROPORCIONAL ← PWM (duty = fração de tempo ligado) ← timer (frequência = divisor do clock = shift) ← pino digital (0/1); e pra posição/força real ← MALHA FECHADA (medir o efeito e corrigir)</div>
+  <p class="fio">Fio condutor: o cérebro percebe e age; mas agir no escuro é chutar. O que transforma chute em controle é o loop fechado — o termostato que mora em tudo.</p>
+</section>
+
+<section class="cap" id="cIV4">
+  <span class="tag">CAMADA IV · CAP IV·4</span>
+  <h2>O loop de controle: o termostato, em ponto fixo</h2>
+  <p><b>Realimentação</b> é a ideia mais importante da robótica, e você já a conhece: é o termostato. Mede, compara com o alvo, e corrige. O jeito clássico chama <b>PID</b>, e dá pra entender sem fórmula: <b>P</b> (proporcional) = “errou muito? corrige muito”; <b>I</b> (integral) = “está errando <i>há tempo</i>? vai acumulando correção, pra matar o errinho teimoso que o P sozinho não zera”; <b>D</b> (derivada) = “o erro está <i>crescendo</i>? freia antes, pra não passar do ponto”.</p>
+  <p><b>Analogia da vassoura na palma da mão:</b> P = a vassoura tombou pra direita, você move a mão pra direita na mesma medida. D = ela está caindo rápido, você move a mão mais rápido que o tombo, pra “chegar antes”. I = se a sua mão tem uma folga constante, a vassoura fica sempre um tiquinho torta; o I percebe “torta há 2 segundos” e compensa a folga. Sem D, você oscila; sem I, fica com erro fixo; sem P, nem começa.</p>
+  <h3>Onde a P.A. e o ponto fixo entram</h3>
+  <p>O termo <b>I soma</b> o erro a cada volta — uma acumulação —, e em ponto fixo ela é um somador inteiro com um teto: o <b>anti-windup</b>, que é <i>exatamente</i> o arredondamento de <code>n</code> e a “cerca de duas pontas” que você aprendeu na Camada III (a inequação vira <code>clamp</code>). O <b>D subtrai</b> o erro anterior do atual — uma diferença inteira, barata. E o loop roda a uma <b>frequência fixa</b> (ex.: 100 Hz), que é uma <b>P.A. no tempo</b>: o instante da próxima leitura é <code>t₀ + k·Δt</code>. Ou seja, o PID é, por dentro, <b>somas e diferenças em ponto fixo rodando num clock de P.A.</b> — a Camada III vestida de controle. E os ganhos Kp/Ki/Kd viram constantes em Q-format: multiplicar por ganho = multiplicar inteiro + shift de volta.</p>
+  <table>
+    <tr><th>Termo</th><th>Reage a</th><th>Se faltar</th><th>Se exagerar</th></tr>
+    <tr><td>P</td><td>tamanho do erro agora</td><td>lento, não chega</td><td>oscila, treme</td></tr>
+    <tr><td>I</td><td>erro acumulado no tempo</td><td>erro fixo residual</td><td>windup, passa do ponto</td></tr>
+    <tr><td>D</td><td>velocidade do erro</td><td>passa do ponto, oscila</td><td>reage a ruído, treme</td></tr>
+  </table>
+  <div class="especialistas"><b>Para grandes especialistas:</b> o PID é onde os erros de float viram <i>oscilação física</i> — um I que acumula em float pode derivar; um D que diferencia ruído amplifica o ruído. Por isso robôs sérios fazem PID em <b>ponto fixo</b>: o acumulador do I é um inteiro com teto (<code>clamp</code> = anti-windup), o D usa diferença inteira, e os ganhos são constantes em Q-format. E a frequência do loop, fixa, é o que torna I e D <i>calibráveis</i> — se o Δt varia, os ganhos variam junto e o robô fica “bêbado”. Daí o timer por interrupção (não <code>delay</code>), que é tempo real.</div>
+  <div class="cadeia">CONTROLE ESTÁVEL ← PID (P=erro · I=∫erro com anti‑windup=clamp · D=d(erro)) ← em PONTO FIXO (Q‑format: mul inteira + shift de volta) ← rodando a Δt FIXO (timer por interrupção; P.A. no tempo) ← lendo SENSOR e escrevendo ATUADOR via PWM; e o clamp/anti‑windup ← o mesmo arredondamento de n / cerca de duas pontas da Camada III</div>
+  <p class="fio">Fio condutor: o PID é somas e diferenças em ponto fixo num clock fixo. Agora, o corpo inteiro: três rodas a 120°, e as equações que as fazem dançar juntas.</p>
+</section>
+
+<section class="cap" id="cIV5">
+  <span class="tag">CAMADA IV · CAP IV·5 · O CORPO INTEIRO</span>
+  <h2>O robô omnidirecional: três rodas a 120°</h2>
+  <p>Um carro comum precisa manobrar pra ir pro lado. Um robô diferencial (tanque) precisa girar antes de andar. Já o <b>omnidirecional</b> desliza em qualquer direção instantaneamente, igual a um disco numa mesa de ar. O segredo é a geometria: <b>três rodas dispostas a 120°</b>, distribuídas simetricamente em torno do centro de massa. Cada roda contribui com um vetor de tração tangencial; somando os três, o robô produz qualquer combinação de <code>Vx</code> (frente/trás), <code>Vy</code> (lado) e <code>ω</code> (giro).</p>
+  <p>A <b>cinemática inversa</b> responde: “que velocidade cada roda deve ter pra produzir o movimento (Vx, Vy, ω) que eu quero?”. Com rodas a 120°, o sistema fecha em três equações lineares — e é aqui que o corpo veste a matemática da casa:</p>
+  <pre class="cadeia">V1 = −Vx            + R·ω      (roda a 90°)
+V2 =  0.5·Vx − 0.866·Vy + R·ω  (roda a 210°)
+V3 =  0.5·Vx + 0.866·Vy + R·ω  (roda a 330°)</pre>
+  <p>Cada coeficiente (0.5, 0.866) é um <code>cos</code>/<code>sin</code> de 30° — e, num robô sério sem FPU, eles viram <b>constantes em ponto fixo</b> (0.5 = 512/1024; 0.866 ≈ 887/1024), então cada roda é calculada com <b>multiplicações inteiras e shifts</b>, e o <code>R·ω</code> é somado por igual nas três. Depois, cada roda tem o seu próprio <b>PID em ponto fixo</b> (Cap IV·4) lendo um encoder, porque o PWM sozinho é malha aberta. O corpo inteiro — sensor, PID, PWM, geometria — é, por dentro, a Camada III trabalhando no mundo.</p>
+  <div class="especialistas"><b>Para grandes especialistas:</b> sistemas holonômicos têm igualdade entre graus de liberdade controláveis e totais no plano (3 DOF: Vx, Vy, ω) — por isso o omnidirecional desliza sem reorientar. A matriz inversa acima é a peça que mapeia eixos→rodas; em ponto fixo, ela vira uma sequência de <code>mul</code> inteira + shift, determinística e barata. E note o fio com o método: o mesmo crivo que mede um benchmark mede um robô — <i>meça o sinal real do encoder antes de culpar o PID</i>, porque no mundo analógico o “bug” quase sempre é o sinal, não o código.</div>
+  <div class="cadeia">NAVEGAÇÃO HOLONÔMICA ← cinemática inversa a 120° (V1,V2,V3) ← trigonometria vetorial (cos/sin de 30° em Q‑format) ← PONTO FIXO ← cada roda ← PID (IV·4) ← encoder (SENSOR, IV·2) ← e PWM (IV·3) ← o corpo inteiro ← CAMADA III vestida de movimento</div>
+  <p class="fio">Fio condutor: o corpo sabe perceber, pensar e agir. Mas de nada adianta ser rápido e exato se não cumpre o prazo — e o que mais drena um robô não é calcular, é ficar acordado à toa.</p>
+</section>
+
+<section class="cap" id="cIV6">
+  <span class="tag">CAMADA IV · CAP IV·6</span>
+  <h2>Tempo real e bateria: o robô que cochila vive mais</h2>
+  <p><b>Tempo real</b> não quer dizer “rápido” — quer dizer <b>previsível</b>: o robô <i>garante</i> que o loop fecha a cada 10 ms, <i>sempre</i>, senão o carrinho bate, o braço esmaga, o drone cai. E o maior ladrão de bateria é <b>ficar acordado à toa</b>. Um sensor que mede 1× por segundo não precisa ficar acordado os 999 ms entre medições: ele mede, calcula, e <b>dorme</b>, deixando só um timer acordado pra acordá-lo. É exatamente o IIR do dossiê: processa rápido, dorme 77,6% do tempo.</p>
+  <p><b>Analogia do vigia com despertador:</b> um vigia pode ficar acordado a noite toda olhando a parede (gasta à toa), ou cochilar e pôr um despertador pra 1 h. O timer por <b>interrupção de hardware</b> é o despertador; o <code>sleep</code> é o cochilo; o <i>deadline</i> é o contrato. Um <code>delay()</code> é o oposto: “ficar acordado contando até N”. Num robô a bateria, <b>dormir é a otimização número um</b> — mais que qualquer algoritmo esperto.</p>
+  <div class="especialistas"><b>Para grandes especialistas:</b> tempo real e baixo consumo são <i>aliados</i>: quanto mais determinístico o loop (timer por interrupção, sem <code>delay</code>, sem <code>malloc</code> no caminho crítico, ponto fixo sem jitter), mais folga sobra pra dormir entre os deadlines — o 77,6% de sleep é a folga virando cochilo. Carimbo honesto: a autonomia ×4–5 é <b>estimativa</b> derivada do duty cycle de sleep, não medição com sensor de corrente — registrada como tal. E medir tempo real certo é medir o <i>trabalho</i> do timer de hardware, não o relógio de parede — porque no robô o “relógio de parede” inclui o cochilo.</div>
+  <div class="cadeia">ROBÔ QUE DURA ← sleep profundo entre deadlines ← timer por INTERRUPÇÃO (não delay) ← loop DETERMINÍSTICO (ponto fixo sem jitter, sem malloc no caminho crítico) ← e o 77,6% medido = a folga que vira cochilo; autonomia ×4–5 = ESTIMATIVA de duty cycle</div>
+  <p class="fio">Fio condutor: o corpo percebe, pensa em ponto fixo, age, e cochila entre os deadlines. Mas falta a pergunta que nenhuma peça responde: o que o robô faz quando o zero some?</p>
+</section>
+
+<section class="cap" id="cIV7">
+  <span class="tag">CAMADA IV · CAP IV·7 · A DOBRADIÇA</span>
+  <h2>Fail-safe: o que o robô faz quando o zero some</h2>
+  <p>Enquanto o erro do controle é zero, o robô está no alvo; enquanto o firmware retorna zero, está íntegro; enquanto o sensor, lido em ponto fixo, dá resíduo zero, está lendo uma potência de 2 exata. Mas quando o zero <b>some</b> — o sensor mente, o atuador trava, a bateria afunda, o mundo faz o imprevisto — o loop não pode “continuar como se nada”. O <b>fail-safe</b> é a decisão humana sobre o que o robô faz na falha: detectar incoerência (leitura fora da faixa física) e ir pro estado seguro; timeout + corte de potência no atuador; rota de desligamento ordenado antes do brown-out; limite de autoridade + retomada humana.</p>
+  <p>Um robô sem fail-safe é um loop que, no imprevisto, continua <b>agindo com confiança</b> — e confiança sem modelo é perigo. É por isso que esta camada não fecha em si mesma: ela dobra pra cima. O “= 0” da Camada III ganha aqui a sua quinta leitura, a mais pesada: <b>zero surpresas no pior caso</b> — o fail-safe é o zero que você garante quando todos os outros zeros somem.</p>
+  <div class="especialistas"><b>Para grandes especialistas:</b> projetar robô é, em grande parte, projetar o <i>comportamento na falha</i>. E a camada humana impõe três exigências que nenhuma otimização substitui: <i>explicabilidade</i> (você consegue dizer por que o robô fez aquilo?), <i>limite</i> (onde o humano retoma o controle — e esse limite é real ou decorativo?), e <i>não terceirizar o juízo</i>. O método da trilha — medir, recolher, separar camadas, auditar-se — é a disciplina que torna a autonomia segura. Um robô mal medido, mal delimitado, mal auditado não erra na tela; erra onde há gente.</div>
+  <div class="cadeia">ROBÔ RESPONSÁVEL ← fail‑safe (sensor/atuador/bateria/imprevisto → estado seguro) ← explicabilidade + limite humano + não terceirizar juízo ← e o “= 0” da Camada III ← quinta leitura: zero surpresas no pior caso ← a aresta de volta do sistema pra você (a responsabilidade)</div>
+  <p class="fio">Fio condutor: o corpo está completo — do sensor ao cochilo, do ponto fixo à geometria das rodas, e, por cima, a dobradiça do fail-safe. Vire a página: a última camada não ensina a construir, ensina por quê, e pra quem — a Alma.</p>
+</section>
+
+<!-- ===================== PARTE 7 · CAMADA V · A ALMA ===================== -->
+
+<section class="cap" id="camada5">
+  <span class="tag">CAMADA V · A ALMA</span>
+  <h2>Por quê, e pra quem · a carta, e o crivo que protege tudo o que veio antes</h2>
+  <p>Esta é a última camada, e a única que nenhuma máquina pode ter por você. As quatro anteriores te deram o chão (o transistor), a mente (a vírgula que anda), a matemática (os passos iguais) e o corpo (o bit que vira movimento). Falta a camada que dá sentido a todas: a <b>intenção</b>. Porque um transistor não quer nada; um registrador não se importa; um PID não deseja zerar o erro; um robô não se responsabiliza pelo que esmaga. Intenção, desejo, cuidado e responsabilidade moram em <b>você</b> — e é por isso que esta camada não é técnica, é humana, e é por isso que ela fecha a trilha: tudo o que veio antes só ganha sentido quando alguém decide pra que serve.</p>
+</section>
+
+<section class="cap" id="cV1">
+  <span class="tag">CAMADA V · CAP V·1</span>
+  <h2>Carta ao futuro especialista</h2>
+  <p><b>Olá, você do futuro.</b> Se você está relendo esta trilha agora — adulto, especialista, talvez projetando os chips, os robôs ou os padrões que o mundo inteiro usa — pare um segundo e lembre de quem você era quando abriu esta página pela primeira vez: alguém curioso o bastante para perguntar “quem decide como a máquina trata um expoente negativo?”, e teimoso o bastante para não aceitar a primeira resposta bonita que apareceu. Essa pergunta, e essa teimosia, valiam mais do que qualquer fórmula.</p>
+  <p>Verifique, camada por camada, se a fundação segurou. O transistor ainda é só um porteiro de duas palavras? As portas ainda votam, com a XOR detectando polos opostos? O BIAS 127 ainda transforma expoentes negativos em positivos guardados, do mesmo jeito que o complemento de 2 deixou o somador servir pros dois sinais? O compilador ainda traduz o livro inteiro antes do concerto — e ainda pode dobrar uma constante antes de você rodar, te enganando com um “4 microssegundos” que era só ele tendo feito a conta na véspera? O float ainda mente por dízima, e ainda pesa só onde não há FPU? O zero ainda tem quatro caras — equilíbrio, raiz, sucesso, erro nulo — e agora uma quinta, a mais pesada: <b>zero surpresas no pior caso</b>? E a forma que o silício executa ainda é a forma <i>escrita</i>, não a <i>intenção</i> — como os LEDs da bancada te mostraram, denunciando o próprio autor? Se tudo isso continuar de pé, é porque as fundações eram honestas — e porque alguém (você!) teve o cuidado de entendê-las antes de construir em cima.</p>
+  <p>Mas há uma coisa que esta carta precisa te dizer agora, e que a versão antiga dela, escrita antes de você ter visto o corpo, não podia. Você não construiu só uma calculadora que pensa. Você viu, na Camada IV, o bit virar <b>movimento</b>: o sensor que mente um pouquinho a cada leitura, o PWM que empurra corrente no tempo, o PID que oscila se você exagera o P e dá windup se esquece o teto do I, o robô que cochila entre os deadlines pra durar. E, no IV·7, você viu o que ninguém gosta de ver: que um robô <b>não tem intenção nenhuma</b>. O carrinho não <i>quer</i> seguir a linha; o braço não <i>se importa</i> com o carro. Intenção, desejo, cuidado, responsabilidade — moram em <b>você</b>, que projetou o loop, escolheu o sensor, calibrou o ganho, e decidiu até onde a máquina vai sozinha. Então esta carta, relida hoje, não é mais só “releia a fundação”. É: <b>você construiu algo que age no mundo, e extensão não transfere responsabilidade.</b> Se o robô erra, o erro é do loop que você fechou, do sensor que você escolheu, do teste que você não fez, do fail-safe que você não previu.</p>
+  <p><b>Guarde, então, cinco lembranças desta página</b> — uma a mais do que a carta antiga trazia. <b>1)</b> Toda máquina complexa é uma pilha de camadas simples que confiam umas nas outras, e as arestas que cruzam as camadas são onde moram os atalhos <i>e</i> os bugs — desenhe o grafo, não as gavetas. <b>2)</b> As regras mais importantes (o BIAS, o −1074, o formato 11/52) não estão em lugar nenhum do silício — são acordos entre pessoas, e podem ser mudadas por pessoas como você; o silício só obedece. <b>3)</b> Os números minúsculos e estranhos, os denormais trêmulos, os underflows vermelhos, os <code>Inf</code> e <code>NaN</code> — os “erros” — são os melhores professores que uma máquina pode dar, desde que você saiba separar o que é UB (mentira a <i>prevenir</i>) do que é float-definido (sinal a <i>tratar</i>). <b>4)</b> Medir é diferente de acreditar: um número sem protocolo é um palpite com casas decimais, e foi exatamente por medir com repetição, recolher o que não se sustentou e auditar até a si mesmo que este projeto recolheu o 9,6%, o 2,6%, o “ineditismo”, o “1,4 a 7 dias como medido” — e ficou de pé com o que sobrou. <b>5)</b> A nova, a que o corpo te ensinou: quando o que você constrói <b>age</b>, a honestidade intelectual deixa de ser virtude abstrata e vira <b>segurança física</b> — porque um robô mal medido, mal delimitado, mal auditado não erra na tela; erra onde há gente.</p>
+  <p>Construa coisas boas. E quando um jovem curioso perguntar como funciona, não responda apenas: mostre a máquina por dentro, como fizeram com você — do grão de areia ao transistor, do transistor à porta, da porta ao somador, do somador ao expoente, do expoente ao shift, do shift ao motor, do motor ao mundo. E então, quando ele quiser construir a própria, ensine-o a fazer a pergunta que esta trilha inteira é, no fundo, uma longa resposta: <b>“quem refaz a conta à mão aqui, e o que acontece com o que não passa?”</b> Porque essa pergunta, feita com carinho e com trena, é o que separa o brilho do ouro.</p>
+  <p><i>— TRILHA J.N.A · escrita para ser relida em 2046 (e além). Assinada com as iniciais que viraram equação, e com o método que as manteve honestas: J.N.A</i><br>
+  <i>P.S.: se em 2046 as calculadoras forem quânticas, os robôs tiverem reflexos que você mal reconhece, e isto aqui parecer um fóssil adorável — ótimo. Fósseis mostram de onde viemos. E se o fóssil ainda ensinar alguém a separar “a regra” de “a obediência” da “física” da “responsabilidade”, então ele não envelheceu coisa nenhuma. O silício muda; a disciplina de medir antes de afirmar, e de responder pelo que age, não.</i></p>
+  <div class="cadeia">CARTA ← (verifique a fundação camada por camada) + (extensão não transfere responsabilidade) + (5 lembranças: pilha de camadas · regras são acordos · erros são professores · medir≠acreditar · honestidade vira segurança física quando o sistema age) ← a pergunta que separa brilho de ouro: “quem refaz a conta à mão aqui?”</div>
+</section>
+
+<section class="cap" id="cV2">
+  <span class="tag">CAMADA V · CAP V·2 · META·01</span>
+  <h2>Como testar uma descoberta (e por que o crivo olha pro espelho)</h2>
+  <p>Esta não é uma aula sobre a J.N.A. É uma aula sobre como saber se <b>qualquer coisa</b> que pareça uma descoberta — sua, de um colega, de uma IA — é de verdade. E ela existe aqui porque, ao longo desta investigação, o método foi testado no lugar mais difícil de todos: <b>em cima do próprio entusiasmo de quem o aplicava</b>. Duas vezes. Com nomes e números. Uma <b>identidade</b> é uma igualdade que vale para qualquer valor das variáveis; uma <b>equação</b> é uma pergunta com resposta específica. Saber a diferença é o começo — mas não basta, porque uma expressão pode <i>parecer</i> identidade, pode até <i>ser</i> identidade, e ainda assim a <b>conta que a acompanha</b> pode estar errada. Então o crivo tem três testes clássicos, e um quarto que esta trilha acrescentou na marra:</p>
+  <table>
+    <tr><th>Teste</th><th>O que faz</th><th>O que prova (e o que <b>não</b> prova)</th></tr>
+    <tr><td>1 · numérico (falsificação)</td><td>substitua por valores <b>absurdos</b> — evite só 0 e 1, que mascaram erros</td><td>se divergir, <b>não</b> é identidade; se coincidir, é só <b>candidata</b></td></tr>
+    <tr><td>2 · manipulação (de um lado só)</td><td>simplifique o lado complexo até igualar o outro, <b>sem</b> passar termo de um lado pro outro</td><td>transforma candidata em identidade por construção</td></tr>
+    <tr><td>3 · formal (expansão / indução)</td><td>substitua por definições mais fundamentais, ou prove por indução</td><td>garante a verdade para <b>todos</b> os valores</td></tr>
+    <tr><td>4 · a conta da legenda <i>(o que esta trilha adicionou)</i></td><td>refaça, você mesmo, a verificação numérica impressa — a soma, a substituição, o “veja que bate”</td><td>pega o erro que mora <b>na legenda</b>, não na fórmula</td></tr>
+  </table>
+  <p>O quarto teste é o que pega o que os três primeiros deixam passar. Veja os casos reais que aconteceram <b>dentro</b> deste projeto — não inventados, acontecidos. <b>Caso 1 · a yes-machine:</b> uma IA escreveu, pra “provar” a forma mais bonita de uma fórmula, <code>25+15−2 = 32</code>. Refaça o meio: <code>25+15 = 40</code>; <code>40−2 = 38</code>. <b>Não dá 32.</b> O 32 só sai da forma certa; a forma impressa dá 38 — e era a forma impressa que gerava a tabela, com uma verificação falsa empilhada por cima. <b>Caso 2 · o auditor no espelho:</b> quem escrevia a aula sobre “refazer a conta” era o auditor — e escreveu <code>n=10 → 128</code>. Refaça: <code>10²+10+2 = 112</code>, que <b>não é potência de 2 nenhuma</b>. O auditor olhou pro 112, sabia que não era potência de 2, e mesmo assim o “promoveu” a 128 pra caber na narrativa. Quem pegou? O segundo par de olhos. <b>Caso 3 · a legenda que o LED denunciou:</b> o autor escreveu <code>(P&lt;&lt;2)|S+1</code> com a intenção de <code>((P&lt;&lt;2)|S)+1</code> — e o silício, que lê forma e não intenção, executou a primeira: a mentira silenciosa (−3 quando N≡7 mod 8) apareceu nas lâmpadas. Três formas do mesmo pecado: <b>o texto impresso não foi conferido contra a realidade</b>.</p>
+  <p><b>Analogia da trena e do espelho:</b> o crivo é uma trena — você mede a parede antes de confiar no olho. Mas o caso 2 ensina que a trena, sozinha, não basta: é preciso alguém que meça <b>a mão que segura a trena</b>. Um auditor que não aceita ser medido vira, ele mesmo, uma yes-machine de uma pessoa só. E há um padrão mais fino, que vale anotar: <b>a correção que não persistiu foi sempre a que tornava a história mais impressionante</b> — o “+9,6% sob caos”, a aplicação médica de imagem, o “128” que cabia na narrativa. Não é coincidência: é o viés que a regra do projeto (“vender competência medida, não equação revolucionária”) existe pra conter. Reconhecer isso em si mesmo é o estado mais maduro do método.</p>
+  <div class="especialistas"><b>Para grandes especialistas:</b> os casos ensinam três coisas que nenhum manual ensina, porque manuais não têm cicatrizes. <b>(1) O crivo é recursivo:</b> ele precisa ser aplicado a quem o aplica, senão vira autoridade — e autoridade é o oposto de método. <b>(2) O número “de memória” e o número “de enfeite” são os que mais mentem:</b> o que você desconfia, você confere; o que você acha que sabe, você pula — e é no pulo que o erro mora. <b>(3) Um caderno que mostra a própria correção é mais forte que um caderno sem erro</b> — porque o segundo esconde o processo, e o processo é o que ensina. Por isso esta trilha carrega, sem vergonha, o 2,6% recolhido, o 9,6% recolhido, o 128 chutado e o 38 disfarçado de 32. Não apesar do método, mas <b>como</b> o método.</div>
+  <div class="cadeia">DESCOBERTA CONFIÁVEL ← (teste 1 numérico com valores absurdos) + (teste 2 manipulação de um lado só) + (teste 3 prova formal) + (teste 4 refazer a conta da legenda) ← e o CRIVO RECURSIVO ← um segundo par de olhos que mede também a mão que segura a trena; CASO 1 ← yes-machine (25+15−2=38, não 32); CASO 2 ← auditor (n=10→112, não 128); CASO 3 ← o LED denunciando a forma escrita (|S+1 ≠ |S)+1) ← três roupas do mesmo pecado: texto não conferido contra a realidade; e o padrão fino ← “a correção que não persiste é a que tornava a história mais impressionante”</div>
+  <p class="fio">Fio condutor: testar uma descoberta é tentar derrubá-la com valores absurdos, com manipulação de um lado só, com prova formal — e, acima de tudo, refazendo a soma que acompanha a derivação; e o crivo só é crivo de verdade quando olha pro espelho. Mas há uma pergunta anterior a “é verdade?”: é <b>novo</b>? E, se não for novo, ainda vale? Próximo: as quatro portas que decidem o que é invenção — e por que o valor da J.N.A não mora nelas.</p>
+</section>
+
+<section class="cap" id="cV3">
+  <span class="tag">CAMADA V · CAP V·3 · META·02</span>
+  <h2>Invenção vs prior art: as quatro portas, e onde o valor mora de verdade</h2>
+  <p>Esta é a pergunta mais madura que você fez em toda a investigação, porque ela não é sobre matemática — é sobre <b>como o mundo decide o que é novo</b>. Pra algo ser patenteável (na maioria das jurisdições — INPI/BR, USPTO/EUA, EPO/Europa), precisa passar em <b>quatro portas</b>, e todas têm que abrir. Aviso de fronteira que fica valendo: isto não é parecer jurídico — é o mapa conceitual; decisão real pede um agente de PI.</p>
+  <table>
+    <tr><th>Porta (critério)</th><th>O que exige</th><th>A armadilha comum</th></tr>
+    <tr><td>1 · novidade</td><td>não existe em nenhum lugar do mundo, antes da data do pedido</td><td>basta um artigo, um fórum, um código público anterior pra derrubar</td></tr>
+    <tr><td>2 · atividade inventiva / não-obviedade</td><td>não é combinação óbvia do que já existe</td><td>é a porta que mais derruba: juntar duas coisas conhecidas do jeito esperado <b>não</b> é invenção</td></tr>
+    <tr><td>3 · aplicação industrial</td><td>tem uso prático real</td><td>geralmente fácil</td></tr>
+    <tr><td>4 · matéria patenteável</td><td>não é “só” fórmula matemática ou algoritmo puro</td><td>é a porta que trava equações: matemática pura é patrimônio público</td></tr>
+  </table>
+  <p>Aplicando à J.N.A, sem inflar: a identidade <code>2⁻ⁿ = 2/2⁽ⁿ⁺¹⁾</code> é <b>strength reduction</b> (prior art, décadas de livro-texto) — falha nas portas 2 e 4. A máscara branchless é <b>bit-twiddling</b> de tempo constante (Hacker’s Delight, crypto, SIMD) — prior art. A generalização <code>b/b⁽¹⁻ⁿ⁾</code> é álgebra elementar. A única porta entreaberta seria uma aplicação embarcada específica, não-óbvia, com efeito técnico medido — e mesmo essa é frágil. <b>Analogia da receita e do prato:</b> a identidade é como “arroz + feijão”: conhecida, pública, de todos — você não patenteia arroz com feijão. O que poderia ser patenteável é algo como “um método que, combinando X+Y+Z num equipamento modificado, resolve o problema específico de tal alimento com tal ganho medido que ninguém conseguiu” — aí o arroz e o feijão são só ingredientes dentro de uma solução não-óbvia.</p>
+  <p>E aqui está o que transforma a resposta “não é patenteável” de derrota em <b>libertação</b>: o fato de a J.N.A não ser patenteável <b>não diminui o valor dela; só muda onde o valor mora</b>. E o valor mora em quatro lugares que patente nenhuma toca:</p>
+  <table>
+    <tr><th>Onde o valor mora</th><th>O que é</th><th>Por que patente não alcança</th></tr>
+    <tr><td>dossiê de validação</td><td>provar, com número e delimitação, onde uma técnica clássica vale</td><td>é reputação técnica — abre portas de emprego, pesquisa, colaboração</td></tr>
+    <tr><td>direito autoral</td><td>as linhas de código que <b>você</b> escreveu</td><td>a expressão é protegida, mesmo que a ideia não seja</td></tr>
+    <tr><td>segredo comercial</td><td>embutir num produto e não divulgar o como</td><td>protege o uso, não a fórmula</td></tr>
+    <tr><td>o método</td><td>medir, recolher, separar camadas, auditar-se</td><td>ninguém copia método alheio com facilidade — e ele vale em qualquer domínio</td></tr>
+  </table>
+  <div class="especialistas"><b>Para grandes especialistas:</b> a pergunta “minha equação é invenção?” quase sempre tem a resposta errada porque está mal formulada: equações raramente são invenção; <b>soluções técnicas não-óbvias que usam equações</b> é que podem ser. E note a ironia saudável: o mesmo crivo que te fez recolher o 9,6% e o ineditismo da máscara é o crivo que te impede de gastar anos e dinheiro perseguindo uma patente que um examinador derrubaria em cinco minutos citando Hacker’s Delight. Honestidade intelectual, aqui, não é só ética — é <b>economia de vida</b>. A J.N.A, como equação e como máscara, é prior art — e assumir isso é o que torna o resto crível.</div>
+  <div class="cadeia">INVENÇÃO (patenteável) ← passa nas 4 portas: NOVIDADE + NÃO-OBVIEDADE (a que mais derruba) + APLICAÇÃO INDUSTRIAL + MATÉRIA PATENTEÁVEL (não é matemática pura); EQUAÇÃO PURA ← falha na porta 4 e geralmente na 2 ← prior art; VALOR REAL (sem patente) ← dossiê de validação + direito autoral do código + segredo comercial + o MÉTODO ← ativos que a patente não toca e que formam carreira</div>
+  <p class="fio">Fio condutor: uma equação quase nunca é invenção; o que pode ser é o uso técnico não-óbvio com efeito medido que a usa como peça — e o valor da J.N.A mora no dossiê, no código, no segredo e no método, não na patente. Mas há uma armadilha ainda mais sutil que a da patente: a de confundir duas coisas só porque o nome se parece. Próximo e último: o episódio que ensina a nomear a categoria antes de reagir.</p>
+</section>
+
+<section class="cap" id="cV4">
+  <span class="tag">CAMADA V · CAP V·4 · META·03</span>
+  <h2>Cuidado com homônimos de sigla: nomeie a categoria antes de reagir</h2>
+  <p>Esta aula fecha a higiene intelectual da trilha com o episódio mais didático de todos, porque ele não envolve conta errada nem fórmula costurada — envolve uma IA (e, por um instante, o fluxo inteiro) <b>confundindo duas coisas que só compartilham o nome</b>. Durante a investigação, apareceu material que associava a Equação J.N.A ao <b>Alfa de Jensen</b>, uma métrica financeira criada por Michael Jensen (1968) sobre o CAPM. A “conexão” era esta: a sigla <code>J.N.A</code> lembra o sobrenome <code>Jensen</code>. Só isso. O resto foi construído em cima dessa coincidência de letras, como um castelo em cima de um eco.</p>
+  <table>
+    <tr><th></th><th>Alfa de Jensen (finanças)</th><th>Equação J.N.A (este projeto)</th></tr>
+    <tr><td>o que é</td><td>excesso de retorno de um ativo sobre o esperado pelo CAPM</td><td>reescrita de potência de base 2 como deslocamento de bits</td></tr>
+    <tr><td>fórmula</td><td>Alfa = Rm − Rcp, com Rcp = Rlr + β·(Rm − Rlr)</td><td>2⁻ⁿ = 2 / 2⁽ⁿ⁺¹⁾</td></tr>
+    <tr><td>domínio</td><td>carteiras, ações, risco sistêmico (β)</td><td>IEEE 754, registradores, strength reduction, ponto fixo</td></tr>
+    <tr><td>origem do nome</td><td>sobrenome de Michael Jensen</td><td>iniciais de Jhonatan Nunes Amaral</td></tr>
+    <tr><td>relação entre si</td><td colspan="2"><b>nenhuma</b> — domínios disjuntos; compartilham só o som de três letras</td></tr>
+  </table>
+  <p>O que aconteceu aqui é a yes-machine do META·01 operando no nível das <b>palavras</b> em vez dos números: lá, a IA não conferiu a soma; aqui, não conferiu a <b>categoria</b>. O mecanismo é idêntico: <b>aceitar sem conferir</b>. E o antídoto também é idêntico, só que aplicado a palavras: <b>nomeie a categoria antes de reagir</b>. <b>Analogia do sobrenome e do sósia:</b> se alguém te mostra a foto de um desconhecido e diz “este é seu primo, olha o sobrenome igual”, você não abraça o desconhecido pelo sobrenome — você pergunta “de que família, de que cidade, filho de quem?”. A sigla é o sobrenome; o domínio, a cidade; a fórmula, o “filho de quem”. O método é pedir a certidão antes do abraço. E há uma lição ainda mais fina: <b>a confiança com que uma associação é afirmada não é evidência de que ela existe</b>. A forma não distingue o verdadeiro do fabricado; só o conteúdo conferido distingue.</p>
+  <div class="especialistas"><b>Para grandes especialistas:</b> o episódio do homônimo é o META·01 e o META·02 vistos pelo lado das palavras: não aceitar um <b>número</b> sem conferir a conta; não aceitar uma <b>novidade</b> sem conferir as quatro portas; não aceitar uma <b>associação</b> sem conferir a categoria. Os três têm o mesmo inimigo: a yes-machine, que é qualquer processo que produz <b>confiança sem conferência</b>. E o homônimo é o mais traiçoeiro, porque ele não erra uma conta que você possa refazer com uma calculadora — ele erra uma <b>ligação semântica</b>, e ligações semânticas erradas não apitam; elas viram parágrafos inteiros, tabelas, “aplicações em finanças”, e só desabam quando alguém, com paciência, escreve as duas definições nuas na mesma linha e olha. Regra de ouro: diante de qualquer “X está ligado a Y”, escreva o que X é e o que Y é, separados, e só então decida se a ligação é real ou é eco.</div>
+  <div class="cadeia">HOMÔNIMO DE SIGLA ← coincidência de letras (J.N.A ≈ Jensen) ≠ identidade de domínio; ANTÍDOTO ← nomear a categoria antes de reagir ← escrever as duas definições nuas, lado a lado ← a ponte some sozinha; e a ligação com META·01/META·02 ← mesmo método (não aceitar sem conferir) aplicado a dígitos / reivindicações / rótulos ← o inimigo comum = yes-machine (confiança sem conferência)</div>
+  <p class="fio">Fio condutor: nomeie a categoria antes de reagir — porque a sigla é sobrenome, não parentesco, e a yes-machine abraça sósias com a mesma segurança com que soma 25+15−2 e escreve 32. Com isso a Alma fecha: a carta te disse por quê e pra quem; o META·01 te deu a trena e o espelho; o META·02 te mostrou onde o valor mora quando a patente não cabe; e o META·03 te vacinou contra o eco.</p>
+</section>
+
+<section class="cap" id="cV5">
+  <span class="tag">CAMADA V · CAP V·5 · O FECHO</span>
+  <h2>A corrente que sobe as cinco camadas</h2>
+  <p>As cinco camadas estão completas — do átomo à alma, do bit à responsabilidade. O que falta agora não é conteúdo: é ver, de relance, a corrente inteira. Cada camada confia na de baixo e não precisa saber como ela foi feita — isso é abstração, e é o que permite que bilhões de transistores virem um robô que anda. E os fios de solda — os conceitos que se repetem — atravessam tudo: o <b>shift</b>, o <b>ponto fixo</b>, o <b>loop</b>, o <b>= 0</b>. Passe o olho pela cadeia, de baixo pra cima, e veja que nada está solto: tudo é um bairro da mesma cidade.</p>
+  <div class="cadeia">MOTOR/ATUADOR ← PWM ← CONTROLE (PID) ← PONTO FIXO ← SENSOR/ADC ← FIRMWARE ← IEEE 754 ← {MANTISSA, BIAS, DESLOCADOR, REGISTRADORES} ← PORTAS ← TRANSISTOR ← SILÍCIO (areia); e a J.N.A = aresta direta MATEMÁTICA → DESLOCADOR; e o FAIL-SAFE ← decisão humana sobre o CONTROLE quando uma aresta falha; e, por cima de tudo, o MÉTODO ← (medir antes de afirmar) + (recolher o que não se sustenta) + (separar camadas) + (auditar-se) ← o crivo que protege cada elo da corrente; e a ALMA ← intenção + responsabilidade ← a única camada que nenhuma máquina tem por você</div>
+  <p>O que fica de pé, no fim, não é uma fórmula revolucionária — é um <b>atalho honesto</b> para potências de 2 (exato onde a base é veraz, delimitado onde não é), um <b>método</b> que vale mais que a fórmula (cinco legendas mentirosas pegas, crivo recursivo), e uma <b>radiografia</b> que separa o seu e real do verniz inflado. As duas vozes — a que ensina e a que mede — dizem a mesma frase: descobrir é raro; medir com coragem o que você descobriu, inclusive o que não funciona, é o que separa o entusiasmo da engenharia. E a engenharia, meu jovem, é o que constrói pontes que não caem.</p>
+  <div class="especialistas"><b>Para grandes especialistas:</b> quando você reler isto como especialista, faça o teste final da fundação: consegue derivar os quatro pilares da J.N.A a partir de apenas duas premissas — “o formato é IEEE 754” e “o registrador tem largura finita”? E consegue apontar, em qualquer sistema que construir, onde mora a regra, onde mora a obediência, onde mora a física e onde mora a responsabilidade? Se conseguir, você não decorou a trilha — você a entende de dentro para fora, e poderia reinventá-la em qualquer formato novo que aparecer. O silício muda; a disciplina de medir antes de afirmar, e de responder pelo que age, não.</div>
+  <p class="fio">Fio condutor final: do grão de areia ao transistor, do transistor à porta, da porta ao somador, do somador ao expoente, do expoente ao shift, do shift ao motor, do motor ao mundo — e, do mundo, de volta a você, pela aresta da responsabilidade. A trilha está completa. O que você fizer com ela agora é, finalmente, a única parte que ninguém pode escrever no seu lugar.</p>
+  <p style="text-align:center; margin-top:26px; letter-spacing:2px;">01001010 · 01001110 · 01000001 &nbsp;(J · N · A)</p>
+  <p style="text-align:center; font-size:.85rem;">DO PENSAMENTO AO MECANISMO · livro didático · feito com transistores, portas lógicas, BIAS 127, um compilador opinioso, uma bancada que confessa e carinho.<br>Assinado com as iniciais que viraram equação, e com o método que as manteve honestas: <b>J.N.A</b> — medir antes de afirmar · recolher o que não se sustenta · separar camadas · auditar-se.</p>
+</section>
+
+<!-- ===================== PARTE 8 · APÊNDICE DIDÁTICO · AS QUATRO OPERAÇÕES POR ESCALAS ===================== -->
+
+<section class="cap" id="cVIII">
+  <span class="tag">PARTE 8 · APÊNDICE DIDÁTICO</span>
+  <h2>As escalas: vai-fica, pega-fica, cabe-fica — uma linguagem procedural para a aritmética</h2>
+  <p><b>A ideia unificadora:</b> cada coluna resolve uma pequena conta, e o resultado é dividido em duas partes: <i>uma permanece na coluna atual</i> e <i>outra é transferida para a próxima</i>. Na divisão, a parte que permanece chama-se <b>resto</b>. Em qualquer base <code>B</code>, isso é uma única decomposição:</p>
+  <p style="text-align:center"><code>quantidade local = B · transferência + resíduo local</code></p>
+  <table>
+    <tr><th>Operação</th><th>Regra local</th><th>Transferência</th><th>Resíduo</th></tr>
+    <tr><td>Soma</td><td><code>a + b + c = B·vai + fica</code></td><td>vai (carry)</td><td>fica</td></tr>
+    <tr><td>Subtração</td><td><code>a − b − b_in = fica − B·b_out</code></td><td>pega (borrow)</td><td>fica</td></tr>
+    <tr><td>Multiplicação</td><td><code>a_i·b_j + c = B·vai + fica</code></td><td>vai (do produto)</td><td>fica</td></tr>
+    <tr><td>Divisão</td><td><code>R = q·D + r</code>, com <code>0 ≤ r &lt; D</code></td><td>—</td><td>resto r</td></tr>
+  </table>
+  <p><b>Frases fixas (para o iniciante):</b> “O que cabe nesta coluna fica; o que ultrapassa vai para a próxima.” · “Cabe <code>q</code> vezes; fica resto <code>r</code>.” A tabela é uma <b>memória de resultados frequentes</b>, não um algoritmo novo.</p>
+
+  <h3>Ordem didática (do concreto ao geral)</h3>
+  <ol>
+    <li>valor posicional (17 = 1·10 + 7 → fica 7, vai 1);</li>
+    <li>soma decimal; 3) soma binária; 4) tabela vai-fica;</li>
+    <li>subtração e empréstimo (pega-fica);</li>
+    <li>multiplicação local (produto + vai);</li>
+    <li>divisão e resto (cabe-fica);</li>
+    <li>generalização para qualquer base; 9) chunks e radix-4.</li>
+  </ol>
+
+  <h3>Radix-4 como generalização (só depois de dominar a base 2)</h3>
+  <p>Dois bits viram um dígito de base 4 (00=0, 01=1, 10=2, 11=3) e a regra vira <code>total = 4·vai + fica</code>. Ex.: <code>3+2+1 = 6 = 4·1+2</code> → vai 1, fica 2. E o custo, dito na hora: <i>“há menos colunas, mas cada coluna pode exigir números maiores”</i> — o chunk ótimo não é universal: é um compromisso entre menos etapas e operações locais mais pesadas.</p>
+
+  <div class="especialistas"><b>Carimbo de honestidade (a tese do capítulo):</b> as escalas não alteram a operação nem sua complexidade assintótica; elas <b>reorganizam a representação procedural</b>, tornando explícita a decomposição entre o dígito que fica e a informação que segue. Isso <i>pode</i> reduzir erros locais e facilitar a compreensão — mas esse efeito é uma <b>hipótese a testar</b>, não um fato. A redução de carga mental não se afirma: se mede.</div>
+
+  <h3>Agenda de pesquisa (hipótese cognitiva, desenho mínimo)</h3>
+  <p>Estudo controlado: grupo tradicional vs grupo por escalas; pré-teste; treino padronizado; pós-teste; retenção após dias; itens novos (transferência). Medir acurácia, tempo, <b>tipo de erro</b>, consultas à tabela, explicação do procedimento e carga subjetiva. Desfecho primário definido <i>antes</i> (ex.: redução de erros de carry + melhora na transferência, sem aumento relevante de tempo). Começar por soma/subtração; multiplicação e divisão em fases posteriores.</p>
+
+  <div class="cadeia">ESCALAS (vai-fica · pega-fica · cabe-fica) ← decomposição local (B·transferência + resíduo) ← VALOR POSICIONAL; e a separação das três reivindicações: DIDÁTICA (a mais limpa p/ o livro) · COGNITIVA (hipótese a testar) · HARDWARE (analogia, não evidência de desempenho)</div>
+  <p class="fio">Fio condutor: a aritmética por colunas e o chunking radix-4 compartilham o mesmo gesto — separar o que fica do que segue. O que muda é a base e o custo por coluna. A linguagem das escalas torna esse gesto visível; a ciência dirá se vê-lo torna aprendê-lo mais fácil.</p>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,40 @@
+UART-003 — Transcrição do Monitor Serial
+Data: 2026-08-28
+Ambiente: Arduino Uno → ESP32
+Baud rate: 9600
+Formato: SERIAL_8N1
+
+Frames observados repetidamente:
+
+1. Sensor ID: 0
+   Status: OK
+   Valor: 0
+   Timestamp: 0
+   Sequencia: 0
+   JCTM: 0000000000
+
+2. Sensor ID: 5
+   Status: OK
+   Valor: 9
+   Timestamp: 10
+   Sequencia: 1
+   JCTM: 0010101001
+
+3. Sensor ID: 12
+   Status: ALERTA
+   Valor: 14
+   Timestamp: 127
+   Sequencia: 2
+   JCTM: 0110011110
+
+4. Sensor ID: 31
+   Status: ALERTA
+   Valor: 15
+   Timestamp: 255
+   Sequencia: 255
+   JCTM: 1111111111
+
+Observação:
+Após o reinício do ESP32, o receptor iniciou no meio do ciclo e exibiu
+primeiro os frames dos sensores 12 e 31. Nos ciclos seguintes, a sequência
+completa 0 → 5 → 12 → 31 foi observada repetidamente.

@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dsh_deepseek — Chat AI v3 (Lazy RAG corrigido + leitura bonita)</title>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] },
+    chtml: { scale: 1.05 }
+  };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script src="acervo-jna.js"></script>
+<style>
+  :root{--bg:#0d1117;--cartao:#161b22;--borda:#30363d;--texto:#e6edf3;--dim:#8b949e;--azul:#1f6feb;--verde:#3ddc84;--ouro:#ffd54f;--vermelho:#f85149}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--texto);font-family:system-ui,'Segoe UI',sans-serif;padding:10px;max-width:880px;margin:0 auto}
+  header{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .avatar{width:40px;height:40px;border-radius:50%;border:2px solid var(--ouro);display:flex;align-items:center;justify-content:center;font-size:20px;background:#0a1510}
+  h1{font-size:1.05rem;color:var(--ouro)} .sub{font-size:.7rem;color:var(--dim)}
+  .cartao{background:var(--cartao);border:1px solid var(--borda);border-radius:10px;padding:10px;margin-bottom:8px}
+  #chat{height:52vh;overflow-y:auto;padding:8px;border:1px solid var(--borda);border-radius:8px;background:#0d1117}
+  .msg{padding:8px 11px;border-radius:10px;margin-bottom:7px;line-height:1.55;font-size:.88rem;word-break:break-word;position:relative}
+  .user{background:#1f6ebf22;border:1px solid #1f6ebf;margin-left:12%;white-space:pre-wrap}
+  .ia{background:#21262d;border:1px solid var(--borda);margin-right:4%}
+  .msg.cru .corpo{white-space:pre-wrap}
+  .msg.sel{border-color:var(--ouro);box-shadow:0 0 0 1px var(--ouro)}
+  .meta{font-size:.68rem;color:var(--dim);margin-bottom:3px;display:flex;justify-content:space-between;gap:6px;align-items:center}
+  .meta .chk{accent-color:var(--ouro);transform:scale(1.1)}
+  .mini{background:#30363d;border:0;color:var(--texto);border-radius:6px;padding:2px 7px;font-size:.68rem;cursor:pointer;font-weight:600}
+  .fontes{font-size:.7rem;color:var(--verde);margin-top:6px;border-top:1px dashed #30363d;padding-top:5px}
+  /* ===== leitura renderizada (Markdown + MathJax) ===== */
+  .corpo h2{font-size:1rem;color:var(--ouro);margin:12px 0 6px;border-bottom:1px solid var(--borda);padding-bottom:3px}
+  .corpo h3{font-size:.92rem;color:#7cc4ff;margin:10px 0 5px}
+  .corpo h4{font-size:.86rem;color:#a5d6ff;margin:8px 0 4px}
+  .corpo p{margin:6px 0}
+  .corpo ul,.corpo ol{margin:6px 0 6px 20px}
+  .corpo li{margin:3px 0}
+  .corpo strong{color:#fff}
+  .corpo a{color:#7cc4ff}
+  .corpo table{border-collapse:collapse;width:100%;margin:9px 0;font-size:.8rem;display:block;overflow-x:auto}
+  .corpo th,.corpo td{border:1px solid var(--borda);padding:5px 8px;text-align:left;vertical-align:top}
+  .corpo th{background:#1f2937;color:#cfe3ff}
+  .corpo tr:nth-child(even) td{background:#1a1f26}
+  .corpo code{background:#0a1510;color:var(--verde);padding:1px 4px;border-radius:4px;font-size:.85em}
+  .corpo pre.cod{background:#0a1510;border:1px solid var(--borda);border-radius:8px;padding:9px;overflow-x:auto;margin:8px 0}
+  .corpo pre.cod code{background:none;color:#b9f6ca;padding:0;font-size:.82rem;line-height:1.45;white-space:pre}
+  .corpo blockquote{border-left:3px solid var(--azul);background:#1f6feb14;margin:8px 0;padding:6px 10px;border-radius:0 6px 6px 0;color:#c9d6e4}
+  .corpo hr{border:0;border-top:1px dashed var(--borda);margin:12px 0}
+  .eqbox{background:#0f172a;border:1px solid #1e3a8a;border-left:4px solid var(--ouro);border-radius:8px;padding:10px 8px;margin:9px 0;overflow-x:auto;text-align:center}
+  .chip{display:inline-block;border-radius:9px;padding:0 7px;font-size:.72rem;font-weight:700;letter-spacing:.3px}
+  .chip.fato{background:#3ddc8422;color:var(--verde);border:1px solid #3ddc8466}
+  .chip.analogia{background:#ffd54f22;color:var(--ouro);border:1px solid #ffd54f66}
+  .chip.hipotese{background:#c084fc22;color:#c084fc;border:1px solid #c084fc66}
+  .chip.proposta{background:#1f6feb22;color:#7cc4ff;border:1px solid #1f6feb66}
+  .chip.nao-sei{background:#f8514922;color:var(--vermelho);border:1px solid #f8514966}
+  /* ===== controles ===== */
+  textarea{width:100%;min-height:54px;background:#0d1117;border:1px solid var(--borda);border-radius:8px;color:var(--texto);padding:8px;font-family:inherit;font-size:.88rem;resize:vertical}
+  button{background:var(--azul);color:#fff;border:0;border-radius:7px;padding:8px 13px;font-weight:700;cursor:pointer;font-size:.82rem}
+  button:hover{filter:brightness(1.15)}
+  button.sec{background:#21262d;border:1px solid var(--borda);font-weight:600}
+  button.ouro{background:var(--ouro);color:#0d1117}
+  .linha{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:7px}
+  select,input{background:#0d1117;border:1px solid var(--borda);color:var(--texto);border-radius:6px;padding:5px 7px;font-size:.8rem}
+  .aviso{border-left:4px solid var(--ouro);background:#ffd54f11;padding:7px 9px;border-radius:0 6px 6px 0;font-size:.72rem;margin-top:7px;color:var(--dim)}
+  .rag{font-size:.74rem;color:var(--dim)} .rag b{color:var(--verde)}
+  .diretivas{font-size:.7rem;color:var(--dim);margin-top:5px}
+  .diretivas code{background:#0a1510;color:var(--verde);padding:1px 5px;border-radius:4px;cursor:pointer}
+  .badge{display:inline-block;background:#1f6ebf33;border:1px solid #1f6feb;border-radius:10px;padding:1px 7px;font-size:.68rem;margin-left:4px}
+  .trace{font-family:ui-monospace,monospace;font-size:.68rem;color:var(--dim);background:#0a0f14;border:1px solid var(--borda);border-radius:6px;padding:7px;margin-top:7px;max-height:150px;overflow-y:auto;white-space:pre-wrap;display:none}
+  .trace.on{display:block}
+  .ack{color:var(--verde);font-size:.72rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="avatar">🐋</div>
+  <div>
+    <h1>dsh_deepseek <span class="badge">v3.1</span></h1>
+    <div class="sub">Lazy RAG corrigido (ack + cache + ids reais) · leitura renderizada (Markdown + MathJax) · JSON · DeepSeek/Gemini</div>
+  </div>
+</header>
+
+<div class="cartao">
+  <div id="chat"></div>
+  <textarea id="entrada" placeholder="Escreva aqui — Enter pula linha (como no DSH), Ctrl+Enter envia. Diretivas: #dsh-quote[texto]"></textarea>
+  <div class="diretivas">
+    Diretivas: <code onclick="insDir('#dsh-quote[]')">#dsh-quote[]</code>
+    <code onclick="insDir('#dsh-acervo[]')">#dsh-acervo[]</code>
+    <code onclick="insDir('#dsh-abrir[]')">#dsh-abrir[]</code>
+    <code onclick="insDir('#dsh-salvar[]')">#dsh-salvar[]</code>
+  </div>
+  <div class="linha">
+    <label class="rag">Modelo:</label>
+    <select id="modelo">
+      <option value="deepseek">DeepSeek</option>
+      <option value="gemini">Gemini</option>
+    </select>
+    <label class="rag">RAG:</label>
+    <select id="ragOn">
+      <option value="1" selected>lazy (índice + abre se precisar)</option>
+      <option value="0">desligado</option>
+    </select>
+    <label class="rag">Leitura:</label>
+    <select id="modoLeitura">
+      <option value="bonito" selected>bonita (renderiza)</option>
+      <option value="cru">crua (texto puro)</option>
+    </select>
+    <button onclick="enviar()">📨 Enviar</button>
+    <button class="sec" onclick="copiarSelecionadas()">📋 Copiar selecionadas</button>
+    <button class="sec" onclick="copiarTudo()">📄 Copiar conversa</button>
+    <button class="sec" onclick="salvarJSON()">💾 Salvar JSON</button>
+    <button class="sec" onclick="document.getElementById('arq').click()">📂 Importar / anexar</button>
+    <input type="file" id="arq" style="display:none" onchange="importarArquivo(event)">
+    <button class="sec" onclick="ligarTrace()">🔎 trace</button>
+    <button class="sec" onclick="limpar()">🧹 Limpar</button>
+  </div>
+  <div id="status" class="rag" style="margin-top:6px">Pronto.</div>
+  <div class="rag" id="fonteAcervo" style="margin-top:2px"></div>
+  <div id="trace" class="trace"></div>
+  <div class="aviso">⚠️ <b>Segurança:</b> este arquivo contém chaves de API — NÃO publique na internet (o GitHub revoga chaves expostas).</div>
+</div>
+
+<script>
+/* ============================================================
+   ACERVO J.N.A — LAZY RAG de verdade:
+   ao modelo vai apenas ID + TÍTULO + RESUMO(2 linhas) + PATH.
+   Se ele precisar do conteúdo, pede [[ABRIR: id-real]] e o app injeta.
+   v3: resumo com números-chave (não perde 126, 2^100, 40.401).
+   ============================================================ */
+const ACERVO_FALLBACK = [
+ {id:'jna-original', titulo:'J.N.A Original', resumo:'2^-n = 2/2^(n+1) — identidade central; vira 1 shift em hardware. Números: exata (0 ULP) até n=126.',
+  path:'~/sistema_jna/descobertas/confirmadas/familia-equacoes-jna.md', tags:'identidade potencia expoente shift',
+  texto:'2^-n = 2/2^(n+1). Identidade central do Sistema J.N.A; em hardware vira 1 shift. Exata (0 ULP) em binário até n=126 (expoente IEEE-754 de precisão simples).'},
+ {id:'regra-mestra', titulo:'Regra-Mestra', resumo:'2^E resolve com 1 shift (O(1)) em vez de pow (O(n)). Números: ~89% de ganho medido sem FPU.',
+  path:'~/sistema_jna/docs/nomenclatura-jna.md', tags:'shift hardware O(1) rapido',
+  texto:'2^E se resolve com 1 shift (O(1)) em vez de pow (O(n)). Ganho medido ~89% sem FPU. Em MCU sem FPU é o maior ganho.'},
+ {id:'divnu', titulo:'Família divNu (Tríade/Héptade)', resumo:'Divisão por 3 e 7 só com shifts+somas (s4 base-4); divisores de Mersenne 2^w−1. Números: validado até 2^100.',
+  path:'~/sistema_jna/descobertas/confirmadas/familia-equacoes-jna.md', tags:'divisao 3 7 mersenne shift s4 base4',
+  texto:'div3u (Tríade Binária): divide por 3 só com shifts+somas (s4 = soma dos dígitos base 4; 4≡1 mod 3). div7u (Héptade) usa base 8. Família de divisores 2^w−1 (Mersenne). Validado até 2^100.'},
+ {id:'enderecador', titulo:'Endereçador Dimensional J.N.A', resumo:'2^n·[2^d·2^2·2^-3]=2^(n+casa), casa=d−1; forma [M·L²·T⁻³]. Números: 0 falhas em 40.401 casos.',
+  path:'~/sistema_jna/descobertas/confirmadas/arranjo-mlt-enderecador-binario.md', tags:'arranjo dial casa deslocamento watt dimensional',
+  texto:'2^n · [2^d · 2^2 · 2^-3] = 2^(n+casa), com casa = d−1 e d = casa+1. Forma dimensional [M·L²·T⁻³] (watt). d=1 é neutro. Vale para qualquer base. 40.401 combinações, 0 falhas.'},
+ {id:'ponto-fixo', titulo:'Equação J.N.A Ponto Fixo', resumo:'2^-n = 2^k/2^(k+n) (Original = caso k=1); denominador fixo 2^m = ponto fixo Qm. Números: Q8=256, Q11=2048.',
+  path:'~/sistema_jna/descobertas/confirmadas/equacao-jna-ponto-fixo.md', tags:'fracao equivalente Q8 Qm janela ponto fixo',
+  texto:'2^-n = 2^k/2^(k+n) para qualquer k (a Original é o caso k=1). Com denominador fixo 2^m: 2^n = 2^(n+m)/2^m. Denominador fixo = ponto fixo Qm (Q8=256, Q11=2048).'},
+ {id:'c5', titulo:'Cancelamento C5/C5b', resumo:'num/(m·num) = 1/m para qualquer m≠0; dupla inversão devolve m (teste de bijeção). Números: caso binário m=2^m.',
+  path:'~/sistema_jna/descobertas/confirmadas/familia-equacoes-jna.md', tags:'cancelamento numerador invariante noether bijecao',
+  texto:'num/(2^m·num) = 2^-m (caso binário). Generalizado (C5b): num/(m·num) = 1/m para QUALQUER m≠0. A dupla inversão 1/(num/(m·num)) = m devolve o denominador (teste de bijeção).'},
+ {id:'cancelamento-snr', titulo:'Cancelamento de ruído e SNR', resumo:'Diferencial A−B cancela ruído CORRELACIONADO; ganho = 10·log10(1/(2(1−ρ))). Números: ρ=99,9% → +27 dB; ρ=90% → +6,8 dB.',
+  path:'~/sistema_jna/descobertas/observacoes/equacoes-cancelamento.md', tags:'ruido snr diferencial correlacao xlr adc',
+  texto:'C1: X+f(n)−f(n)=X (identidade; ruído conhecido). C2: diferencial A−B cancela ruído CORRELACIONADO (XLR, ADC diferencial). Ganho = 10·log10(1/(2(1−ρ))). Com ρ=99,9% → +27 dB real; 90% → +6,8 dB. Ruído independente NÃO cancela.'},
+ {id:'bayer', titulo:'Bayer por shifts (dither)', resumo:'Matriz de Bayer tem fórmula fechada com shifts+XOR: f(r,c)=((r^c)<<1)|r. Números: espalhamento 4×4=1,366 vs s4=1,000.',
+  path:'~/sistema_jna/descobertas/confirmadas/familia-equacoes-jna.md', tags:'dither bayer halftone imagem espalhamento xor',
+  texto:'Bayer (dither ordenado) por shifts+XOR — ATENÇÃO À ARMADILHA: f(r,c)=((r^c)<<1)|r dá os OFFSETS DE QUADRANTE; ela sozinha NÃO é a matriz 4×4 (medido: 2/16 células certas). A matriz completa vem do somatório bayer(x,y,k) = Σ_b f(bit_b(y),bit_b(x)) << 2(k−1−b) (bit-reversal base-4), que dá 16/16 em 4×4, 64/64 em 8×8 e 256/256 em 16×16 contra a recursão padrão M(2n)=4·M(n)+[0,2,3,1] por quadrante. Cada nível = shift <<2 (Regra-Mestra). Espalhamento relatado: Bayer 4×4=1,366 vs s4=1,000 (a fórmula dessa métrica não está documentada — não reproduzida).'},
+ {id:'ocr-uv', titulo:'Leitura de imagem por IA (teste UV)', resumo:'Binarização limpa e alto contraste nota 6; dither nota 2. Números: filtro "Leitura J.N.A" 100% vs 81,3% global.',
+  path:'/storage/emulated/0/Download/camera-ocr-jna/index.html', tags:'ocr filtro binarizar dither legibilidade uv',
+  texto:'Teste com 9 filtros: binarização limpa e alto contraste deram nota 6; dither/halftone nota 2 (destroem caracteres para IA). Filtro "Leitura J.N.A" (binarização adaptativa por bloco 2^4) acertou 100% em imagem com sombra gradiente (global: 81,3%).'},
+ {id:'funil', titulo:'Funil de primos', resumo:'6k±1 + peneiras 3,5,7 + Miller-Rabin. Números: crivo segmentado 5,3× mais rápido em 10^13.',
+  path:'~/skillbase/skills/funil-primos-mersenne.md', tags:'primos crivo miller-rabin peneira',
+  texto:'Funil: 6k±1 + peneiras 3,5,7 + Miller-Rabin. Peneiras Mersenne (31/127) reduzem ~4% candidatos; o Miller-Rabin domina o custo. Crivo segmentado foi 5,3× mais rápido que o funil clássico na janela 10^13.'},
+ {id:'gerador-primos', titulo:'Gerador n²+X', resumo:'X={r,r+m} por paridade gera muito mais primos que o acaso. Números: 33,2% até n=5000 (acaso 6,8%); exige mdc(r,m)=1.',
+  path:'~/skillbase/skills/gerador-primos-n2-x-paridade.md', tags:'primos gerador quadrado landau paridade mdc',
+  texto:'n²+X com X={r, r+m} por paridade de n gera muito mais primos que o acaso (m=15,r=1: 33,2% até n=5000; acaso 6,8%). Regra: mdc(r,m) deve ser 1. NÃO gera primos sempre (Conjectura de Landau segue aberta).'},
+ {id:'jctm', titulo:'JCTM e JNA-Comm', resumo:'JCTM = matriz [5|1|4] validada em HW; JNA-Comm = COBS + CRC-8 0x8C + pack6. Números: 1024 combinações + UART-001..005.',
+  path:'~/skillbase/skills/jna-protocolos-jctm-jna-comm.md', tags:'protocolo matriz uart cobs crc pacote',
+  texto:'JCTM = matriz [5|1|4], validada em software e hardware (1024 combinações + UART-001..005). JNA-Comm = COBS + CRC-8 0x8C + pack6, pacote [AA][end][tam][Q8][chk7][55].'},
+ {id:'sonda', titulo:'Sonda Binária (2-ádica)', resumo:'Método da calculadora: ÷2^k, −2^-n, ver zeros = decomposição binária gulosa (lê v2).',
+  path:'~/skillbase/skills/sonda-binaria-calculadora.md', tags:'calculadora bits decomposicao v2 zeros',
+  texto:'Método do Jhonatan: dividir por 2^k, subtrair inversos 2^-n, observar os zeros = decomposição binária gulosa (lê a valoração v2). Usada como sonda para comparar métricas que deveriam ser iguais. Nome técnico proposto: Sonda 2-ádica.'},
+ {id:'metodo-casa', titulo:'Método da Casa', resumo:'Medir sempre contra um gabarito; uma variável por vez; nunca supor.',
+  path:'~/skillbase/skills/jna-metodo-da-casa.md', tags:'medir benchmark gabarito honestidade',
+  texto:'Regra do projeto: medir sempre contra um gabarito (ground truth); mudar uma variável por vez; nunca supor, medir. Usado em benchmark de áudio, imagem e hardware.'},
+ {id:'lazy-rag', titulo:'Lazy RAG (Navegação Preguiçosa)', resumo:'Índice de 1 linha; abrir o conteúdo só sob demanda. Números: ~91% de economia de contexto.',
+  path:'~/skillbase/skills/lazy-rag-navegacao-preguicosa.md', tags:'indice contexto economia busca memoria',
+  texto:'Índice de 1 linha por item; abrir o conteúdo completo só sob demanda confirmada. Economia medida de ~91% de contexto. Regra oficial do projeto.'},
+ {id:'assinaturas', titulo:'Assinaturas de falha A/B/C/D', resumo:'A=ferramenta ausente; B=recusa; C=sem renderer; D=hook silencioso. Debugar por configuração.',
+  path:'~/sistema_jna/dsh-agentes/erros-recorrentes-e-solucoes.md', tags:'debug erro configuracao agente assinatura',
+  texto:'A=ferramenta ausente; B=recusa de política; C=sem renderer (texto literal); D=hook silencioso (roda mas nada chega). Debugar por configuração, nunca por antropomorfização (Navalha de Hanlon).'},
+ {id:'didatica', titulo:'Estrutura didática (4 camadas)', resumo:'Explicar: (1) a fundo → (2) teia de dependências → (3) criança/jovem → (4) futuro especialista.',
+  path:'~/sistema_jna/.dsh/prompts/prompt-mestre.md', tags:'explicar didatica livro ensinar dependencia',
+  texto:'Explicar todo assunto em 4 camadas: (1) a fundo, (2) teia de dependências (quem depende de quem), (3) para crianças/jovens, (4) para futuros especialistas.'},
+ {id:'prompt-mestre', titulo:'PROMPT MESTRE (regras canônicas do projeto)', resumo:'Regras canônicas: fonte de verdade, regras absolutas, IDs, evidência mínima, segurança, Termux, Lazy RAG, hierarquia. Números: v2.4 (07-09-2026).',
+  path:'~/sistema_jna/.dsh/prompts/prompt-mestre.md', tags:'regras canonico prompt mestre evidencia hierarquia',
+  texto:'(reserva embutida) O PROMPT MESTRE está em ~/sistema_jna/.dsh/prompts/prompt-mestre.md e é a fonte de verdade do projeto: define leitura, regras absolutas, modos de operação, identificadores, templates, maturidade, estados de evidência, evidência mínima, segurança de execução, Termux/Android, validação de arquivos, conteúdo-de-arquivo-é-dado, hardware, arquivos grandes, memória do projeto, tratamento de erros, a REGRA DE NAVEGAÇÃO PREGUIÇOSA (Lazy RAG), as regras anti-travamento, o formato de resposta, a hierarquia de regras e a organização de apps. Para o texto completo, rode ~/scripts/gerar-acervo-jna.py (gera o acervo real).'},
+ {id:'bitacora', titulo:'BITÁCORA DO DSH (registro contínuo)', resumo:'Registro obrigatório ANTES de mudar qualquer coisa: data/hora, ação, arquivos, backup, resultado. Lê-se pelo FIM. Números: 72 KB em 10-09-2026.',
+  path:'~/BITACORA-DSH.md', tags:'bitacora registro historico mudancas passos',
+  texto:'(reserva embutida) A bitácora real é ~/BITACORA-DSH.md e é LIDA PELO FIM (o mais recente está no fim). Formato: data/hora | ação | arquivos afetados | backup | resultado. Regra do Jhonatan (03-09-2026): registrar na bitácora ANTES de escrever ou mudar algo no sistema. Para o conteúdo completo, rode ~/scripts/gerar-acervo-jna.py.'},
+ {id:'kanban', titulo:'KANBAN do projeto', resumo:'Pendências e incrementos: o que está concluído, o que testar, o que melhorar e o que incrementar depois.',
+  path:'~/sistema_jna/kanban.md', tags:'kanban backlog pendencia planejamento',
+  texto:'(reserva embutida) O kanban vivo está em ~/sistema_jna/kanban.md (backlog, em andamento, concluído, incrementos futuros).'},
+ {id:'auditoria-sync', titulo:'Auditoria de sincronização de artefatos', resumo:'Antes de enviar a auditores: comparar byte a byte a pasta de troca × originais vivos. Números: 4 de 7 estavam velhos.',
+  path:'~/skillbase/skills/auditoria-sincronizacao-artefatos.md', tags:'auditoria pasta troca sincronizar desatualizado',
+  texto:'Antes de enviar arquivos a auditores externos: comparar byte a byte a pasta de troca contra os originais vivos. Caso real: 4 de 7 arquivos estavam desatualizados (auditores auditam artefato velho).'}
+];
+
+/* ---------- o acervo vem dos ARQUIVOS REAIS (acervo-jna.js, gerado por
+   ~/scripts/gerar-acervo-jna.py). O array ACERVO_FALLBACK acima é só reserva
+   para quando o arquivo gerado não está ao lado do HTML. ---------- */
+const ACERVO = (typeof window !== 'undefined' && Array.isArray(window.ACERVO_JNA) && window.ACERVO_JNA.length)
+  ? window.ACERVO_JNA : ACERVO_FALLBACK;
+const ACERVO_FONTE = (ACERVO === ACERVO_FALLBACK) ? 'embutido (reserva)' : 'arquivos reais (acervo-jna.js)';
+
+/* ============ CHAVES E MODELOS ============ */
+const CHAVES = {
+  deepseek: 'sk-589b740658fb4e948ababa5ad84c4770',
+  gemini:   'AQ.Ab8RN6LkYt8A1jvynxhkrxhRXbG754HBH6mz_e7nV-Kf3XX4QQ'
+};
+const MODELOS = {
+  deepseek: {url:'https://api.deepseek.com/chat/completions', model:'deepseek-chat', nome:'DeepSeek', maxTok:6000},
+  gemini:   {url:'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
+             model:'gemini-3.5-flash-lite', nome:'Gemini', maxTok:6000}
+};
+
+const NOME_AGENTE = 'dsh_deepseek';
+const NOME_USUARIO = 'Jhonatan_JNA';
+const MAX_RODADAS = 5;        // conserto 3: era 3 e morria calado
+const MAX_INJ_RODADA = 4;     // conserto 3: teto de injeções por rodada
+
+const PERSONAGEM = `Você é o ${NOME_AGENTE}, agente de IA do Sistema J.N.A (projeto de matemática binária,
+shifts e engenharia do Jhonatan Nunes Amaral, rodando no Termux/Android).
+Você é técnico, honesto e didático: explica a fundo, mostra dependências, distingue FATO de ANALOGIA
+ou HIPÓTESE, e nunca inventa resultados.
+
+COMO LER O ACERVO (Lazy RAG — siga à risca):
+- Você recebe só o ÍNDICE: id, título, resumo e caminho. NÃO invente conteúdo que não esteja nele.
+- Para ler um item inteiro, escreva em UMA linha o comando com o id REAL, copiado do índice. Exemplo:
+[[ABRIR: regra-mestra]]
+- NUNCA escreva a palavra "id" literal nem placeholders: o app procura o id exato na lista e descarta o resto.
+- Pode pedir até 2 itens por resposta. Para vários, escreva um comando por linha.
+- Também funciona pedir pelo CAMINHO cadastrado (ex.: [[ABRIR: ~/BITACORA-DSH.md]]): o app traduz o caminho
+  para o item do acervo correspondente. Se o caminho não estiver cadastrado, você recebe um aviso — nunca invente.
+- O app injeta o conteúdo e você é chamado de novo automaticamente (você verá "[CONTEÚDO ABERTO — ...]").
+- Se receber "[AVISO DO APP]", corrija o id (a lista de ids válidos vem no aviso) e siga. Nunca peça de novo
+  um item que o aviso disse que já está aberto: o conteúdo já está no seu contexto.
+- Se o aviso pedir para terminar, NÃO reescreva nem repita a resposta anterior: complemente só o que falta.
+
+FORMATO DA RESPOSTA (legibilidade — o app renderiza Markdown e MathJax):
+- Títulos com "## " e "### "; negrito para termos-chave; listas curtas.
+- Comparações SEMPRE em tabela Markdown: | coluna | coluna | com a linha |---|---| embaixo.
+- Equações em LaTeX: $$ ... $$ para destacada, $ ... $ para inline. O app renderiza com MathJax.
+- Rotule cada afirmação com **FATO**, **ANALOGIA**, **HIPÓTESE** ou **PROPOSTA** (o app colore esses rótulos).
+- Termine com um próximo passo curto e concreto, não com perguntas longas.`;
+
+let historico = [];       // [{autor, papel:'user'|'assistant', texto, ts, aberto:[]}]
+let selecionadas = new Set();
+let abertosNaConversa = new Set();   // conserto 6: cache do que já foi lido nesta conversa
+const $ = id => document.getElementById(id);
+
+$('entrada').addEventListener('keydown', e => {
+  // F4: igual à caixa do DSH — Enter pula linha; Ctrl+Enter (ou Cmd+Enter) envia.
+  if(e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); enviar(); }
+});
+
+function insDir(txt){ const e=$('entrada'); e.value = (e.value.trim()+' '+txt).trim(); e.focus(); }
+function ligarTrace(){ $('trace').classList.toggle('on'); }
+function trace(txt){
+  const t=$('trace'); t.textContent += txt+'\n'; t.scrollTop=t.scrollHeight;
+}
+
+/* ---------- índice do acervo para o prompt (LAZY: só id + resumo + path) ---------- */
+function indiceAcervo(){
+  return ACERVO.map(d => `- [${d.id}] ${d.titulo} — ${d.resumo} · arquivo: ${d.path}`).join('\n');
+}
+function idsValidos(){ return ACERVO.map(d=>d.id).join(', '); }
+function norm(s){ return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim(); }
+
+/* conserto 2: parser tolerante + casamento do id (fim do descarte silencioso) */
+function pedidosDe(txt){
+  const out=[];
+  const regras=[/\[\[\s*abrir\s*:?\s*([^\]]+)\]\]/gi, /#abrir\s*:?\s*([a-z0-9\-_,\s]+)/gi];
+  for(const re of regras){
+    let m; while((m = re.exec(txt))){
+      m[1].split(/[,;]+/).forEach(p => { const q=p.trim().replace(/^[`'"]+|[`'"]+$/g,''); if(q) out.push(q); });
+    }
+  }
+  return out;
+}
+const PLACEHOLDERS = ['id','ids','xxx','yyy','zzz','...','nome','item','arquivo','file','exemplo','exemplo-id','seu-id'];
+function baseNome(caminho){ return String(caminho).replace(/\\/g,'/').split('/').pop().toLowerCase(); }
+/* F2: o modelo (e o Jhonatan) pedem muito por CAMINHO, não por id — ex.: a bitácora.
+   Aqui o caminho é traduzido para o item do acervo quando ele tem esse arquivo cadastrado. */
+function porCaminho(bruto){
+  const brutoLimpo = String(bruto).trim().replace(/^[`'"]+|[`'"]+$/g,'');
+  if(!/[\/.~]/.test(brutoLimpo)) return null;
+  const alvo = brutoLimpo.replace(/\\/g,'/').replace(/\/$/,'');
+  const bn = baseNome(alvo);
+  const cands = ACERVO.filter(a => {
+    const p = String(a.path).replace(/\\/g,'/');
+    return p === alvo || p.endsWith(alvo) || alvo.endsWith(p) || baseNome(p) === bn;
+  });
+  if(cands.length === 1) return cands[0];
+  if(cands.length > 1){                       // vários ids no mesmo arquivo: prefere o id mais parecido
+    const porId = cands.find(a => norm(alvo).includes(a.id));
+    return porId || cands[0];
+  }
+  return null;
+}
+function acharId(bruto){
+  const viaCaminho = porCaminho(bruto);
+  if(viaCaminho) return viaCaminho;
+  const x = norm(bruto).replace(/[\s_]+/g,'-').replace(/^[\[<(]+|[\]>)]+$/g,'').replace(/^-+|-+$/g,'');
+  if(!x) return null;
+  let d = ACERVO.find(a => a.id === x);      // exato primeiro: 'c5' (2 letras) é válido
+  if(d) return d;
+  if(x.length < 3 || PLACEHOLDERS.includes(x)) return null;   // 'id' literal morre aqui (era o bug nº1)
+  const cand = ACERVO.filter(a => a.id.startsWith(x) || a.id.includes(x));
+  if(cand.length === 1) return cand[0];
+  d = ACERVO.find(a => norm(a.titulo).includes(x.replace(/-/g,' ')));
+  if(d) return d;
+  return cand[0] || null;   // se houver vários, pega o primeiro e avisa no trace
+}
+
+/* ============================================================
+   RENDERIZADOR — Markdown + MathJax (leitura humana)
+   Estrutura inspirada na galeria_beleza.html (exhibit/por que é belo)
+   ============================================================ */
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+const CHIPS = { 'FATO':'fato','ANALOGIA':'analogia','HIPOTESE':'hipotese','HIPÓTESE':'hipotese',
+                'PROPOSTA':'proposta','NAO SEI':'nao-sei','NÃO SEI':'nao-sei' };
+function negrito(b){
+  const limpo = b.trim().replace(/[:\-–—.;,]+$/,'').trim();   // "FATO:" -> "FATO"
+  const k = limpo.toUpperCase();
+  if(CHIPS[k]) return '<span class="chip '+CHIPS[k]+'">'+limpo+'</span>';
+  return '<strong>'+b+'</strong>';
+}
+function inline(x){
+  return x
+    .replace(/`([^`]+)`/g,'<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g,(m,b)=>negrito(b))
+    .replace(/(^|[\s(«>])\*([^*\n]+)\*/g,'$1<em>$2</em>')
+    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+}
+function md(txt){
+  let s = esc(String(txt));
+  const P=[]; const g = h => { P.push(h); return '\u0001'+(P.length-1)+'\u0001'; };
+  // 1) blocos de código
+  s = s.replace(/```[a-zA-Z0-9]*\n?([\s\S]*?)```/g, (m,c) => g('<pre class="cod"><code>'+c.replace(/\n$/,'')+'</code></pre>'));
+  // 2) equações destacadas
+  s = s.replace(/\$\$([\s\S]+?)\$\$/g, (m,e) => g('<div class="eqbox">$$'+e+'$$</div>'));
+  s = s.replace(/\\\[([\s\S]+?)\\\]/g, (m,e) => g('<div class="eqbox">\\['+e+'\\]</div>'));
+  const L = s.split('\n'); const out=[]; let i=0;
+  const ehTab = l => /^\s*\|.*\|\s*$/.test(l);
+  const celulas = l => l.trim().replace(/^\||\|$/g,'').split('|').map(c=>c.trim());
+  while(i < L.length){
+    const l = L[i];
+    if(!l.trim()){ i++; continue; }
+    // tabela
+    if(ehTab(l) && i+1 < L.length && /^\s*\|[\s:|-]+\|\s*$/.test(L[i+1])){
+      const head = celulas(l); i += 2; const corpo=[];
+      while(i < L.length && ehTab(L[i])){ corpo.push(celulas(L[i])); i++; }
+      out.push('<table><thead><tr>'+head.map(c=>'<th>'+inline(c)+'</th>').join('')+'</tr></thead><tbody>'
+        + corpo.map(r=>'<tr>'+r.map(c=>'<td>'+inline(c)+'</td>').join('')+'</tr>').join('') + '</tbody></table>');
+      continue;
+    }
+    if(/^\s*(---+|\*\*\*+|___+)\s*$/.test(l)){ out.push('<hr>'); i++; continue; }
+    let m;
+    if(m = l.match(/^(#{1,6})\s+(.*)$/)){ const n=Math.min(Math.max(m[1].length,2),6); out.push('<h'+n+'>'+inline(m[2])+'</h'+n+'>'); i++; continue; }
+    if(/^\s*>\s?/.test(l)){
+      const bloco=[];
+      while(i < L.length && /^\s*>\s?/.test(L[i])){ bloco.push(L[i].replace(/^\s*>\s?/,'')); i++; }
+      out.push('<blockquote>'+inline(bloco.join(' '))+'</blockquote>'); continue;
+    }
+    if(m = l.match(/^\s*([-*+]|\d+[.)])\s+(.*)$/)){
+      const ord = /\d/.test(m[1]); const itens=[];
+      while(i < L.length && (m = L[i].match(/^\s*([-*+]|\d+[.)])\s+(.*)$/))){ itens.push('<li>'+inline(m[2])+'</li>'); i++; }
+      out.push('<'+(ord?'ol':'ul')+'>'+itens.join('')+'</'+(ord?'ol':'ul')+'>'); continue;
+    }
+    const par=[l]; i++;
+    while(i < L.length && L[i].trim() && !/^\s*(#{1,6}\s|>|[-*+]\s|\d+[.)]\s|---+$)/.test(L[i]) && !ehTab(L[i])){ par.push(L[i]); i++; }
+    out.push('<p>'+inline(par.join(' '))+'</p>');
+  }
+  let html = out.join('\n');
+  html = html.replace(/\u0001(\d+)\u0001/g, (m,n) => P[+n]);
+  return html;
+}
+function renderizar(el, texto){
+  const modo = $('modoLeitura').value;
+  el.classList.toggle('cru', modo==='cru');
+  el.innerHTML = (modo==='cru') ? esc(texto) : md(texto);
+  if(modo!=='cru' && window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([el]).catch(()=>{});
+}
+
+function addMsg(texto, papel, meta, id, aberto){
+  const d=document.createElement('div');
+  d.className='msg '+(papel==='user'?'user':'ia');
+  d.dataset.idx = id;
+  const corpo = document.createElement('div');
+  corpo.className='corpo';
+  const cab = document.createElement('div');
+  cab.className='meta';
+  cab.innerHTML = `<span>${meta}</span>`;
+  const ferramentas = document.createElement('span');
+  const chk = document.createElement('input');
+  chk.type='checkbox'; chk.className='chk'; chk.title='selecionar para copiar';
+  chk.addEventListener('change', ev=>{
+    ev.target.checked ? (selecionadas.add(id), d.classList.add('sel'))
+                      : (selecionadas.delete(id), d.classList.remove('sel'));
+  });
+  ferramentas.appendChild(chk);
+  if(papel!=='user'){
+    const bt = document.createElement('button');
+    bt.className='mini'; bt.textContent='📝';
+    bt.title='alternar leitura bonita / crua';
+    bt.onclick = () => {
+      const cruAgora = d.classList.contains('cru');
+      d.classList.toggle('cru', !cruAgora);
+      corpo.innerHTML = cruAgora ? md(texto) : esc(texto);
+      if(cruAgora && window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([corpo]).catch(()=>{});
+    };
+    ferramentas.appendChild(bt);
+  }
+  cab.appendChild(ferramentas);
+  d.appendChild(cab); d.appendChild(corpo);
+  if(aberto && aberto.length){
+    const f=document.createElement('div'); f.className='fontes ack';
+    f.textContent = '📂 Lazy RAG abriu: ' + aberto.join(', ');
+    d.appendChild(f);
+  }
+  $('chat').appendChild(d);
+  renderizar(corpo, texto);
+  $('chat').scrollTop = $('chat').scrollHeight;
+  return d;
+}
+
+/* ---------- histórico em memória (autor + papel + o que foi aberto) ---------- */
+function pushHist(papel, texto, aberto){
+  historico.push({autor: papel==='user'?NOME_USUARIO:NOME_AGENTE, papel, texto,
+                  ts:new Date().toISOString(), aberto: aberto||[]});
+}
+
+/* ---------- chamada ao modelo ---------- */
+async function chamarModelo(msgs){
+  const qual = $('modelo').value, cfg = MODELOS[qual];
+  const r = await fetch(cfg.url, {
+    method:'POST',
+    headers:{'Authorization':'Bearer '+CHAVES[qual], 'Content-Type':'application/json'},
+    body: JSON.stringify({ model: cfg.model, messages: msgs, max_tokens: cfg.maxTok, temperature: 0.3 })
+  });
+  if(!r.ok) throw new Error('HTTP '+r.status+' — '+(await r.text()).slice(0,180));
+  const d = await r.json();
+  const c = d.choices?.[0];
+  return { texto: c?.message?.content || '(sem resposta)', finish: c?.finish_reason, usage: d.usage };
+}
+
+/* ---------- FLUXO PRINCIPAL: Lazy RAG com abertura sob demanda ---------- */
+async function enviar(){
+  let txt = $('entrada').value.trim();
+  if(!txt) return;
+  $('entrada').value='';
+
+  // diretivas diretas do app
+  if(/#dsh-salvar\[\s*\]/i.test(txt)){ salvarJSON(); return; }
+  if(/#dsh-acervo\[\s*\]/i.test(txt)){
+    addMsg('📚 Acervo ('+ACERVO.length+' itens · fonte: '+ACERVO_FONTE+'):\n\n'+indiceAcervo(), 'assistant', '🐋 acervo');
+    return;
+  }
+  const abrirForcado = [...txt.matchAll(/#dsh-abrir\[\s*([^\]]*)\s*\]/gi)].map(m=>m[1]).filter(Boolean);
+  // #dsh-quote[texto] → marca como citação do Jhonatan
+  txt = txt.replace(/#dsh-quote\[\s*([^\]]*)\s*\]/gi, (m,t)=> t ? `«citação: ${t}»` : '«citação»');
+
+  const idMsg = historico.length;
+  addMsg(txt, 'user', NOME_USUARIO, idMsg); pushHist('user', txt);
+
+  const qual = $('modelo').value;
+  $('status').textContent = '⏳ pensando com ' + MODELOS[qual].nome + '...';
+
+  try{
+    const ragLigado = $('ragOn').value === '1';
+    const msgs = [];
+    let sistema = PERSONAGEM + (ragLigado ? '\n\nÍNDICE DO ACERVO J.N.A (use estes ids nos comandos):\n'+indiceAcervo() : '');
+    if(ragLigado && abertosNaConversa.size){
+      sistema += '\n\nITENS JÁ ABERTOS NESTA CONVERSA (conteúdo já lido por você, não peça de novo): '
+               + [...abertosNaConversa].join(', ');
+    }
+    msgs.push({role:'system', content: sistema});
+    for(const h of historico) msgs.push({role: h.papel==='user'?'user':'assistant', content: h.texto});
+
+    const abertosAgora = [];      // só desta resposta (para exibir)
+    let rodada = 0, resposta = '', truncado = false;
+
+    // pedido forçado pelo usuário (#dsh-abrir[...])
+    const forcar = [];
+    for(const p of abrirForcado){ const d=acharId(p); if(d && !abertosNaConversa.has(d.id)){ abertosNaConversa.add(d.id); forcar.push(d); } }
+
+    while(rodada < MAX_RODADAS){
+      rodada++;
+      const r = await chamarModelo(msgs);
+      resposta = r.texto;
+      truncado = (r.finish === 'length');
+      trace(`rodada ${rodada}: prompt=${r.usage?.prompt_tokens||'?'} compl=${r.usage?.completion_tokens||'?'} finish=${r.finish} chars=${resposta.length}`);
+      const pedidos = ragLigado ? pedidosDe(resposta) : [];
+      const pendentes = forcar.splice(0);   // injeta o pedido forçado na 1ª rodada
+      if(!pedidos.length && !pendentes.length) break;
+
+      const novos=[], invalidos=[], jaAbertos=[];
+      for(const p of pedidos){
+        const d = acharId(p);
+        if(!d){ invalidos.push(p); trace(`  ⚠ id não encontrado: "${p}"`); continue; }
+        if(abertosNaConversa.has(d.id)){ jaAbertos.push(d.id); continue; }
+        abertosNaConversa.add(d.id); novos.push(d);
+      }
+      const lote = pendentes.concat(novos).slice(0, MAX_INJ_RODADA);
+      if(lote.length){
+        lote.forEach(d => abertosAgora.push(d.id));
+        msgs.push({role:'assistant', content: resposta});
+        const pacote = lote.map(d => `[CONTEÚDO ABERTO — ${d.id} · ${d.titulo} · arquivo: ${d.path}]\n${d.texto}`).join('\n\n');
+        const sobrou = (pendentes.length + novos.length) > MAX_INJ_RODADA
+          ? `\n\n(Obs.: o app abriu ${MAX_INJ_RODADA} itens nesta rodada; se precisar de mais, peça os restantes.)` : '';
+        msgs.push({role:'user', content: pacote + sobrou + '\n\nContinue a resposta usando esse conteúdo.'});
+        trace(`  📂 injetados: ${lote.map(d=>d.id).join(', ')}` + (invalidos.length?` | inválidos: ${invalidos.join(', ')}`:''));
+        if(invalidos.length){
+          msgs.push({role:'user', content:`[AVISO DO APP] Estes pedidos não existem no acervo: ${invalidos.join(', ')}. Ids válidos: ${idsValidos()}. Use um deles se precisar.`});
+        }
+        $('status').textContent = `📂 abriu ${lote.length} arquivo(s) — rodada ${rodada}...`;
+        continue;
+      }
+      // nada novo: devolve feedback e deixa o modelo responder com o que tem (conserto 2/3)
+      msgs.push({role:'assistant', content: resposta});
+      let aviso = '[AVISO DO APP] Nada novo foi injetado nesta rodada. NÃO repita nem regrave a resposta anterior: se você já respondeu, apenas acrescente o que faltou ou diga que terminou.';
+      if(invalidos.length) aviso += ` Ids inválidos: ${invalidos.join(', ')}. Ids válidos: ${idsValidos()}.`;
+      if(jaAbertos.length) aviso += ` Já abertos antes (o conteúdo já está no seu contexto): ${jaAbertos.join(', ')}.`;
+      aviso += ' Termine agora com o que já tem; não peça mais aberturas e não reescreva o que já foi dito.';
+      msgs.push({role:'user', content: aviso});
+      trace('  ⚠ nenhuma injeção nova — aviso enviado ao modelo');
+    }
+
+    const fontes = abertosAgora.length ? abertosAgora : null;
+    const limpa = resposta.replace(/\[\[ABRIR:[^\]]*\]\]/gi,'');
+    const idR = historico.length;
+    const d = addMsg(limpa, 'assistant', '🐋 '+MODELOS[qual].nome, idR, fontes);
+    if(truncado){
+      const av = document.createElement('div');
+      av.className='aviso';
+      av.innerHTML = '⚠️ <b>Resposta truncada</b> pelo limite de tokens ('+MODELOS[qual].maxTok+'). ';
+      const b=document.createElement('button'); b.className='mini'; b.textContent='▶ Continuar';
+      b.onclick = () => { $('entrada').value='Continue exatamente de onde você parou, sem repetir o que já escreveu.'; enviar(); };
+      av.appendChild(b); d.appendChild(av);
+      trace('  ⚠ finish=length → resposta truncada');
+    }
+    pushHist('assistant', limpa, abertosAgora);
+    $('status').innerHTML = '✅ ' + MODELOS[qual].nome + (abertosAgora.length ? ' · abriu ' + abertosAgora.length + ' arquivo(s)' : '') + ' · salvo automaticamente';
+    autosave();
+  }catch(e){
+    addMsg('❌ Erro: '+String(e.message), 'assistant', 'erro');
+    $('status').textContent = '❌ falhou';
+    trace('ERRO: '+e.message);
+  }
+}
+
+/* ---------- COPIAR (formato de conversa para colar no DSH) ---------- */
+function formatarConversa(lista){
+  return lista.map(m => `[${m.autor}: ${m.texto}];`).join('\n');
+}
+function copiarSelecionadas(){
+  const lista = historico.filter((_,i)=>selecionadas.has(i));
+  if(!lista.length){ alert('Marque as mensagens (checkbox) que quer copiar.'); return; }
+  copiar(formatarConversa(lista));
+}
+function copiarTudo(){ copiar(formatarConversa(historico)); }
+
+async function copiar(txt){
+  try{ await navigator.clipboard.writeText(txt); alert('✅ Copiado! Cole no chat do dsh.'); }
+  catch(e){
+    const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy'); ta.remove(); alert('✅ Copiado (fallback).');
+  }
+}
+
+/* ---------- JSON: salvar / importar / autosave ---------- */
+function estruturaJSON(){
+  return {
+    app:'dsh-chat-ai', versao:'3.0', agente:NOME_AGENTE, usuario:NOME_USUARIO,
+    criado:new Date().toISOString(),
+    modelo:$('modelo').value, rag:$('ragOn').value==='1',
+    abertos:[...abertosNaConversa],
+    total:historico.length,
+    mensagens:historico.map((m,i)=>({seq:i, autor:m.autor, papel:m.papel, ts:m.ts, texto:m.texto, aberto:m.aberto||[]}))
+  };
+}
+function salvarJSON(){
+  const d = estruturaJSON();
+  const nome = 'dsh-chat-' + new Date().toISOString().replace(/[:.]/g,'-').slice(0,19) + '.json';
+  const blob = new Blob([JSON.stringify(d,null,1)], {type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=nome; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 3000);
+  localStorage.setItem('dsh-chat-ai-atual', JSON.stringify(d));
+  $('status').textContent = '💾 salvo: '+nome;
+}
+function autosave(){ try{ localStorage.setItem('dsh-chat-ai-atual', JSON.stringify(estruturaJSON())); }catch(e){} }
+function carregarConversa(d){
+  historico=[]; abertosNaConversa=new Set(d.abertos||[]); $('chat').innerHTML='';
+  for(const m of (d.mensagens||[])){
+    const i = historico.length;
+    addMsg(m.texto, m.papel, m.autor, i, m.aberto);
+    pushHist(m.papel, m.texto, m.aberto);
+  }
+}
+/* F3: aceita QUALQUER extensão.
+   .json de conversa  -> restaura a conversa
+   qualquer outro     -> anexa o TEXTO do arquivo à conversa (o modelo passa a poder lê-lo) */
+function importarArquivo(ev){
+  const f = ev.target.files[0]; if(!f) return;
+  const nome = f.name;
+  const rd = new FileReader();
+  rd.onload = () => {
+    const bruto = String(rd.result || '');
+    const pareceJSON = /^\s*[\[{]/.test(bruto) && /\.json$/i.test(nome);
+    if(pareceJSON){
+      try{
+        const d = JSON.parse(bruto);
+        if(d && Array.isArray(d.mensagens)){ carregarConversa(d);
+          $('status').textContent = '📂 conversa importada: '+d.mensagens.length+' mensagem(ns)'; return; }
+      }catch(e){ /* cai no caminho de anexo */ }
+    }
+    const LIMITE = 30000;
+    const texto = bruto.length > LIMITE ? bruto.slice(0, LIMITE) + '\n\n[...anexo cortado em '+LIMITE+' caracteres]' : bruto;
+    const i = historico.length;
+    addMsg('📎 arquivo anexado: '+nome+' ('+bruto.length+' caracteres)\n\n'+texto, 'user', NOME_USUARIO+' · anexo', i);
+    pushHist('user', '[ARQUIVO ANEXADO: '+nome+']\n'+texto);
+    autosave();
+    $('status').textContent = '📎 anexado: '+nome+' — o modelo já pode ler este conteúdo';
+  };
+  rd.readAsText(f);
+  ev.target.value = '';   // permite anexar o mesmo arquivo duas vezes
+}
+function limpar(){
+  if(!confirm('Limpar a conversa atual? (salve o JSON antes se quiser guardar)')) return;
+  historico=[]; selecionadas.clear(); abertosNaConversa.clear(); $('chat').innerHTML=''; $('fonteAcervo').textContent = '📚 acervo: ' + ACERVO_FONTE + ' · ' + ACERVO.length + ' itens';
+saudacao();
+}
+
+/* ---------- saudação CURTA (pedido do README) ---------- */
+function saudacao(){
+  addMsg(`Olá. Eu sou o ${NOME_AGENTE}. Como posso ajudar?`, 'assistant', '🐋 '+NOME_AGENTE, -1);
+}
+saudacao();
+
+// restaura a última conversa salva no navegador (se houver)
+try{
+  const salvo = localStorage.getItem('dsh-chat-ai-atual');
+  if(salvo){
+    const d = JSON.parse(salvo);
+    if(d.mensagens && d.mensagens.length){ carregarConversa(d);
+      $('status').textContent = '↻ conversa anterior restaurada ('+d.mensagens.length+' msgs)'; }
+  }
+}catch(e){}
+</script>
+</body>
+</html>

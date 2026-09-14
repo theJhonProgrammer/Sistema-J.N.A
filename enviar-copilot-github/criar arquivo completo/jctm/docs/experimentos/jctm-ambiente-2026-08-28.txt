@@ -1,0 +1,6 @@
+=== AMBIENTE DE EXECUÇÃO ===
+Data: Fri Aug 28 00:17:36 -03 2026
+Diretório: /storage/emulated/0/códigos j.n.a/WebCodeApp/MeusProjetos/equação J.N.A/Prints Equação J.N.A/Prints para Claude AI e para Qwen/equacao_jna(Qwen)/Termux/jctm/jctm_experimentos
+Python: Python 3.12.12
+Sistema: Linux localhost 4.19.188-25461540-abA125MUBS6CXJ1 #1 SMP PREEMPT Sat Oct 12 06:00:20 KST 2024 aarch64 Android
+Dispositivo: SM-A125M

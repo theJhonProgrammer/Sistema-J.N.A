@@ -1,0 +1,100 @@
+============================================================
+ANEXO — TEORIA DOS NÚMEROS (BASE 10) + O PRIMO BINÁRIO
+Escrito simples, com exemplos. Complementa (não compete com) a J.N.A (base 2).
+============================================================
+
+1) A IDEIA EM UMA FRASE
+   Dividir por 3 sem dividir: você SOMA os dígitos e usa o resto dessa soma.
+
+2) POR QUE SOMAR OS DÍGITOS FUNCIONA (truque antigo, ~900 anos)
+   10 deixa resto 1 na divisão por 3 (e por 9). Então cada "casa" vale o
+   mesmo que o dígito dela, e a SOMA dos dígitos tem o mesmo resto que o número.
+   Ex.: 21 → 2+1=3 → múltiplo de 3 → 21 é múltiplo de 3. ✓
+
+3) A SUA FÓRMULA (número de 2 dígitos), passo a passo
+   Q      = 3×dez + (dez+un)/3
+   repete = 3 × ((dez+un) mod 3)
+
+   Ex. A) 20/3 → dez=2, un=0, soma=2 → 2 mod 3=2 → repete=6.
+          Q_int = 3×2 + piso(2/3) = 6 → 6,666... ✓
+   Ex. B) 21/3 → soma=3 → 3 mod 3=0 → repete=0 (exata).
+          Q = 3×2 + 3/3 = 7 ✓
+   Ex. C) 25/3 → soma=7 → 7 mod 3=1 → repete=3.
+          Q_int = 6 + piso(7/3)=8 → 8,333... ✓
+   Ex. D) 26/3 → soma=8 → 8 mod 3=2 → repete=6.
+          Q_int = 6 + piso(8/3)=8 → 8,666... ✓
+
+4) A VERSÃO SEM raizDigital (o que os outros não viram)
+   Raiz digital de UM dígito é o próprio dígito (RD(7)=7). Então a sua fórmula
+   final JÁ não usa raiz digital — é só somar dezena+unidade. Pode apagar a função.
+   Caminho ainda mais direto: o dígito que repete é o 1º decimal de D/3:
+   repete = piso(10×D/3) mod 10.  Ex.: D=20 → piso(200/3)=66 → 66 mod 10 = 6 ✓
+
+5) O PRIMO BINÁRIO (o irmão em base 2) — achar N mod 3 só com bits
+   • Soma de blocos de 2 bits (gêmeo da sua soma de dígitos), pois 4 ≡ 1 (mod 3):
+     N mod 3 = (Σ blocos de 2 bits) mod 3.
+   • Ou soma ALTERNADA de bits, pois 2 ≡ −1 (mod 3).
+   Ex.: 10 = 1010₂ → blocos 10(2)+10(2)=4 → 4 mod 3 = 1 ✓ (10 mod 3 = 1)
+   Ex.: 12 = 1100₂ → blocos 00(0)+11(3)=3 → 3 mod 3 = 0 ✓ (12 mod 3 = 0)
+
+6) HONESTIDADE — onde cada uma vive
+   • Base 10 (sua fórmula) e base 2 (J.N.A / primo binário) são COMPLEMENTARES.
+   • A lei de fundo (soma de dígitos revela resto) é antiga; sua contribuição é o
+     empacotamento (Q inteiro + dígito da dízima juntos) e a ponte entre bases.
+   • VELOCIDADE em chip → J.N.A (base 2).  COMPREENSÃO/ensino → base 10.
+   
+   
+============================================================
+ANEXO — TEORIA DOS NÚMEROS (BASE 10)
+Divisão por 3 SEM raiz digital + o ciclo 3-6-9 (Tesla)
+Complementar à J.N.A (base 2), não concorrente.
+============================================================
+
+1) TRÊS CAMINHOS SEM RAIZ DIGITAL (validados p/ D=0..100)
+   A) Aditivo:        Q = 3·dez + (dez+un)/3 ; n_rep = 3·((dez+un) mod 3)
+   B) Lookup 3 estados: r = (dez+un) mod 3 ; Q_int = 3·dez + floor((dez+un)/3) ; n_rep = 3r
+   C) Multiplicativo: p = 3·(dez+un); a=dezena(p), b=unidade(p)
+        carry = 1 se (a+b)>=9 ; Q_int = 3·dez + a + carry ; n_rep = (a+b) mod 9 (9→0, 12→3)
+
+2) A MELHORIA (o que não viram)
+   "Multiplicar por 3 e ler dígitos" separa (quociente, resto) de uma vez:
+     dezena(p)+carry = floor(soma/3)  → canal do inteiro
+     (a+b) mod 9     = resto          → canal da dízima
+   Dividir por 3 vira multiplicar por 3. Só × e +.
+
+3) TESLA (sentido preciso)
+   RD(p) = [3,6,9] sempre (p múltiplo de 3) = codificador de resto mod 3:
+     resto 1→3, resto 2→6, resto 0→9(→0). 3-6-9 é a assinatura do mod 3,
+   não mística. Claims maiores = poética.
+
+4) PADRÕES DA TABELA E ONDE QUEBRAM
+   carry [0,0,1] = D mod 3 (D=1..48); quebra em D=49,58,67,79,88,97 (soma=13/16 → a+b=12).
+   RD(p)=[3,6,9] sempre.
+   b: +3 por linha; +6 na fronteira (3·(−8)≡+6 mod10); janela [9,2,5,8,1,4,7] =
+      trecho do ciclo de 10; "se perde" nas fronteiras, retorna em fragmentos (D=94..99).
+   9×k cai nas linhas com RD(soma)=9 (múltiplos de 9).
+
+5) HONESTIDADE
+   Base 10: em chip binário ler dígitos decimais custa /10 e %10 — não é atalho
+   de hardware. Valor: algoritmo mental/pedagógico + diagnóstico.
+   J.N.A (base 2) = atalho de hardware. Complementares, não concorrentes.
+   
+   
+   ============================================================
+ANEXO — J.N.A TRÍADE (divisão por 3 sem dividir)
+Complementar à J.N.A (potências de 2), não concorrente.
+============================================================
+TRÍADE DECIMAL (base 10, mental/pedagógica):
+  p=3·(dez+un); a=dezena(p), b=unidade(p); carry=1 se a+b>=9
+  Q_int = 3·dez + a + carry ; n_rep = (a+b) mod 9
+  Ex.: D=26 → soma=8,p=24,a=2,b=4,carry=0 → Q=6+2=8, n_rep=6 → 8,666 ✓
+  Ex.: D=49 → soma=13,p=39,a=3,b=9,carry=1 → Q=12+3+1=16, n_rep=3 → 16,333 ✓
+
+TRÍADE BINÁRIA (base 2, hardware-barata):
+  N/3 = (N>>2 + N>>4 + N>>6 + …) + (s4(N) − N%3)/3 ; s4=soma blocos 2 bits
+  Ex.: N=100 → 25+6+1=32 ; s4=4, N%3=1 → +1 → 33 ✓
+  Ex.: N=1000 → 250+62+15+3=330 ; s4=10, N%3=1 → +3 → 333 ✓
+
+VERIFICAÇÃO: base10 0 falhas (0..99); base2 0 falhas (0..4095), correção máx 6.
+HONESTIDADE: base10 = algoritmo mental (ler dígitos decimais custa /10,%10 em chip);
+base2 = laço pequeno de shifts+somas (barato, não é 1 shift só). Ambas complementam J.N.A.

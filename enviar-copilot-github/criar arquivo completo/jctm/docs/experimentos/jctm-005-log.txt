@@ -1,0 +1,14 @@
+=== JCTM-005: COBS COM CASOS EXTREMOS ===
+PASSOU: vazio
+PASSOU: um zero
+PASSOU: um byte 0x01
+PASSOU: um byte 0xFF
+PASSOU: dois zeros
+PASSOU: zero no meio
+PASSOU: FF com zero
+PASSOU: todos os bytes
+PASSOU: dez zeros
+PASSOU: dez FF
+Total de casos: 10
+Falhas: 0
+SUCESSO: COBS validado.

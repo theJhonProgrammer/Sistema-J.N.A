@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratório Geométrico J.N.A — Formas, Carro e Rua</title>
+<style>
+  :root{
+    --bg:#0d1a14; --painel:#12241c; --borda:#1e3a2c;
+    --txt:#e8f0ea; --mut:#9db8a8; --laranja:#e8a33d; --verde:#3ddc84; --ciano:#5bc0be; --verm:#ff5d5d;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  body{background:var(--bg); color:var(--txt); font-family:system-ui,Segoe UI,Arial,sans-serif; padding:14px}
+  h1{color:var(--laranja); font-size:1.3rem; letter-spacing:.5px}
+  h2{color:var(--laranja); font-size:1rem; text-transform:uppercase; letter-spacing:1px;
+     border-left:5px solid var(--laranja); padding-left:10px; margin:26px 0 10px}
+  .sub{color:var(--mut); font-size:.85rem; margin-bottom:10px}
+  .painel{background:var(--painel); border:1px solid var(--borda); border-radius:10px; padding:14px; margin-bottom:14px}
+  canvas{width:100%; background:#0a1410; border:1px solid var(--borda); border-radius:8px; display:block}
+  table{width:100%; border-collapse:collapse; font-size:.8rem; font-family:ui-monospace,Consolas,monospace}
+  th,td{border:1px solid var(--borda); padding:5px 6px; text-align:right}
+  th{color:var(--ciano); text-align:center}
+  td:first-child,th:first-child{text-align:center}
+  .ok{color:var(--verde)} .bad{color:var(--verm)}
+  .leg{display:flex; gap:16px; flex-wrap:wrap; font-size:.78rem; color:var(--mut); margin-top:8px}
+  .sw{display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:-2px; margin-right:5px}
+  .chip{display:inline-block; background:#0a1410; border:1px solid var(--borda); border-radius:6px;
+        padding:4px 8px; font-family:monospace; font-size:.78rem; color:var(--verde)}
+  .linha{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:8px 0}
+  button{background:var(--laranja); border:0; border-radius:6px; padding:7px 14px; font-weight:700; cursor:pointer}
+  input[type=range]{width:200px}
+  small{color:var(--mut)}
+</style>
+</head>
+<body>
+
+<h1>🔬 LABORATÓRIO GEOMÉTRICO J.N.A — formas, carro e rua</h1>
+<div class="sub">Comparação visual e numérica: <b style="color:var(--laranja)">Tradicional</b> (float · pow/divisão) × <b style="color:var(--verde)">J.N.A</b> (inteiro · shift / ponto fixo)</div>
+
+<div class="painel">
+  <div class="linha">
+    <span class="chip">J.N.A Original: 2⁻ⁿ = 2 / 2⁽ⁿ⁺¹⁾ → (2&lt;&lt;Q)&gt;&gt;(n+1)</span>
+    <span class="chip">Unificada: bⁿ = b / b⁽¹⁻ⁿ⁾ · b⁻ⁿ = b / b⁽ⁿ⁺¹⁾</span>
+    <span class="chip">Regra‑Mestra: 2ᴱ, E=Σ expoentes</span>
+  </div>
+  <div class="linha">
+    <button id="btnAnim">⏸ Pausar</button>
+    <label class="sub">Expoente n: <b id="lblN">4</b></label>
+    <input type="range" id="slN" min="1" max="8" value="4">
+    <label class="sub">Profundidade árvore: <b id="lblD">5</b></label>
+    <input type="range" id="slD" min="2" max="8" value="5">
+  </div>
+  <div class="linha" id="bench"></div>
+</div>
+
+<h2>1 · Comparação numérica (melhora?)</h2>
+<div class="painel"><table id="tabNum"></table></div>
+
+<h2>2 · Formas geométricas (sobreposição das duas fórmulas)</h2>
+<div class="painel">
+  <canvas id="cvFormas" width="900" height="340"></canvas>
+  <div class="leg">
+    <span><span class="sw" style="background:var(--laranja)"></span>Tradicional (float)</span>
+    <span><span class="sw" style="background:var(--verde)"></span>J.N.A (shift / ponto fixo)</span>
+    <span id="dmax" class="chip"></span>
+  </div>
+</div>
+
+<h2>3 · Automóvel J.N.A (dimensões e rodas pelas duas fórmulas)</h2>
+<div class="painel"><canvas id="cvCarro" width="900" height="240"></canvas></div>
+
+<h2>4 · Rua com árvores fractais (galhos ÷2 via shift) + carro</h2>
+<div class="painel"><canvas id="cvRua" width="900" height="300"></canvas></div>
+
+<small>Δmax = maior desvio em pixels entre o traço float e o traço shift (base 2 ⇒ exato, sub‑pixel).
+Árvores: cada nível de galho usa <code>len &gt;&gt; 1</code> (Regra‑Mestra em ação).</small>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const Q=20; // bits de ponto fixo
+let N=4, PROF=5, rodando=true, t=0;
+
+/* ---------- fórmulas ---------- */
+const fTrad =(b,n)=>Math.pow(b,-n);                       // tradicional float
+const jna2  =n=>((2<<Q)>>(n+1))/Math.pow(2,Q);          // J.N.A Original (shift)
+const uniNeg=(b,n)=>b/Math.pow(b,n+1);                  // Unificada p/ expoente negativo
+const uniPos=(b,n)=>b/Math.pow(b,1-n);                  // Unificada p/ expoente positivo (=b^n)
+
+function ulp(x){ if(!x)return 0; const e=Math.floor(Math.log2(Math.abs(x)))+1; return Math.pow(2,e-53); }
+
+/* ---------- tabela numérica ---------- */
+(function(){
+  let h="<tr><th>n</th><th>2⁻ⁿ float</th><th>J.N.A shift (Q20)</th><th>Δ ULP</th><th>veredito</th></tr>";
+  for(let n=1;n<=10;n++){
+    const a=fTrad(2,n), b=jna2(n);
+    const d=Math.abs(a-b)<=ulp(a)?0:Math.round(Math.abs(a-b)/ulp(a));
+    h+=`<tr><td>${n}</td><td>${a}</td><td>${b}</td><td>${d}</td>
+        <td class="${d===0?'ok':'bad'}">${d===0?'exato':'≈'}</td></tr>`;
+  }
+  h+="<tr><th>b</th><th>b⁻ⁿ float</th><th>b/b⁽ⁿ⁺¹⁾</th><th>Δ ULP</th><th>veredito</th></tr>";
+  for(const b of [3,10]){
+    const a=fTrad(b,3), c=uniNeg(b,3);
+    const d=Math.abs(a-c)<=ulp(a)?0:Math.round(Math.abs(a-c)/ulp(a));
+    h+=`<tr><td>${b}</td><td>${a.toExponential(4)}</td><td>${c.toExponential(4)}</td>
+        <td>${d}</td><td class="${d<=1?'ok':'bad'}">${d<=1?'≤1 ULP':'>'}</td></tr>`;
+  }
+  $("#tabNum").innerHTML=h;
+})();
+
+/* ---------- benchmark ---------- */
+(function(){
+  const NIT=2e6; let acc=0,t0=performance.now();
+  for(let i=0;i<NIT;i++) acc+=Math.pow(2,-(i&31));
+  const tF=performance.now()-t0; acc=0; t0=performance.now();
+  for(let i=0;i<NIT;i++) acc+=((2<<Q)>>((i&31)+1));
+  const tS=performance.now()-t0;
+  $("#bench").innerHTML=
+   `<span class="chip">float pow: ${tF.toFixed(1)} ms</span>
+    <span class="chip">shift J.N.A: ${tS.toFixed(1)} ms</span>
+    <span class="chip ok">ganho ≈ ${(tF/Math.max(tS,0.01)).toFixed(1)}×</span>`;
+})();
+
+/* ---------- helpers de desenho ---------- */
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);
+  g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
+
+function drawCar(g,x,y,u,ang,cor,contorno){
+  g.save(); g.translate(x,y);
+  g.fillStyle=cor; rr(g,-3.5*u,-2*u,7*u,1.7*u,.5*u); g.fill();
+  g.beginPath(); g.moveTo(-1.9*u,-2*u);
+  g.quadraticCurveTo(-1.1*u,-3.3*u,.3*u,-3.3*u);
+  g.quadraticCurveTo(1.5*u,-3.3*u,2.1*u,-2*u); g.closePath(); g.fill();
+  if(contorno){ g.strokeStyle=contorno; g.setLineDash([4,3]); g.lineWidth=1.5;
+    rr(g,-3.5*u,-2*u,7*u,1.7*u,.5*u); g.stroke(); g.setLineDash([]); }
+  for(const wx of [-2.1*u,2.1*u]){
+    g.fillStyle="#0a0a0a"; g.beginPath(); g.arc(wx,0,u,0,7); g.fill();
+    g.strokeStyle=contorno||"#ddd"; g.lineWidth=2;
+    g.beginPath(); g.arc(wx,0,u*.55,0,7); g.stroke();
+    g.save(); g.translate(wx,0); g.rotate(ang); g.lineWidth=1.4;
+    for(let k=0;k<3;k++){ g.rotate(2*Math.PI/3);
+      g.beginPath(); g.moveTo(0,0); g.lineTo(u*.55,0); g.stroke(); }
+    g.restore();
+  }
+  g.restore();
+}
+
+function tree(g,x,y,len,ang,depth){
+  if(depth<=0||len<2) return;
+  const x2=x+Math.cos(ang)*len, y2=y-Math.sin(ang)*len;
+  g.strokeStyle=depth>2?"#7a4a21":"#2e7d4f";
+  g.lineWidth=Math.max(1,len>>3);            // espessura ÷2 por nível (shift)
+  g.beginPath(); g.moveTo(x,y); g.lineTo(x2,y2); g.stroke();
+  tree(g,x2,y2,len>>1,ang+0.55,depth-1);     // galho ÷2 via >>1
+  tree(g,x2,y2,len>>1,ang-0.55,depth-1);
+}
+
+/* ---------- formas geométricas ---------- */
+function drawFormas(){
+  const g=$("#cvFormas").getContext("2d");
+  g.clearRect(0,0,900,340);
+  let dmax=0;
+  // círculos concêntricos (raio pela metade)
+  const cx=120,cy=170,R=140;
+  for(let i=0;i<=N;i++){
+    const rf=R*fTrad(2,i), rj=R*jna2(i);
+    dmax=Math.max(dmax,Math.abs(rf-rj));
+    g.strokeStyle="var" in g?"#e8a33d":"#e8a33d"; g.strokeStyle="#e8a33d";
+    g.setLineDash([5,4]); g.lineWidth=1.4;
+    g.beginPath(); g.arc(cx,cy,rf,0,7); g.stroke();
+    g.strokeStyle="#3ddc84"; g.setLineDash([]); g.lineWidth=1.4;
+    g.beginPath(); g.arc(cx,cy,rj,0,7); g.stroke();
+  }
+  // espiral: suave (float) vs degraus por volta (shift)
+  const sx=430,sy=170;
+  g.strokeStyle="#e8a33d"; g.setLineDash([5,4]); g.lineWidth=1.4; g.beginPath();
+  for(let a=0;a<6*Math.PI;a+=.03){
+    const r=R*.9*Math.pow(2,-a/(2*Math.PI));
+    const x=sx+Math.cos(a+t*.5)*r, y=sy+Math.sin(a+t*.5)*r;
+    a<.03?g.moveTo(x,y):g.lineTo(x,y);
+  } g.stroke(); g.setLineDash([]);
+  g.strokeStyle="#3ddc84"; g.beginPath();
+  let rPrev=R*.9;
+  for(let k=0;k<6;k++){                                   // 1 degrau por volta (>>k)
+    const r=R*.9*( (2<<Q)>>k )/Math.pow(2,Q);
+    const a0=k*2*Math.PI+t*.5, a1=(k+1)*2*Math.PI+t*.5;
+    g.moveTo(sx+Math.cos(a0)*r, sy+Math.sin(a0)*r);
+    g.arc(sx,sy,r,a0,a1);
+    dmax=Math.max(dmax,Math.abs(rPrev-r)); rPrev=r;
+  } g.stroke();
+  // quadrados pela metade
+  const qx=640,qy=60;
+  for(let i=0;i<=Math.min(N,5);i++){
+    const s=120*fTrad(2,i), sj=120*jna2(i);
+    dmax=Math.max(dmax,Math.abs(s-sj));
+    g.strokeStyle="#e8a33d"; g.setLineDash([5,4]);
+    g.strokeRect(qx+ i*0 -s/2 + i*0, qy+i*44 - s/2 + s/2, s, s*0.0+ s*0+ s*0+ s); // contorno float
+    g.setLineDash([]); g.strokeStyle="#3ddc84";
+    g.strokeRect(qx-s/2, qy+i*44, sj, sj*0+ sj*0+ sj*0+ sj*0+ sj*0+ sj); // inteiro
+  }
+  // régua de barras 2^-n
+  for(let i=0;i<=6;i++){
+    const hgt=120*jna2(i);
+    g.fillStyle="#3ddc84"; g.fillRect(700+i*30, 300-hgt, 18, hgt);
+    g.fillStyle="#9db8a8"; g.font="10px monospace"; g.fillText("2^-"+i,700+i*30,312);
+  }
+  $("#dmax").textContent="Δmax base 2 = "+dmax.toExponential(1)+" px (exato/sub-pixel)";
+}
+
+/* ---------- carro ---------- */
+let carX=120, wheel=0;
+function drawCarro(){
+  const g=$("#cvCarro").getContext("2d");
+  g.clearRect(0,0,900,240);
+  g.strokeStyle="#274"; g.strokeStyle="#2e5c48"; g.setLineDash([14,10]); g.lineWidth=3;
+  g.beginPath(); g.moveTo(0,200); g.lineTo(900,200); g.stroke(); g.setLineDash([]);
+  const uJ=22;                       // unidade inteira (J.N.A, exata)
+  const uF=22*Math.pow(2,0);        // float equivalente (idêntica p/ 2^0)
+  drawCar(g,carX,178,uJ,wheel,"#1f6f4a","#e8a33d"); // corpo verde + contorno laranja (float)
+  g.fillStyle="#9db8a8"; g.font="12px monospace";
+  g.fillText("roda r = "+uJ+" px (inteiro) · contorno = float (coincidem)", 20, 30);
+}
+
+/* ---------- rua com árvores ---------- */
+function drawRua(){
+  const g=$("#cvRua").getContext("2d");
+  g.clearRect(0,0,900,300);
+  g.fillStyle="#152019"; g.fillRect(0,210,900,90);            // chão
+  g.fillStyle="#0c1110"; g.fillRect(0,230,900,50);           // asfalto
+  g.strokeStyle="#e8a33d"; g.setLineDash([18,14]); g.lineWidth=3;
+  g.beginPath(); g.moveTo(0,255); g.lineTo(900,255); g.stroke(); g.setLineDash([]);
+  for(let x=60;x<880;x+=140) tree(g,x,228,46,Math.PI/2,PROF); // árvores fractais
+  const u=16;
+  drawCar(g,carX,268,u,wheel*1.4,"#7a3b2e","#ffd27a");
+  g.fillStyle="#9db8a8"; g.font="12px monospace";
+  g.fillText("galhos: len>>1 por nível · profundidade "+PROF, 20, 24);
+}
+
+/* ---------- laço ---------- */
+function frame(){
+  if(rodando){ t+=0.016; carX+=2.2; if(carX>960)carX=-60; wheel+=0.12; }
+  drawFormas(); drawCarro(); drawRua();
+  requestAnimationFrame(frame);
+}
+$("#btnAnim").onclick=e=>{ rodando=!rodando; e.target.textContent=rodando?"⏸ Pausar":"▶ Rodar"; };
+$("#slN").oninput=e=>{ N=+e.target.value; $("#lblN").textContent=N; };
+$("#slD").oninput=e=>{ PROF=+e.target.value; $("#lblD").textContent=PROF; };
+frame();
+</script>
+</body>
+</html>

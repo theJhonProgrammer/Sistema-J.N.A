@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>📷 Câmera J.N.A v4.1 — congelar p/ comparação controlada</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;touch-action:manipulation}
+body{background:linear-gradient(180deg,#0a0f0d,#120a14);color:#e8f0ea;font-family:'Courier New',monospace;padding:10px;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+h1{color:#ffd54f;font-size:16px;text-align:center;margin:4px 0 2px}
+.sub{color:#5bc0be;font-size:10px;text-align:center;margin-bottom:8px}
+.card{background:rgba(13,26,20,.95);border:1px solid #1e3a2c;border-radius:10px;padding:8px;margin-bottom:8px;max-width:640px;width:100%}
+.row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
+.row+.row{margin-top:6px}
+.btn{background:#1e3a2c;color:#e8f0ea;border:2px solid transparent;padding:7px 10px;border-radius:5px;font-family:monospace;font-size:10px;font-weight:bold;cursor:pointer}
+.btn.active{background:#3ddc84;color:#0a0f0d;border-color:#ffd54f}
+canvas{width:100%;max-width:640px;border:2px solid #39ff14;border-radius:8px;image-rendering:pixelated;display:block}
+.stats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;font-size:10px;margin-top:6px}
+.st{background:rgba(6,13,9,.8);border:1px solid #12241c;border-radius:5px;padding:4px 8px}
+.st span{color:#ffd54f;font-weight:bold}
+.info{font-size:10px;line-height:1.55;color:#5bc0be}
+.info strong{color:#ffd54f}
+label{color:#5bc0be;font-size:9px}
+input[type=number]{width:80px;background:#060d09;border:1px solid #1e3a2c;color:#e8f0ea;border-radius:4px;padding:4px;font-family:monospace;font-size:10px}
+#gal{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+#gal img{width:76px;border:1px solid #1e3a2c;border-radius:4px;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>📷 Câmera J.N.A v4.1</h1>
+<div class="sub">❄ congelar (comparação controlada) + constraints + manuais + galeria/lado-a-lado + núcleo portável p/ C</div>
+
+<div class="card">
+  <div class="row">
+    <label>ZOOM:</label>
+    <button class="btn active" id="z0">1×</button><button class="btn" id="z1">2×</button>
+    <button class="btn" id="z2">4×</button><button class="btn" id="z3">8×</button>
+    <label>RES:</label>
+    <button class="btn" id="r1">1× (rápido)</button><button class="btn active" id="r2">2× (nítido)</button>
+    <button class="btn active" id="sharp">🔪 Nitidez+</button>
+  </div>
+  <div class="row">
+    <label>SENSOR:</label>
+    <button class="btn" id="c480">480p</button><button class="btn active" id="c720">720p</button>
+    <label>MODO:</label>
+    <button class="btn" id="fNone">Nenhum</button>
+    <button class="btn" id="fGB">Dither s4 (Game Boy)</button>
+    <button class="btn" id="fFS">FS neon (máx tons)</button>
+    <button class="btn" id="fGrain">Grão hash32+s4</button>
+    <button class="btn active" id="fTemp">Neon temporal (Anexo N)</button>
+  </div>
+  <div class="row" id="manRow"></div>
+  <div class="row">
+    <button class="btn" id="freeze">❄ Congelar</button>
+    <button class="btn" id="ab">⏱ Medir A/B z=1..3 (software)</button>
+    <button class="btn" id="shot">📸 Capturar (completo)</button>
+    <button class="btn" id="shot3">📸 3s (anti-tremor)</button>
+    <button class="btn" id="ab2">⬅➡ Lado a lado (últimos 2)</button>
+    <label>Seed:</label><input type="number" id="seedIn" value="1337">
+  </div>
+  <div class="row"><div id="gal"></div></div>
+</div>
+
+<canvas id="view"></canvas>
+<div class="stats">
+  <div class="st">FPS: <span id="stFps">0</span></div>
+  <div class="st">zoom: <span id="stZ">1× (0 shifts)</span></div>
+  <div class="st">câmera: <span id="stCam">abrindo…</span></div>
+</div>
+<div class="stats"><div class="st" style="width:100%">A/B: <span id="stAB">—</span></div></div>
+
+<div class="card info">
+  <strong>❄ Congelar (v4.1, o porquê):</strong> os pares lado-a-lado do v4 tinham 6–22 s de diferença
+  entre capturas — a cena se mexia, e o olho comparava movimento + filtro. Congelado, o app segura o
+  último frame do sensor <em>e</em> o contador de frame: trocar de modo reprocessa <strong>os mesmos
+  pixels</strong> — o lado a lado vira comparação controlada (entrada idêntica, só o processamento muda).
+  Método da casa: variável controlada.<br>
+  <strong>Demais itens v4:</strong> constraints de sensor (stCam mostra a resolução <em>concedida</em>);
+  manuais Expo/Foco só se <code>getCapabilities</code> suportar; galeria dos últimos 4 + ⬅➡ que funde
+  os dois últimos; núcleo matemático puro (s4, hash32, ranking, limiar espaço-temporal) demarcado e
+  portável 1:1 pra C; buffers de trabalho reutilizados (zero-alloc total no browser é impossível —
+  getImageData aloca por API; a garantia heap-zero vem do porte C).<br>
+  <strong>Carimbos mantidos:</strong> A/B demonstrativo (evidência primária nos Anexos K/M); nitidez e
+  dither = prior art clássico; a assinatura J.N.A = s4/determinismo/seed.
+</div>
+
+<video id="vid" playsinline muted style="display:none"></video>
+<script>
+"use strict";
+/* ================================================================
+   NÚCLEO MATEMÁTICO PURO (sem DOM/canvas) — PORTÁVEL 1:1 PARA C
+   ================================================================ */
+function s4(n){n=Math.abs(n|0);let s=0;while(n){s+=n&3;n>>=2}return s}
+function hash32(x,y,seed){let n=(Math.imul(x,374761393)+Math.imul(y,668265263)+seed)|0;
+  n=(n^(n>>>13))|0;n=Math.imul(n,1274126177)|0;n=(n^(n>>>16))>>>0;return n}
+const S4R=(()=>{const idx=[...Array(16).keys()];idx.sort((a,b)=>(s4(a)-s4(b))||(a-b));
+  const m=new Array(16);idx.forEach((o,p)=>{m[o]=p});return m})();
+const S4MAT=S4R.map(p=>(p+0.5)/16);
+function limiarEspacoTemporal(x,y,frame){
+  return (S4R[(y&3)*4+(x&3)]*4+(s4(frame)&3)+0.5)/64;}
+/* ==================== fim do núcleo portável ==================== */
+
+const GB=[[15,56,15],[48,98,48],[139,172,15],[155,188,15]];
+const NEON=[[0,10,2],[0,92,26],[57,255,20],[214,255,196]];
+const NOMES={none:'Nenhum',gb:'Dither s4 (Game Boy)',fs:'FS neon (máx tons)',
+  grain:'Grão hash32+s4',temp:'Neon temporal (Anexo N)'};
+let W=176,H=128,RES=2;
+
+const vid=document.getElementById('vid');
+const src=document.createElement('canvas');const sctx=src.getContext('2d');
+const view=document.getElementById('view');const vctx=view.getContext('2d');
+const mSrc=document.createElement('canvas');
+const mA=document.createElement('canvas');
+const mB=document.createElement('canvas');
+const mDst=document.createElement('canvas');
+const mSrcX=mSrc.getContext('2d',{willReadFrequently:true});
+const xA=mA.getContext('2d',{willReadFrequently:true});
+const xB=mB.getContext('2d',{willReadFrequently:true});
+const xDst=mDst.getContext('2d',{willReadFrequently:true});
+let scratchU8=null,scratchF32=null;
+function setRes(m){RES=m;W=176*m;H=128*m;
+  [src,view,mSrc,mA,mB,mDst].forEach(c=>{c.width=W;c.height=H});
+  scratchU8=new Uint8ClampedArray(W*H*4);scratchF32=new Float32Array(W*H);}
+setRes(2);
+
+let zoomZ=0,filter='temp',seed=1337,frame=0,sharpenOn=true,frozen=false;
+let curStream=null,state={capRes:'1280x720'};
+
+async function abrirCamera(){
+  if(curStream)curStream.getTracks().forEach(t=>t.stop());
+  const[w,h]=state.capRes.split('x').map(Number);
+  try{
+    curStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',
+      width:{ideal:w},height:{ideal:h}},audio:false});
+    vid.srcObject=curStream;await vid.play();
+    document.getElementById('stCam').textContent='ativa '+(vid.videoWidth||w)+'×'+(vid.videoHeight||h);
+    buildManual(curStream.getVideoTracks()[0]);
+  }catch(e){document.getElementById('stCam').textContent='negada ('+e.name+')';}
+}
+function buildManual(track){
+  const row=document.getElementById('manRow');row.innerHTML='';
+  let caps={};try{caps=track.getCapabilities?track.getCapabilities():{};}catch(e){}
+  [{key:'exposureCompensation',label:'Expo'},{key:'focusDistance',label:'Foco'}].forEach(d=>{
+    const c=caps[d.key];if(!c||c.max===undefined)return;
+    const wrap=document.createElement('label');
+    wrap.style.cssText='display:flex;flex-direction:column;gap:2px';
+    wrap.textContent=d.label+' ['+c.min+'..'+Math.round(c.max)+']';
+    const r=document.createElement('input');r.type='range';
+    r.min=c.min;r.max=c.max;r.step=c.step||((c.max-c.min)/20);
+    const cur=track.getSettings()[d.key];r.value=(cur!==undefined)?cur:(c.min+c.max)/2;
+    r.style.width='110px';
+    r.addEventListener('input',()=>{const adv={};adv[d.key]=parseFloat(r.value);
+      track.applyConstraints({advanced:[adv]}).catch(()=>{});});
+    wrap.appendChild(r);row.appendChild(wrap);
+  });
+  if(!row.children.length)
+    row.innerHTML='<span style="font-size:9px">controles manuais não suportados neste navegador</span>';
+}
+abrirCamera();
+
+function regraTo(z,dest){dest.imageSmoothingEnabled=false;
+  const cw=W>>z,ch=H>>z;dest.drawImage(src,((W-cw)>>1),((H-ch)>>1),cw,ch,0,0,W,H);}
+function regraM(z){xDst.imageSmoothingEnabled=false;
+  const cw=W>>z,ch=H>>z;xDst.drawImage(mSrc,((W-cw)>>1),((H-ch)>>1),cw,ch,0,0,W,H);}
+function ingenuoM(z){let cur=mA,curX=xA,tmp=mB,tmpX=xB;
+  curX.drawImage(mSrc,0,0);
+  for(let i=0;i<z;i++){
+    tmpX.imageSmoothingEnabled=false;
+    tmpX.drawImage(cur,W>>2,H>>2,W>>1,H>>1,0,0,W,H);
+    let t=cur;cur=tmp;tmp=t;let tx=curX;curX=tmpX;tmpX=tx;}
+}
+
+function applySharpen(id){const d=id.data;scratchU8.set(d);
+  for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){
+    const o=(y*W+x)*4,up=o-W*4,dn=o+W*4,lf=o-4,rt=o+4;
+    for(let k=0;k<3;k++){
+      const c=scratchU8[o+k];
+      const nb=(scratchU8[up+k]+scratchU8[dn+k]+scratchU8[lf+k]+scratchU8[rt+k])*0.25;
+      let v=c+0.8*(c-nb);
+      const u=v/255,s=u*u*(3-2*u);v=(u+0.35*(s-u))*255;
+      d[o+k]=v<0?0:v>255?255:v;}}}
+function filterGB(id){const d=id.data;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const o=(y*W+x)*4;
+    const lum=(0.299*d[o]+0.587*d[o+1]+0.114*d[o+2])/255;
+    const vf=lum*3;let i=Math.floor(vf);const f=vf-i;
+    if(f>S4MAT[(y&3)*4+(x&3)]&&i<3)i++;
+    const c=GB[i];d[o]=c[0];d[o+1]=c[1];d[o+2]=c[2];}}
+function filterTemp(id){const d=id.data;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const o=(y*W+x)*4;
+    const lum=(0.299*d[o]+0.587*d[o+1]+0.114*d[o+2])/255;
+    const vf=lum*3;let i=Math.floor(vf);const f=vf-i;
+    if(f>limiarEspacoTemporal(x,y,frame)&&i<3)i++;
+    const c=NEON[i];d[o]=c[0];d[o+1]=c[1];d[o+2]=c[2];}}
+function filterFS(id){const d=id.data,vf=scratchF32;
+  for(let i=0;i<W*H;i++){const o=i*4;
+    vf[i]=(0.299*d[o]+0.587*d[o+1]+0.114*d[o+2])/255*3;}
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;
+    let q=Math.round(vf[i]);if(q<0)q=0;if(q>3)q=3;
+    const err=vf[i]-q;
+    if(x+1<W)vf[i+1]+=err*7/16;
+    if(y+1<H){if(x>0)vf[i+W-1]+=err*3/16;vf[i+W]+=err*5/16;if(x+1<W)vf[i+W+1]+=err*1/16;}
+    const c=NEON[q],o=i*4;d[o]=c[0];d[o+1]=c[1];d[o+2]=c[2];}}
+function filterGrain(id){const d=id.data;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const o=(y*W+x)*4;
+    const g=((hash32(x,y,seed+frame)&255)-128)>>2;
+    d[o]=Math.max(0,Math.min(255,d[o]+g));d[o+1]=Math.max(0,Math.min(255,d[o+1]+g));
+    d[o+2]=Math.max(0,Math.min(255,d[o+2]+g));}}
+function applyFilter(id){
+  if(filter==='gb')filterGB(id);else if(filter==='temp')filterTemp(id);
+  else if(filter==='fs')filterFS(id);else if(filter==='grain')filterGrain(id);}
+
+document.getElementById('freeze').onclick=e=>{
+  frozen=!frozen;e.target.classList.toggle('active',frozen);
+  e.target.textContent=frozen?'❄ Congelado':'❄ Congelar';};
+
+document.getElementById('ab').onclick=()=>{
+  if(vid.readyState<2&&!frozen)return;
+  if(frozen)mSrcX.drawImage(src,0,0);else mSrcX.drawImage(vid,0,0,W,H);
+  regraM(2);ingenuoM(2);
+  const reps=5;let out=[];
+  for(let z=1;z<=3;z++){
+    let tR=0,tI=0;
+    for(let r=0;r<reps;r++){
+      let t0=performance.now();regraM(z);tR+=performance.now()-t0;
+      t0=performance.now();ingenuoM(z);tI+=performance.now()-t0;}
+    out.push('z='+z+': R '+(tR/reps*1000).toFixed(0)+'µs I '+(tI/reps*1000).toFixed(0)+
+      'µs ('+(tI/tR).toFixed(2)+'×)');}
+  document.getElementById('stAB').textContent=out.join(' | ');};
+
+function downloadCanvas(c,name){const a=document.createElement('a');
+  a.download=name;a.href=c.toDataURL('image/png');a.click();}
+const galeria=[];
+function pushGaleria(big,label){
+  const th=document.createElement('canvas');th.width=96;
+  th.height=Math.round(96*big.height/big.width);
+  const g=th.getContext('2d');g.drawImage(big,0,0,th.width,th.height);
+  galeria.push({canvas:big,label,thumb:th.toDataURL()});
+  if(galeria.length>4)galeria.shift();
+  renderGal();}
+function renderGal(){
+  const g=document.getElementById('gal');g.innerHTML='';
+  galeria.forEach((it,i)=>{
+    const img=document.createElement('img');img.src=it.thumb;img.title=it.label;
+    img.onclick=()=>downloadCanvas(it.canvas,'camera_jna_v41_'+i+'.png');
+    g.appendChild(img);});}
+function capturar(){
+  const scale=RES===2?2:4;
+  const vw=W*scale,vh=H*scale;
+  const linhas=[
+    'Câmera J.N.A v4.1 — '+new Date().toLocaleString()+(frozen?' [CONGELADO]':''),
+    'seed='+seed+' | zoom='+(1<<zoomZ)+'x ('+zoomZ+' shifts) | RES='+RES+'x | Nitidez+='+(sharpenOn?'ON':'OFF'),
+    'modo='+NOMES[filter]+' | FPS='+document.getElementById('stFps').textContent+
+      ' | sensor='+state.capRes
+  ];
+  document.getElementById('stAB').textContent.split('|').forEach(p=>{
+    if(p.trim())linhas.push('A/B '+p.trim());});
+  const lineH=20,pad=12,bandH=pad*2+lineH*linhas.length;
+  const big=document.createElement('canvas');
+  big.width=vw;big.height=vh+bandH;
+  const g=big.getContext('2d');
+  g.imageSmoothingEnabled=false;
+  g.fillStyle='#0a0f0d';g.fillRect(0,0,big.width,big.height);
+  g.drawImage(view,0,0,vw,vh);
+  g.font='13px Courier New';
+  linhas.forEach((s,i)=>{
+    g.fillStyle=i===0?'#ffd54f':'#5bc0be';
+    g.fillText(s,pad,vh+pad+13+i*lineH);});
+  downloadCanvas(big,'camera_jna_v41_'+Date.now()+'.png');
+  pushGaleria(big,NOMES[filter]);}
+document.getElementById('shot').onclick=capturar;
+document.getElementById('shot3').onclick=e=>{
+  let t=3;e.target.disabled=true;e.target.textContent='📸 '+t+'…';
+  const iv=setInterval(()=>{
+    t--;
+    if(t>0){e.target.textContent='📸 '+t+'…';}
+    else{clearInterval(iv);e.target.disabled=false;
+      e.target.textContent='📸 3s (anti-tremor)';capturar();}
+  },1000);};
+document.getElementById('ab2').onclick=()=>{
+  if(galeria.length<2)return;
+  const A=galeria[galeria.length-2],B=galeria[galeria.length-1];
+  const a=A.canvas,b=B.canvas,gap=8,labH=24;
+  const c=document.createElement('canvas');
+  c.width=a.width+b.width+gap;c.height=Math.max(a.height,b.height)+labH;
+  const g=c.getContext('2d');
+  g.fillStyle='#0a0f0d';g.fillRect(0,0,c.width,c.height);
+  g.drawImage(a,0,labH);g.drawImage(b,a.width+gap,labH);
+  g.font='14px Courier New';
+  g.fillStyle='#ffd54f';g.fillText(A.label,8,16);
+  g.fillStyle='#3ddc84';g.fillText(B.label,a.width+gap+8,16);
+  downloadCanvas(c,'camera_jna_lado_a_lado.png');};
+
+let fc=0,lt=performance.now();
+function loop(){
+  if(vid.readyState>=2||frozen){
+    if(!frozen&&vid.readyState>=2)sctx.drawImage(vid,0,0,W,H);  // congelado = mesmos pixels
+    regraTo(zoomZ,vctx);
+    const id=vctx.getImageData(0,0,W,H);
+    if(sharpenOn)applySharpen(id);
+    if(filter!=='none')applyFilter(id);
+    vctx.putImageData(id,0,0);
+    if(!frozen)frame++;   // frame congelado = grão/fase determinísticos idênticos
+    fc++;}
+  const now=performance.now();
+  if(now-lt>=1000){document.getElementById('stFps').textContent=fc;fc=0;lt=now;}
+  requestAnimationFrame(loop);}
+loop();
+
+function setZoom(z,id){zoomZ=z;
+  ['z0','z1','z2','z3'].forEach(i=>document.getElementById(i).classList.toggle('active',i===id));
+  document.getElementById('stZ').textContent=(1<<z)+'× ('+z+' shifts)';}
+['z0','z1','z2','z3'].forEach((id,i)=>document.getElementById(id).onclick=()=>setZoom(i,id));
+document.getElementById('r1').onclick=()=>{setRes(1);
+  document.getElementById('r1').classList.add('active');document.getElementById('r2').classList.remove('active');};
+document.getElementById('r2').onclick=()=>{setRes(2);
+  document.getElementById('r2').classList.add('active');document.getElementById('r1').classList.remove('active');};
+function setCap(res,id){state.capRes=res;
+  ['c480','c720'].forEach(i=>document.getElementById(i).classList.toggle('active',i===id));
+  abrirCamera();}
+document.getElementById('c480').onclick=()=>setCap('640x480','c480');
+document.getElementById('c720').onclick=()=>setCap('1280x720','c720');
+document.getElementById('sharp').onclick=e=>{sharpenOn=!sharpenOn;e.target.classList.toggle('active',sharpenOn);};
+function setFilter(f,id){filter=f;
+  ['fNone','fGB','fFS','fGrain','fTemp'].forEach(i=>document.getElementById(i).classList.toggle('active',i===id));}
+document.getElementById('fNone').onclick=()=>setFilter('none','fNone');
+document.getElementById('fGB').onclick=()=>setFilter('gb','fGB');
+document.getElementById('fFS').onclick=()=>setFilter('fs','fFS');
+document.getElementById('fGrain').onclick=()=>setFilter('grain','fGrain');
+document.getElementById('fTemp').onclick=()=>setFilter('temp','fTemp');
+document.getElementById('seedIn').oninput=e=>seed=parseInt(e.target.value)||0;
+</script>
+</body>
+</html>

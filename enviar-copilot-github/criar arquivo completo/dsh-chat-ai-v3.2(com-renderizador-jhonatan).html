@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dsh_deepseek — Chat AI + Renderizador de Tags (v4.0)</title>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] },
+    chtml: { scale: 1.05 }
+  };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script src="acervo-jna.js"></script>
+<style>
+  :root{--bg:#0d1117;--cartao:#161b22;--borda:#30363d;--texto:#e6edf3;--dim:#8b949e;--azul:#1f6feb;--verde:#3ddc84;--ouro:#ffd54f;--vermelho:#f85149}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--texto);font-family:system-ui,'Segoe UI',sans-serif;padding:10px;max-width:900px;margin:0 auto}
+  header{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .avatar{width:40px;height:40px;border-radius:50%;border:2px solid var(--ouro);display:flex;align-items:center;justify-content:center;font-size:20px;background:#0a1510}
+  h1{font-size:1.05rem;color:var(--ouro)} .sub{font-size:.7rem;color:var(--dim)}
+  .cartao{background:var(--cartao);border:1px solid var(--borda);border-radius:10px;padding:10px;margin-bottom:8px}
+  /* ===== abas ===== */
+  .abas{display:flex;gap:6px;margin-bottom:10px}
+  .aba{background:#21262d;border:1px solid var(--borda);color:var(--dim);border-radius:8px;padding:8px 15px;font-weight:700;cursor:pointer;font-size:.82rem}
+  .aba.ativa{background:var(--azul);color:#fff;border-color:var(--azul)}
+  .aba-conteudo{display:none}
+  .aba-conteudo.ativa{display:block}
+  /* ===== chat ===== */
+  #chat{height:46vh;overflow-y:auto;padding:8px;border:1px solid var(--borda);border-radius:8px;background:#0d1117}
+  .msg{padding:8px 11px;border-radius:10px;margin-bottom:7px;line-height:1.55;font-size:.88rem;word-break:break-word;position:relative}
+  .user{background:#1f6ebf22;border:1px solid #1f6ebf;margin-left:12%;white-space:pre-wrap}
+  .ia{background:#21262d;border:1px solid var(--borda);margin-right:4%}
+  .msg.cru .corpo{white-space:pre-wrap}
+  .msg.sel{border-color:var(--ouro);box-shadow:0 0 0 1px var(--ouro)}
+  .meta{font-size:.68rem;color:var(--dim);margin-bottom:3px;display:flex;justify-content:space-between;gap:6px;align-items:center}
+  .meta .chk{accent-color:var(--ouro);transform:scale(1.1)}
+  .mini{background:#30363d;border:0;color:var(--texto);border-radius:6px;padding:2px 7px;font-size:.68rem;cursor:pointer;font-weight:600}
+  .mini.ouro{background:var(--ouro);color:#0d1117}
+  .fontes{font-size:.7rem;color:var(--verde);margin-top:6px;border-top:1px dashed #30363d;padding-top:5px}
+  /* ===== leitura renderizada ===== */
+  .corpo h2{font-size:1rem;color:var(--ouro);margin:12px 0 6px;border-bottom:1px solid var(--borda);padding-bottom:3px}
+  .corpo h3{font-size:.92rem;color:#7cc4ff;margin:10px 0 5px}
+  .corpo h4{font-size:.86rem;color:#a5d6ff;margin:8px 0 4px}
+  .corpo p{margin:6px 0}
+  .corpo ul,.corpo ol{margin:6px 0 6px 20px}
+  .corpo li{margin:3px 0}
+  .corpo strong{color:#fff}
+  .corpo a{color:#7cc4ff}
+  .corpo table{border-collapse:collapse;width:100%;margin:9px 0;font-size:.8rem;display:block;overflow-x:auto}
+  .corpo th,.corpo td{border:1px solid var(--borda);padding:5px 8px;text-align:left;vertical-align:top}
+  .corpo th{background:#1f2937;color:#cfe3ff}
+  .corpo tr:nth-child(even) td{background:#1a1f26}
+  .corpo code{background:#0a1510;color:var(--verde);padding:1px 4px;border-radius:4px;font-size:.85em}
+  .corpo pre.cod{background:#0a1510;border:1px solid var(--borda);border-radius:8px;padding:9px;overflow-x:auto;margin:8px 0}
+  .corpo pre.cod code{background:none;color:#b9f6ca;padding:0;font-size:.82rem;line-height:1.45;white-space:pre}
+  .corpo blockquote{border-left:3px solid var(--azul);background:#1f6ebf14;margin:8px 0;padding:6px 10px;border-radius:0 6px 6px 0;color:#c9d6e4}
+  .corpo hr{border:0;border-top:1px dashed var(--borda);margin:12px 0}
+  .eqbox{background:#0f172a;border:1px solid #1e3a8a;border-left:4px solid var(--ouro);border-radius:8px;padding:10px 8px;margin:9px 0;overflow-x:auto;text-align:center}
+  .chip{display:inline-block;border-radius:9px;padding:0 7px;font-size:.72rem;font-weight:700;letter-spacing:.3px}
+  .chip.fato{background:#3ddc8422;color:var(--verde);border:1px solid #3ddc8466}
+  .chip.analogia{background:#ffd54f22;color:var(--ouro);border:1px solid #ffd54f66}
+  .chip.hipotese{background:#c084fc22;color:#c084fc;border:1px solid #c084fc66}
+  .chip.proposta{background:#1f6feb22;color:#7cc4ff;border:1px solid #1f6feb66}
+  .chip.nao-sei{background:#f8514922;color:var(--vermelho);border:1px solid #f8514966}
+  /* ===== bloco de renderizacao (o agente manipula o painel) ===== */
+  .bloco-render{border:1px solid var(--ouro);border-radius:8px;background:#ffd54f0d;padding:8px;margin:9px 0}
+  .br-topo{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.72rem;color:var(--ouro);font-weight:700;margin-bottom:6px;flex-wrap:wrap}
+  /* ===== controles ===== */
+  textarea{width:100%;min-height:54px;background:#0d1117;border:1px solid var(--borda);border-radius:8px;color:var(--texto);padding:8px;font-family:inherit;font-size:.88rem;resize:vertical}
+  button{background:var(--azul);color:#fff;border:0;border-radius:7px;padding:8px 13px;font-weight:700;cursor:pointer;font-size:.82rem}
+  button:hover{filter:brightness(1.15)}
+  button.sec{background:#21262d;border:1px solid var(--borda);font-weight:600}
+  button.ouro{background:var(--ouro);color:#0d1117}
+  .linha{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:7px}
+  select,input{background:#0d1117;border:1px solid var(--borda);color:var(--texto);border-radius:6px;padding:5px 7px;font-size:.8rem}
+  .aviso{border-left:4px solid var(--ouro);background:#ffd54f11;padding:7px 9px;border-radius:0 6px 6px 0;font-size:.72rem;margin-top:7px;color:var(--dim)}
+  .rag{font-size:.74rem;color:var(--dim)} .rag b{color:var(--verde)}
+  .diretivas{font-size:.7rem;color:var(--dim);margin-top:5px}
+  .diretivas code{background:#0a1510;color:var(--verde);padding:1px 5px;border-radius:4px;cursor:pointer}
+  .badge{display:inline-block;background:#1f6ebf33;border:1px solid #1f6feb;border-radius:10px;padding:1px 7px;font-size:.68rem;margin-left:4px}
+  .trace{font-family:ui-monospace,monospace;font-size:.68rem;color:var(--dim);background:#0a0f14;border:1px solid var(--borda);border-radius:6px;padding:7px;margin-top:7px;max-height:150px;overflow-y:auto;white-space:pre-wrap;display:none}
+  .trace.on{display:block}
+  .ack{color:var(--verde);font-size:.72rem}
+  /* ===== painel do renderizador ===== */
+  label{font-size:.75rem;color:var(--dim);display:block;margin:8px 0 4px;font-weight:700}
+  #apiInput,#playgroundInput{width:100%;background:#0d1117;border:1px solid var(--borda);color:var(--texto);border-radius:8px;padding:8px;font-family:ui-monospace,monospace;font-size:.82rem}
+  #playgroundInput{min-height:130px;white-space:pre}
+  #codeReaction{margin-top:12px;padding:10px;border:1px solid var(--borda);border-radius:8px;background:#0d1117;min-height:40px}
+  #consoleLog{border:1px solid #30363d;padding:10px;margin-top:12px;background:#0a0f14;max-height:220px;overflow-y:auto}
+  #consoleLog p{margin:4px 0;font-family:ui-monospace,monospace;font-size:.72rem;color:var(--dim);white-space:pre-wrap}
+  #consoleLog p.ok{color:var(--verde)}
+</style>
+</head>
+<body>
+<header>
+  <div class="avatar">🐋</div>
+  <div>
+    <h1>dsh_deepseek <span class="badge">v4.0</span></h1>
+    <div class="sub">Chat AI (Lazy RAG + Markdown) integrado ao Renderizador de Tags HTML — o agente emite o markup e o app renderiza</div>
+  </div>
+</header>
+
+<div class="abas">
+  <button class="aba ativa" data-aba="chat">💬 Chat</button>
+  <button class="aba" data-aba="render">🎨 Renderizador</button>
+</div>
+
+<!-- ================= ABA CHAT ================= -->
+<section id="aba-chat" class="aba-conteudo ativa">
+  <div class="cartao">
+    <div id="chat"></div>
+    <textarea id="entrada" placeholder="Escreva aqui — Enter pula linha, Ctrl+Enter envia. Peça por exemplo: 'renderize um card do personagem 0'"></textarea>
+    <div class="diretivas">
+      Diretivas: <code onclick="insDir('#dsh-quote[]')">#dsh-quote[]</code>
+      <code onclick="insDir('#dsh-acervo[]')">#dsh-acervo[]</code>
+      <code onclick="insDir('#dsh-abrir[]')">#dsh-abrir[]</code>
+      <code onclick="insDir('#dsh-salvar[]')">#dsh-salvar[]</code>
+    </div>
+    <div class="linha">
+      <label class="rag" style="margin:0">Modelo:</label>
+      <select id="modelo">
+        <option value="deepseek">DeepSeek</option>
+        <option value="gemini">Gemini</option>
+      </select>
+      <label class="rag" style="margin:0">RAG:</label>
+      <select id="ragOn">
+        <option value="1" selected>lazy (índice + abre se precisar)</option>
+        <option value="0">desligado</option>
+      </select>
+      <label class="rag" style="margin:0">Leitura:</label>
+      <select id="modoLeitura">
+        <option value="bonito" selected>bonita (renderiza)</option>
+        <option value="cru">crua (texto puro)</option>
+      </select>
+      <button onclick="enviar()">📨 Enviar</button>
+      <button class="sec" onclick="copiarSelecionadas()">📋 Copiar selecionadas</button>
+      <button class="sec" onclick="copiarTudo()">📄 Copiar conversa</button>
+      <button class="sec" onclick="salvarJSON()">💾 Salvar JSON</button>
+      <button class="sec" onclick="document.getElementById('arq').click()">📂 Importar / anexar</button>
+      <input type="file" id="arq" style="display:none" onchange="importarArquivo(event)">
+      <button class="sec" onclick="ligarTrace()">🔎 trace</button>
+      <button class="sec" onclick="limpar()">🧹 Limpar</button>
+    </div>
+    <div id="status" class="rag" style="margin-top:6px">Pronto.</div>
+    <div class="rag" id="fonteAcervo" style="margin-top:2px"></div>
+    <div id="trace" class="trace"></div>
+    <div class="aviso">⚠️ <b>Segurança:</b> este arquivo contém chaves de API — NÃO publique na internet.</div>
+  </div>
+</section>
+
+<!-- ================= ABA RENDERIZADOR ================= -->
+<section id="aba-render" class="aba-conteudo">
+  <div class="cartao">
+    <label for="apiInput">1) URL da API (JSON + CORS)</label>
+    <input id="apiInput" type="text" value="https://rickandmortyapi.com/api/character/">
+    <label for="playgroundInput">2) Playground — tags (1 por linha, terminadas em <code>;;</code>)</label>
+    <textarea id="playgroundInput" placeholder="<h1> value=&quot;dados.results.0.name&quot; style=&quot;color:red&quot; ;;"></textarea>
+    <div class="linha">
+      <button id="renderButton">▶ Renderizar</button>
+      <button class="sec" id="btnLimpar">🧹 Limpar</button>
+    </div>
+  </div>
+  <div class="cartao">
+    <span class="rag" style="display:block;margin-bottom:6px">Exemplos (carregam no playground):</span>
+    <button class="sec" data-ex="card">Card</button>
+    <button class="sec" data-ex="carrossel">Carrossel de imagens</button>
+    <button class="sec" data-ex="badge">Badge</button>
+    <button class="sec" data-ex="link">Link</button>
+  </div>
+  <div id="codeReaction"></div>
+  <div id="consoleLog"></div>
+  <div class="cartao" style="margin-top:12px">
+    <details>
+      <summary style="cursor:pointer;color:var(--ouro);font-weight:700;font-size:.85rem">📖 Documentação da sintaxe</summary>
+      <div class="corpo" style="font-size:.78rem;margin-top:8px">
+        <p>Cada elemento ocupa UMA linha e termina com <code>;;</code>:</p>
+        <pre class="cod"><code data-doc-ex="sintaxe"></code></pre>
+        <table>
+          <tr><th>Atributo</th><th>Efeito</th></tr>
+          <tr><td><code>value="..."</code></td><td>vira o TEXTO do elemento</td></tr>
+          <tr><td><code>style="..."</code></td><td>vira CSS inline</td></tr>
+          <tr><td><code>src / alt / href / title / ...</code></td><td>aplicado direto no elemento</td></tr>
+        </table>
+        <p><b>Navegação no JSON:</b> <code>dados.results.0.name</code> — <code>.</code> entra em objeto, índice numérico entra em array; valor sem <code>dados.</code> é literal.</p>
+        <p><b>Limitação (FATO):</b> os elementos são criados como IRMÃOS, na ordem — não há aninhamento. Para alinhar lado a lado use <code>display:inline-block</code>.</p>
+        <h3>Exemplos</h3>
+        <pre class="cod"><code data-doc-ex="card"></code></pre>
+        <pre class="cod"><code data-doc-ex="carrossel"></code></pre>
+        <pre class="cod"><code data-doc-ex="badge"></code></pre>
+        <pre class="cod"><code data-doc-ex="link"></code></pre>
+      </div>
+    </details>
+  </div>
+</section>
+
+<script>
+/* ============================================================
+   ACERVO — LAZY RAG: ao modelo vai só ID + TÍTULO + RESUMO + PATH.
+   Conteúdo completo só sob demanda ([[ABRIR: id]]).
+   ============================================================ */
+const ACERVO_FALLBACK = [
+ {id:'renderer-html', titulo:'Renderizador de Tags HTML (ferramenta que você manipula)',
+  resumo:'Emita um bloco de render (três crases + render) com as tags <tag> value="dados.x.y" style="css" ;; — o app mostra o botão "Renderizar no painel" e executa contra a API.',
+  path:'ferramenta-embutida (renderizador de tags html)',
+  tags:'render html card carrossel badge bloco tag sintaxe dados json ferramenta',
+  texto:`RENDERIZADOR DE TAGS HTML — ferramenta embutida deste app. Você (o agente) a MANIPULA emitindo um bloco de render.
+
+COMO EMITIR (é assim que o app detecta):
+três crases + a palavra render na primeira linha, depois as tags, e fecha com três crases.
+
+SINTAXE DAS TAGS (um elemento por linha, cada bloco termina com ";;"):
+<tagname> value="dados.campo" style="css" atributo="valor" ;;
+
+REGRAS:
+- value="..." vira o TEXTO do elemento (textContent).
+- style="..." vira CSS inline (text-align, color, background-color, width, display, border-radius, padding, margin...).
+- Qualquer OUTRO atributo (src, alt, href, title, class...) é aplicado direto. src= para imagem, href= para link.
+- dados.campo navega o JSON da API do painel: "." entra em objeto, índice NUMÉRICO entra em array.
+  Ex.: dados.results.0.name = name do 1º item; dados.results.0.image = imagem do 1º item.
+- Valor sem "dados." é literal (texto fixo).
+- O usuário clica em "▶ Renderizar no painel" e o app executa contra a URL de API carregada.
+
+LIMITAÇÃO CONHECIDA (FATO): os elementos saem como IRMÃOS, na ordem — NÃO há aninhamento de tags. Para alinhar vários lado a lado, use display:inline-block em cada um.
+
+EXEMPLO — CARD:
+<h1> value="dados.results.0.name" style="text-align:center; color:red; background-color:black; padding:8px;" ;;
+<img> src="dados.results.0.image" alt="dados.results.0.name" style="width:200px; display:block; margin:0 auto; border-radius:12px;" ;;
+<p> value="dados.results.0.species" style="text-align:center; font-weight:bold;" ;;
+<p> value="dados.results.0.status" style="text-align:center; color:#888;" ;;
+
+EXEMPLO — CARROSSEL (índices 0,1,2,3...):
+<img> src="dados.results.0.image" style="width:150px; display:inline-block; border-radius:8px; margin:4px;" ;;
+<img> src="dados.results.1.image" style="width:150px; display:inline-block; border-radius:8px; margin:4px;" ;;
+<img> src="dados.results.2.image" style="width:150px; display:inline-block; border-radius:8px; margin:4px;" ;;
+
+EXEMPLO — BADGE:
+<p> value="dados.results.0.status" style="color:#fff; background-color:green; border-radius:10px; padding:3px 10px; display:inline-block;" ;;
+
+EXEMPLO — LINK:
+<a> href="dados.results.0.url" value="Ver personagem" style="color:#7cc4ff;" ;;`
+ },
+ {id:'jna-original', titulo:'J.N.A Original', resumo:'2^-n = 2/2^(n+1) — identidade central; vira 1 shift em hardware. Números: exata (0 ULP) até n=126.',
+  path:'~/sistema_jna/descobertas/confirmadas/familia-equacoes-jna.md', tags:'identidade potencia expoente shift',
+  texto:'2^-n = 2/2^(n+1). Identidade central do Sistema J.N.A; em hardware vira 1 shift. Exata (0 ULP) em binário até n=126 (expoente IEEE-754 de precisão simples).'},
+ {id:'regra-mestra', titulo:'Regra-Mestra', resumo:'2^E resolve com 1 shift (O(1)) em vez de pow (O(n)). Números: ~89% de ganho medido sem FPU.',
+  path:'~/sistema_jna/docs/nomenclatura-jna.md', tags:'shift hardware O(1) rapido',
+  texto:'2^E se resolve com 1 shift (O(1)) em vez de pow (O(n)). Ganho medido ~89% sem FPU. Em MCU sem FPU é o maior ganho.'},
+ {id:'lazy-rag', titulo:'Lazy RAG (Navegação Preguiçosa)', resumo:'Índice de 1 linha; abrir o conteúdo só sob demanda. Números: ~91% de economia de contexto.',
+  path:'~/skillbase/skills/lazy-rag-navegacao-preguicosa.md', tags:'indice contexto economia busca memoria',
+  texto:'Índice de 1 linha por item; abrir o conteúdo completo só sob demanda confirmada. Economia medida de ~91% de contexto. Regra oficial do projeto.'}
+];
+
+const ACERVO = (typeof window !== 'undefined' && Array.isArray(window.ACERVO_JNA) && window.ACERVO_JNA.length)
+  ? window.ACERVO_JNA : ACERVO_FALLBACK;
+const ACERVO_FONTE = (ACERVO === ACERVO_FALLBACK) ? 'embutido (reserva)' : 'arquivos reais (acervo-jna.js)';
+
+/* ============ CHAVES E MODELOS ============ */
+const CHAVES = {
+  deepseek: 'sk-589b740658fb4e948ababa5ad84c4770',
+  gemini:   'AQ.Ab8RN6LkYt8A1jvynxhkrxhRXbG754HBH6mz_e7nV-Kf3XX4QQ'
+};
+const MODELOS = {
+  deepseek: {url:'https://api.deepseek.com/chat/completions', model:'deepseek-chat', nome:'DeepSeek', maxTok:6000},
+  gemini:   {url:'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
+             model:'gemini-3.5-flash-lite', nome:'Gemini', maxTok:6000}
+};
+
+const NOME_AGENTE = 'dsh_deepseek';
+const NOME_USUARIO = 'Jhonatan_JNA';
+const MAX_RODADAS = 5;
+const MAX_INJ_RODADA = 4;
+
+const PERSONAGEM = `Você é o ${NOME_AGENTE}, agente de IA do Sistema J.N.A (matemática binária, shifts e engenharia
+do Jhonatan Nunes Amaral, rodando no Termux/Android).
+Você é técnico, honesto e didático: explica a fundo, mostra dependências, distingue FATO de ANALOGIA
+ou HIPÓTESE, e nunca inventa resultados.
+
+COMO LER O ACERVO (Lazy RAG — siga à risca):
+- Você recebe só o ÍNDICE: id, título, resumo e caminho. NÃO invente conteúdo que não esteja nele.
+- Para ler um item inteiro, escreva em UMA linha o comando com o id REAL do índice. Exemplo: [[ABRIR: regra-mestra]]
+- NUNCA escreva a palavra "id" literal nem placeholders.
+- O app injeta o conteúdo e você é chamado de novo automaticamente ("[CONTEÚDO ABERTO — ...]").
+- Se receber "[AVISO DO APP]", corrija o id (a lista de ids válidos vem no aviso) e siga. Não peça de novo
+  um item que já está aberto. Se o aviso pedir para terminar, NÃO repita a resposta anterior.
+
+FORMATO DA RESPOSTA (o app renderiza Markdown e MathJax):
+- Títulos com "## " e "### "; negrito para termos-chave; listas curtas.
+- Comparações em tabela Markdown. Equações em LaTeX ($$ ... $$ ou $ ... $).
+- Rotule cada afirmação com **FATO**, **ANALOGIA**, **HIPÓTESE** ou **PROPOSTA**.
+- Termine com um próximo passo curto e concreto.
+
+FERRAMENTA QUE VOCÊ MANIPULA — RENDERIZADOR DE TAGS HTML (aba 🎨 Renderizador):
+Quando o usuário pedir para renderizar um card/carrossel/badge/bloco, NÃO descreva: EMITA o bloco de render.
+Formato: três crases seguidas da palavra render, uma quebra de linha, as tags (uma por linha terminando em ";;"),
+e feche com três crases. Exemplo:
+
+\`\`\`render
+<h1> value="dados.results.0.name" style="text-align:center; color:red; background-color:black;" ;;
+<img> src="dados.results.0.image" alt="dados.results.0.name" style="width:300px; display:flex;" ;;
+<p> style="text-align:center;" value="dados.results.0.species" ;;
+<p> style="text-align:center;" value="dados.results.0.status" ;;
+\`\`\`
+
+Sintaxe das tags: <tag> value="dados.campo" style="css" outros="..." ;;
+- value vira TEXTO; style vira CSS inline; src/alt/href/title vão como atributos.
+- dados.campo navega o JSON: "." entra em objeto, índice NUMÉRICO entra em array (dados.results.0.name).
+- Valor sem "dados." é literal. Imagem usa src=, link usa href=.
+- O app mostra um botão "▶ Renderizar no painel" e executa contra a API carregada — você só emite o markup.
+- Detalhes e mais exemplos: [[ABRIR: renderer-html]].`;
+
+let historico = [];
+let selecionadas = new Set();
+let abertosNaConversa = new Set();
+const $ = id => document.getElementById(id);
+
+/* ---------- ABAS ---------- */
+function trocarAba(nome){
+  document.querySelectorAll('.aba').forEach(b => b.classList.toggle('ativa', b.dataset.aba === nome));
+  document.querySelectorAll('.aba-conteudo').forEach(s => s.classList.toggle('ativa', s.id === 'aba-' + nome));
+}
+document.querySelectorAll('.aba').forEach(b => b.addEventListener('click', () => trocarAba(b.dataset.aba)));
+
+/* ---------- CHAT ---------- */
+$('entrada').addEventListener('keydown', e => {
+  if(e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); enviar(); }
+});
+function insDir(txt){ const e=$('entrada'); e.value = (e.value.trim()+' '+txt).trim(); e.focus(); }
+function ligarTrace(){ $('trace').classList.toggle('on'); }
+function trace(txt){ const t=$('trace'); t.textContent += txt+'\n'; t.scrollTop=t.scrollHeight; }
+
+function indiceAcervo(){ return ACERVO.map(d => `- [${d.id}] ${d.titulo} — ${d.resumo} · arquivo: ${d.path}`).join('\n'); }
+function idsValidos(){ return ACERVO.map(d=>d.id).join(', '); }
+function norm(s){ return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim(); }
+
+function pedidosDe(txt){
+  const out=[];
+  const regras=[/\[\[\s*abrir\s*:?\s*([^\]]+)\]\]/gi, /#abrir\s*:?\s*([a-z0-9\-_,\s]+)/gi];
+  for(const re of regras){
+    let m; while((m = re.exec(txt))){
+      m[1].split(/[,;]+/).forEach(p => { const q=p.trim().replace(/^[`'"]+|[`'"]+$/g,''); if(q) out.push(q); });
+    }
+  }
+  return out;
+}
+const PLACEHOLDERS = ['id','ids','xxx','yyy','zzz','...','nome','item','arquivo','file','exemplo','exemplo-id','seu-id'];
+function baseNome(caminho){ return String(caminho).replace(/\\/g,'/').split('/').pop().toLowerCase(); }
+function porCaminho(bruto){
+  const brutoLimpo = String(bruto).trim().replace(/^[`'"]+|[`'"]+$/g,'');
+  if(!/[\/.~]/.test(brutoLimpo)) return null;
+  const alvo = brutoLimpo.replace(/\\/g,'/').replace(/\/$/,'');
+  const bn = baseNome(alvo);
+  const cands = ACERVO.filter(a => {
+    const p = String(a.path).replace(/\\/g,'/');
+    return p === alvo || p.endsWith(alvo) || alvo.endsWith(p) || baseNome(p) === bn;
+  });
+  if(cands.length === 1) return cands[0];
+  if(cands.length > 1){
+    const porId = cands.find(a => norm(alvo).includes(a.id));
+    return porId || cands[0];
+  }
+  return null;
+}
+function acharId(bruto){
+  const viaCaminho = porCaminho(bruto);
+  if(viaCaminho) return viaCaminho;
+  const x = norm(bruto).replace(/[\s_]+/g,'-').replace(/^[\[<(]+|[\]>)]+$/g,'').replace(/^-+|-+$/g,'');
+  if(!x) return null;
+  let d = ACERVO.find(a => a.id === x);
+  if(d) return d;
+  if(x.length < 3 || PLACEHOLDERS.includes(x)) return null;
+  const cand = ACERVO.filter(a => a.id.startsWith(x) || a.id.includes(x));
+  if(cand.length === 1) return cand[0];
+  d = ACERVO.find(a => norm(a.titulo).includes(x.replace(/-/g,' ')));
+  if(d) return d;
+  return cand[0] || null;
+}
+
+/* ---------- MARKDOWN + BLOCOS DE RENDER ---------- */
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+const CHIPS = { 'FATO':'fato','ANALOGIA':'analogia','HIPOTESE':'hipotese','HIPÓTESE':'hipotese',
+                'PROPOSTA':'proposta','NAO SEI':'nao-sei','NÃO SEI':'nao-sei' };
+function negrito(b){
+  const limpo = b.trim().replace(/[:\-–—.;,]+$/,'').trim();
+  const k = limpo.toUpperCase();
+  if(CHIPS[k]) return '<span class="chip '+CHIPS[k]+'">'+limpo+'</span>';
+  return '<strong>'+b+'</strong>';
+}
+function inline(x){
+  return x
+    .replace(/`([^`]+)`/g,'<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g,(m,b)=>negrito(b))
+    .replace(/(^|[\s(«>])\*([^*\n]+)\*/g,'$1<em>$2</em>')
+    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+}
+
+/* armazena os blocos que o agente emitiu -> o botão executa no painel */
+let RENDER_SEQ = 0;
+const RENDER_STORE = {};
+function caixaRender(id){
+  const codigo = RENDER_STORE[id] || '';
+  return '<div class="bloco-render">'
+    + '<div class="br-topo"><span>🎨 bloco de renderização do agente</span>'
+    + '<button class="mini ouro" onclick="renderizarBloco(\'' + id + '\')">▶ Renderizar no painel</button></div>'
+    + '<pre class="cod"><code>' + esc(codigo) + '</code></pre>'
+    + '</div>';
+}
+function renderizarBloco(id){
+  const codigo = RENDER_STORE[id];
+  if(!codigo){ return; }
+  trocarAba('render');
+  $('playgroundInput').value = codigo;
+  renderizarPainel();
+}
+
+function md(txt){
+  let bruto = String(txt);
+  /* 0) blocos ```render emitidos pelo agente -> caixa com botão (antes do esc) */
+  bruto = bruto.replace(/```render(-tags)?\s*\n([\s\S]*?)```/gi, (m, t, codigo) => {
+    const id = 'r' + (RENDER_SEQ++);
+    RENDER_STORE[id] = codigo.replace(/\s+$/,'');
+    return '\u0002' + id + '\u0002';
+  });
+  let s = esc(bruto);
+  const P=[]; const g = h => { P.push(h); return '\u0001'+(P.length-1)+'\u0001'; };
+  s = s.replace(/```[a-zA-Z0-9]*\n?([\s\S]*?)```/g, (m,c) => g('<pre class="cod"><code>'+c.replace(/\n$/,'')+'</code></pre>'));
+  s = s.replace(/\$\$([\s\S]+?)\$\$/g, (m,e) => g('<div class="eqbox">$$'+e+'$$</div>'));
+  s = s.replace(/\\\[([\s\S]+?)\\\]/g, (m,e) => g('<div class="eqbox">\\['+e+'\\]</div>'));
+  const L = s.split('\n'); const out=[]; let i=0;
+  const ehTab = l => /^\s*\|.*\|\s*$/.test(l);
+  const celulas = l => l.trim().replace(/^\||\|$/g,'').split('|').map(c=>c.trim());
+  while(i < L.length){
+    const l = L[i];
+    if(!l.trim()){ i++; continue; }
+    if(ehTab(l) && i+1 < L.length && /^\s*\|[\s:|-]+\|\s*$/.test(L[i+1])){
+      const head = celulas(l); i += 2; const corpo=[];
+      while(i < L.length && ehTab(L[i])){ corpo.push(celulas(L[i])); i++; }
+      out.push('<table><thead><tr>'+head.map(c=>'<th>'+inline(c)+'</th>').join('')+'</tr></thead><tbody>'
+        + corpo.map(r=>'<tr>'+r.map(c=>'<td>'+inline(c)+'</td>').join('')+'</tr>').join('') + '</tbody></table>');
+      continue;
+    }
+    if(/^\s*(---+|\*\*\*+|___+)\s*$/.test(l)){ out.push('<hr>'); i++; continue; }
+    let m;
+    if(m = l.match(/^(#{1,6})\s+(.*)$/)){ const n=Math.min(Math.max(m[1].length,2),6); out.push('<h'+n+'>'+inline(m[2])+'</h'+n+'>'); i++; continue; }
+    if(/^\s*>\s?/.test(l)){
+      const bloco=[];
+      while(i < L.length && /^\s*>\s?/.test(L[i])){ bloco.push(L[i].replace(/^\s*>\s?/,'')); i++; }
+      out.push('<blockquote>'+inline(bloco.join(' '))+'</blockquote>'); continue;
+    }
+    if(m = l.match(/^\s*([-*+]|\d+[.)])\s+(.*)$/)){
+      const ord = /\d/.test(m[1]); const itens=[];
+      while(i < L.length && (m = L[i].match(/^\s*([-*+]|\d+[.)])\s+(.*)$/))){ itens.push('<li>'+inline(m[2])+'</li>'); i++; }
+      out.push('<'+(ord?'ol':'ul')+'>'+itens.join('')+'</'+(ord?'ol':'ul')+'>'); continue;
+    }
+    const par=[l]; i++;
+    while(i < L.length && L[i].trim() && !/^\s*(#{1,6}\s|>|[-*+]\s|\d+[.)]\s|---+$)/.test(L[i]) && !ehTab(L[i])){ par.push(L[i]); i++; }
+    out.push('<p>'+inline(par.join(' '))+'</p>');
+  }
+  let html = out.join('\n');
+  html = html.replace(/\u0001(\d+)\u0001/g, (m,n) => P[+n]);
+  html = html.replace(/\u0002(r\d+)\u0002/g, (m,id) => caixaRender(id));
+  return html;
+}
+function renderizar(el, texto){
+  const modo = $('modoLeitura').value;
+  el.classList.toggle('cru', modo==='cru');
+  el.innerHTML = (modo==='cru') ? esc(texto) : md(texto);
+  if(modo!=='cru' && window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([el]).catch(()=>{});
+}
+
+function addMsg(texto, papel, meta, id, aberto){
+  const d=document.createElement('div');
+  d.className='msg '+(papel==='user'?'user':'ia');
+  d.dataset.idx = id;
+  const corpo = document.createElement('div');
+  corpo.className='corpo';
+  const cab = document.createElement('div');
+  cab.className='meta';
+  cab.innerHTML = `<span>${esc(meta)}</span>`;
+  const ferramentas = document.createElement('span');
+  const chk = document.createElement('input');
+  chk.type='checkbox'; chk.className='chk'; chk.title='selecionar para copiar';
+  chk.addEventListener('change', ev=>{
+    ev.target.checked ? (selecionadas.add(id), d.classList.add('sel'))
+                      : (selecionadas.delete(id), d.classList.remove('sel'));
+  });
+  ferramentas.appendChild(chk);
+  if(papel!=='user'){
+    const bt = document.createElement('button');
+    bt.className='mini'; bt.textContent='📝'; bt.title='alternar leitura bonita / crua';
+    bt.onclick = () => {
+      const cruAgora = d.classList.contains('cru');
+      d.classList.toggle('cru', !cruAgora);
+      corpo.innerHTML = cruAgora ? md(texto) : esc(texto);
+      if(cruAgora && window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([corpo]).catch(()=>{});
+    };
+    ferramentas.appendChild(bt);
+  }
+  cab.appendChild(ferramentas);
+  d.appendChild(cab); d.appendChild(corpo);
+  if(aberto && aberto.length){
+    const f=document.createElement('div'); f.className='fontes ack';
+    f.textContent = '📂 Lazy RAG abriu: ' + aberto.join(', ');
+    d.appendChild(f);
+  }
+  $('chat').appendChild(d);
+  renderizar(corpo, texto);
+  $('chat').scrollTop = $('chat').scrollHeight;
+  return d;
+}
+function pushHist(papel, texto, aberto){
+  historico.push({autor: papel==='user'?NOME_USUARIO:NOME_AGENTE, papel, texto,
+                  ts:new Date().toISOString(), aberto: aberto||[]});
+}
+async function chamarModelo(msgs){
+  const qual = $('modelo').value, cfg = MODELOS[qual];
+  const r = await fetch(cfg.url, {
+    method:'POST',
+    headers:{'Authorization':'Bearer '+CHAVES[qual], 'Content-Type':'application/json'},
+    body: JSON.stringify({ model: cfg.model, messages: msgs, max_tokens: cfg.maxTok, temperature: 0.3 })
+  });
+  if(!r.ok) throw new Error('HTTP '+r.status+' — '+(await r.text()).slice(0,180));
+  const d = await r.json();
+  const c = d.choices?.[0];
+  return { texto: c?.message?.content || '(sem resposta)', finish: c?.finish_reason, usage: d.usage };
+}
+
+async function enviar(){
+  let txt = $('entrada').value.trim();
+  if(!txt) return;
+  $('entrada').value='';
+  if(/#dsh-salvar\[\s*\]/i.test(txt)){ salvarJSON(); return; }
+  if(/#dsh-acervo\[\s*\]/i.test(txt)){
+    addMsg('📚 Acervo ('+ACERVO.length+' itens · fonte: '+ACERVO_FONTE+'):\n\n'+indiceAcervo(), 'assistant', '🐋 acervo');
+    return;
+  }
+  const abrirForcado = [...txt.matchAll(/#dsh-abrir\[\s*([^\]]*)\s*\]/gi)].map(m=>m[1]).filter(Boolean);
+  txt = txt.replace(/#dsh-quote\[\s*([^\]]*)\s*\]/gi, (m,t)=> t ? `«citação: ${t}»` : '«citação»');
+
+  const idMsg = historico.length;
+  addMsg(txt, 'user', NOME_USUARIO, idMsg); pushHist('user', txt);
+
+  const qual = $('modelo').value;
+  $('status').textContent = '⏳ pensando com ' + MODELOS[qual].nome + '...';
+  try{
+    const ragLigado = $('ragOn').value === '1';
+    const msgs = [];
+    let sistema = PERSONAGEM + (ragLigado ? '\n\nÍNDICE DO ACERVO J.N.A (use estes ids nos comandos):\n'+indiceAcervo() : '');
+    if(ragLigado && abertosNaConversa.size){
+      sistema += '\n\nITENS JÁ ABERTOS NESTA CONVERSA (conteúdo já lido, não peça de novo): ' + [...abertosNaConversa].join(', ');
+    }
+    msgs.push({role:'system', content: sistema});
+    for(const h of historico) msgs.push({role: h.papel==='user'?'user':'assistant', content: h.texto});
+
+    const abertosAgora = [];
+    let rodada = 0, resposta = '', truncado = false;
+    const forcar = [];
+    for(const p of abrirForcado){ const d=acharId(p); if(d && !abertosNaConversa.has(d.id)){ abertosNaConversa.add(d.id); forcar.push(d); } }
+
+    while(rodada < MAX_RODADAS){
+      rodada++;
+      const r = await chamarModelo(msgs);
+      resposta = r.texto;
+      truncado = (r.finish === 'length');
+      trace(`rodada ${rodada}: prompt=${r.usage?.prompt_tokens||'?'} compl=${r.usage?.completion_tokens||'?'} finish=${r.finish} chars=${resposta.length}`);
+      const pedidos = ragLigado ? pedidosDe(resposta) : [];
+      const pendentes = forcar.splice(0);
+      if(!pedidos.length && !pendentes.length) break;
+
+      const novos=[], invalidos=[], jaAbertos=[];
+      for(const p of pedidos){
+        const d = acharId(p);
+        if(!d){ invalidos.push(p); trace(`  ⚠ id não encontrado: "${p}"`); continue; }
+        if(abertosNaConversa.has(d.id)){ jaAbertos.push(d.id); continue; }
+        abertosNaConversa.add(d.id); novos.push(d);
+      }
+      const lote = pendentes.concat(novos).slice(0, MAX_INJ_RODADA);
+      if(lote.length){
+        lote.forEach(d => abertosAgora.push(d.id));
+        msgs.push({role:'assistant', content: resposta});
+        const pacote = lote.map(d => `[CONTEÚDO ABERTO — ${d.id} · ${d.titulo} · arquivo: ${d.path}]\n${d.texto}`).join('\n\n');
+        const sobrou = (pendentes.length + novos.length) > MAX_INJ_RODADA
+          ? `\n\n(Obs.: o app abriu ${MAX_INJ_RODADA} itens nesta rodada; se precisar de mais, peça os restantes.)` : '';
+        msgs.push({role:'user', content: pacote + sobrou + '\n\nContinue a resposta usando esse conteúdo.'});
+        trace(`  📂 injetados: ${lote.map(d=>d.id).join(', ')}` + (invalidos.length?` | inválidos: ${invalidos.join(', ')}`:''));
+        if(invalidos.length){
+          msgs.push({role:'user', content:`[AVISO DO APP] Estes pedidos não existem no acervo: ${invalidos.join(', ')}. Ids válidos: ${idsValidos()}.`});
+        }
+        $('status').textContent = `📂 abriu ${lote.length} arquivo(s) — rodada ${rodada}...`;
+        continue;
+      }
+      msgs.push({role:'assistant', content: resposta});
+      let aviso = '[AVISO DO APP] Nada novo foi injetado. NÃO repita nem regrave a resposta anterior: acrescente só o que faltou ou diga que terminou.';
+      if(invalidos.length) aviso += ` Ids inválidos: ${invalidos.join(', ')}. Ids válidos: ${idsValidos()}.`;
+      if(jaAbertos.length) aviso += ` Já abertos antes (conteúdo já no seu contexto): ${jaAbertos.join(', ')}.`;
+      aviso += ' Termine agora com o que já tem.';
+      msgs.push({role:'user', content: aviso});
+      trace('  ⚠ nenhuma injeção nova — aviso enviado ao modelo');
+    }
+
+    const fontes = abertosAgora.length ? abertosAgora : null;
+    const limpa = resposta.replace(/\[\[ABRIR:[^\]]*\]\]/gi,'');
+    const idR = historico.length;
+    const d = addMsg(limpa, 'assistant', '🐋 '+MODELOS[qual].nome, idR, fontes);
+    if(truncado){
+      const av = document.createElement('div');
+      av.className='aviso';
+      av.innerHTML = '⚠️ <b>Resposta truncada</b> pelo limite de tokens ('+MODELOS[qual].maxTok+'). ';
+      const b=document.createElement('button'); b.className='mini'; b.textContent='▶ Continuar';
+      b.onclick = () => { $('entrada').value='Continue exatamente de onde você parou, sem repetir o que já escreveu.'; enviar(); };
+      av.appendChild(b); d.appendChild(av);
+      trace('  ⚠ finish=length → resposta truncada');
+    }
+    pushHist('assistant', limpa, abertosAgora);
+    $('status').innerHTML = '✅ ' + MODELOS[qual].nome + (abertosAgora.length ? ' · abriu ' + abertosAgora.length + ' arquivo(s)' : '') + ' · salvo automaticamente';
+    autosave();
+  }catch(e){
+    addMsg('❌ Erro: '+String(e.message), 'assistant', 'erro');
+    $('status').textContent = '❌ falhou';
+    trace('ERRO: '+e.message);
+  }
+}
+
+/* ---------- COPIAR ---------- */
+function formatarConversa(lista){ return lista.map(m => `[${m.autor}: ${m.texto}];`).join('\n'); }
+function copiarSelecionadas(){
+  const lista = historico.filter((_,i)=>selecionadas.has(i));
+  if(!lista.length){ alert('Marque as mensagens (checkbox) que quer copiar.'); return; }
+  copiar(formatarConversa(lista));
+}
+function copiarTudo(){ copiar(formatarConversa(historico)); }
+async function copiar(txt){
+  try{ await navigator.clipboard.writeText(txt); alert('✅ Copiado!'); }
+  catch(e){
+    const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy'); ta.remove(); alert('✅ Copiado (fallback).');
+  }
+}
+
+/* ---------- JSON ---------- */
+function estruturaJSON(){
+  return {
+    app:'dsh-chat-ai-renderizador', versao:'4.0', agente:NOME_AGENTE, usuario:NOME_USUARIO,
+    criado:new Date().toISOString(),
+    modelo:$('modelo').value, rag:$('ragOn').value==='1',
+    abertos:[...abertosNaConversa], total:historico.length,
+    mensagens:historico.map((m,i)=>({seq:i, autor:m.autor, papel:m.papel, ts:m.ts, texto:m.texto, aberto:m.aberto||[]}))
+  };
+}
+function salvarJSON(){
+  const d = estruturaJSON();
+  const nome = 'dsh-chat-' + new Date().toISOString().replace(/[:.]/g,'-').slice(0,19) + '.json';
+  const blob = new Blob([JSON.stringify(d,null,1)], {type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=nome; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 3000);
+  localStorage.setItem('dsh-chat-ai-atual', JSON.stringify(d));
+  $('status').textContent = '💾 salvo: '+nome;
+}
+function autosave(){ try{ localStorage.setItem('dsh-chat-ai-atual', JSON.stringify(estruturaJSON())); }catch(e){} }
+function carregarConversa(d){
+  historico=[]; abertosNaConversa=new Set(d.abertos||[]); $('chat').innerHTML='';
+  for(const m of (d.mensagens||[])){
+    const i = historico.length;
+    addMsg(m.texto, m.papel, m.autor, i, m.aberto);
+    pushHist(m.papel, m.texto, m.aberto);
+  }
+}
+function importarArquivo(ev){
+  const f = ev.target.files[0]; if(!f) return;
+  const nome = f.name;
+  const rd = new FileReader();
+  rd.onload = () => {
+    const bruto = String(rd.result || '');
+    const pareceJSON = /^\s*[\[{]/.test(bruto) && /\.json$/i.test(nome);
+    if(pareceJSON){
+      try{
+        const d = JSON.parse(bruto);
+        if(d && Array.isArray(d.mensagens)){ carregarConversa(d);
+          $('status').textContent = '📂 conversa importada: '+d.mensagens.length+' mensagem(ns)'; return; }
+      }catch(e){}
+    }
+    const LIMITE = 30000;
+    const texto = bruto.length > LIMITE ? bruto.slice(0, LIMITE) + '\n\n[...anexo cortado]' : bruto;
+    const i = historico.length;
+    addMsg('📎 arquivo anexado: '+nome+' ('+bruto.length+' caracteres)\n\n'+texto, 'user', NOME_USUARIO+' · anexo', i);
+    pushHist('user', '[ARQUIVO ANEXADO: '+nome+']\n'+texto);
+    autosave();
+    $('status').textContent = '📎 anexado: '+nome;
+  };
+  rd.readAsText(f);
+  ev.target.value = '';
+}
+function limpar(){
+  if(!confirm('Limpar a conversa atual?')) return;
+  historico=[]; selecionadas.clear(); abertosNaConversa.clear(); $('chat').innerHTML='';
+  $('fonteAcervo').textContent = '📚 acervo: ' + ACERVO_FONTE + ' · ' + ACERVO.length + ' itens';
+  saudacao();
+}
+function saudacao(){
+  addMsg(`Olá. Eu sou o ${NOME_AGENTE}. Peça um card, carrossel ou badge e eu emito o bloco de renderização — você clica em "▶ Renderizar no painel" e o app desenha.`, 'assistant', '🐋 '+NOME_AGENTE, -1);
+}
+
+/* ============================================================
+   PAINEL DO RENDERIZADOR (a ferramenta que o agente manipula)
+   ============================================================ */
+function rlog(message, ok){
+  const p = document.createElement('p');
+  if(ok) p.className = 'ok';
+  p.textContent = message;
+  $('consoleLog').appendChild(p);
+  $('consoleLog').scrollTop = $('consoleLog').scrollHeight;
+}
+async function buscarDadosAPI(){
+  const apiUrl = $('apiInput').value.trim();
+  if(!apiUrl){ rlog("Informe a URL da API no painel."); return null; }
+  try{
+    rlog(`Fazendo requisição para: ${apiUrl}`);
+    const response = await fetch(apiUrl);
+    if(!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+    const data = await response.json();
+    rlog(`Dados recebidos com sucesso (${JSON.stringify(data).length} caracteres).`, true);
+    return data;
+  }catch(e){
+    rlog(`Erro ao buscar dados: ${e.message}`);
+    return null;
+  }
+}
+/* resolve "dados.a.b.0.c" navegando no JSON (objetos por '.', arrays por índice) */
+function processValue(value, dados){
+  if(typeof value === 'string' && value.startsWith('dados.')){
+    const path = value.substring(6).split('.');
+    let result = dados;
+    for(let key of path){
+      if(result == null || result[key] === undefined){
+        rlog(`  ⚠ campo não encontrado: "${value}" (parou em "${key}")`);
+        return undefined;
+      }
+      result = result[key];
+    }
+    if(typeof result === 'object') return JSON.stringify(result);
+    return result;
+  }
+  return value;
+}
+async function renderizarPainel(){
+  $('codeReaction').innerHTML=''; $('consoleLog').innerHTML='';
+  const dados = await buscarDadosAPI();
+  if(!dados){ rlog("Não foi possível obter dados da API."); return; }
+  const inputText = $('playgroundInput').value;
+  const blocos = inputText.split(/(?=<\w+>)/);
+  blocos.forEach((elemento, index) => {
+    elemento = elemento.trim();
+    if(!elemento) return;
+    rlog(`Processando elemento ${index}: ${elemento}`);
+    const match = elemento.match(/<(\w+)>\s*(.*?)\s*;;/);
+    if(!match){ rlog(`  ✗ ignorado (sem ";;" ou tag inválida)`); return; }
+    const [, tag, attrs] = match;
+    const el = document.createElement(tag);
+    const attrRegex = /(\w+)\s*=\s*(?:"([^"]*)"|'([^']*)'|(\S+))/g;
+    let am;
+    while((am = attrRegex.exec(attrs)) !== null){
+      const [, name, v1, v2, v3] = am;
+      let value = v1 ?? v2 ?? v3;
+      value = processValue(value, dados);
+      if(value === undefined || value === null){ rlog(`  ⚠ atributo "${name}" pulado (campo não resolvido)`); continue; }
+      rlog(`  Atributo: ${name} = ${value}`);
+      if(name === 'value') el.textContent = value;
+      else if(name === 'style') el.style.cssText = value;
+      else el.setAttribute(name, value);
+    }
+    $('codeReaction').appendChild(el);
+  });
+  rlog('Renderização concluída.', true);
+}
+const EXEMPLOS = {
+  sintaxe: `<tagname> value="dados.campo" style="css" atributo="valor" ;;`,
+  card: `<h1> value="dados.results.0.name" style="text-align:center; color:red; background-color:black; padding:8px;" ;;
+<img> src="dados.results.0.image" alt="dados.results.0.name" style="width:200px; display:block; margin:0 auto; border-radius:12px;" ;;
+<p> value="dados.results.0.species" style="text-align:center; font-weight:bold;" ;;
+<p> value="dados.results.0.status" style="text-align:center; color:#888;" ;;`,
+  carrossel: `<img> src="dados.results.0.image" style="width:150px; display:inline-block; border-radius:8px; margin:4px;" ;;
+<img> src="dados.results.1.image" style="width:150px; display:inline-block; border-radius:8px; margin:4px;" ;;
+<img> src="dados.results.2.image" style="width:150px; display:inline-block; border-radius:8px; margin:4px;" ;;
+<img> src="dados.results.3.image" style="width:150px; display:inline-block; border-radius:8px; margin:4px;" ;;`,
+  badge: `<p> value="dados.results.0.status" style="color:#fff; background-color:green; border-radius:10px; padding:3px 10px; display:inline-block;" ;;`,
+  link: `<a> href="dados.results.0.url" value="Ver personagem" style="color:#7cc4ff;" ;;`
+};
+document.querySelectorAll('[data-doc-ex]').forEach(el => { el.textContent = EXEMPLOS[el.dataset.docEx] || ''; });
+document.querySelectorAll('[data-ex]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    $('playgroundInput').value = EXEMPLOS[btn.dataset.ex] || '';
+    $('codeReaction').innerHTML=''; $('consoleLog').innerHTML='';
+    rlog('Exemplo "' + btn.dataset.ex + '" carregado. Clique em ▶ Renderizar.');
+  });
+});
+$('renderButton').addEventListener('click', renderizarPainel);
+$('btnLimpar').addEventListener('click', () => {
+  $('playgroundInput').value=''; $('codeReaction').innerHTML=''; $('consoleLog').innerHTML='';
+  rlog('Painel limpo.');
+});
+
+/* ---------- INIT ---------- */
+saudacao();
+$('fonteAcervo').textContent = '📚 acervo: ' + ACERVO_FONTE + ' · ' + ACERVO.length + ' itens';
+try{
+  const salvo = localStorage.getItem('dsh-chat-ai-atual');
+  if(salvo){
+    const d = JSON.parse(salvo);
+    if(d.mensagens && d.mensagens.length){
+      carregarConversa(d);
+      $('status').textContent = '↻ conversa anterior restaurada ('+d.mensagens.length+' msgs)';
+    }
+  }
+}catch(e){}
+</script>
+</body>
+</html>

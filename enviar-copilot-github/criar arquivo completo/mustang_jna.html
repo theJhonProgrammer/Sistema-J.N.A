@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ford Mustang Fastback — Tradicional (pré-JNA) vs Equações JNA</title>
+<style>
+  :root{
+    --bg:#0b1220; --panel:#111a2b; --border:#1e3a5f;
+    --accent:#0284c7; --accent2:#0ea5e9; --text:#dbeafe; --muted:#7d93b2;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:radial-gradient(1200px 600px at 50% -100px, #12233f 0%, var(--bg) 60%);
+    color:var(--text); font-family:'Segoe UI', Arial, sans-serif;
+    min-height:100vh; padding:24px;
+  }
+  header{text-align:center; margin-bottom:18px;}
+  header h1{font-size:26px; letter-spacing:1px;}
+  header h1 span{color:var(--accent2);}
+  header p{color:var(--muted); font-size:13px; margin-top:6px;}
+
+  .tabs{display:flex; justify-content:center; gap:10px; margin:20px 0;}
+  .aba-botao{
+    background:var(--panel); color:var(--muted); border:1px solid var(--border);
+    padding:12px 26px; font-size:15px; cursor:pointer; border-radius:10px 10px 0 0;
+    transition:all .25s ease; font-weight:600;
+  }
+  .aba-botao:hover{color:var(--text); border-color:var(--accent);}
+  .aba-botao.ativo{
+    color:#fff; background:linear-gradient(180deg,#0c2d4d,#111a2b);
+    border-color:var(--accent); border-bottom:2px solid var(--accent2);
+    text-shadow:0 0 8px rgba(14,165,233,.6);
+  }
+
+  .aba{display:none; max-width:1150px; margin:0 auto;}
+  .aba.ativa{display:block; animation:fade .35s ease;}
+  @keyframes fade{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+
+  .painel{
+    background:var(--panel); border:1px solid var(--border); border-radius:0 14px 14px 14px;
+    padding:20px; box-shadow:0 10px 40px rgba(0,0,0,.45);
+  }
+  .desc{font-size:13.5px; color:var(--muted); line-height:1.6; margin-bottom:14px;}
+  .desc b{color:var(--accent2);}
+  canvas{
+    width:100%; height:auto; display:block; border-radius:10px;
+    background:linear-gradient(180deg,#0a1526 0%,#0d1b31 100%);
+    border:1px solid var(--border);
+  }
+  .metodo-tag{
+    display:inline-block; font-size:11px; letter-spacing:2px; text-transform:uppercase;
+    color:var(--accent2); border:1px solid var(--accent); border-radius:20px;
+    padding:4px 12px; margin-bottom:10px;
+  }
+
+  /* Painel JNA */
+  .jna-grid{display:grid; grid-template-columns:1fr 320px; gap:18px; margin-top:16px;}
+  @media(max-width:950px){.jna-grid{grid-template-columns:1fr;}}
+  .eq-box{
+    background:#0a1526; border:1px solid var(--border); border-radius:10px; padding:16px;
+  }
+  .eq-box h3{font-size:13px; color:var(--accent2); margin-bottom:10px; letter-spacing:1px;}
+  .eq{
+    font-family:'Consolas','Courier New',monospace; font-size:13px; color:#a5d8ff;
+    background:#0d1f38; border-left:3px solid var(--accent); border-radius:6px;
+    padding:8px 10px; margin-bottom:8px; line-height:1.5;
+  }
+  .controles label{
+    display:flex; justify-content:space-between; font-size:12.5px;
+    color:var(--text); margin:12px 0 4px;
+  }
+  .controles label b{color:var(--accent2); font-family:monospace;}
+  .controles input[type=range]{width:100%; accent-color:var(--accent2); cursor:pointer;}
+  .btn-reset{
+    margin-top:16px; width:100%; padding:10px; background:transparent; color:var(--accent2);
+    border:1px dashed var(--accent); border-radius:8px; cursor:pointer; font-size:13px;
+    transition:all .2s;
+  }
+  .btn-reset:hover{background:rgba(14,165,233,.12);}
+  footer{text-align:center; color:var(--muted); font-size:11.5px; margin-top:22px;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🐎 FORD MUSTANG FASTBACK <span>— Desenho Vetorial</span></h1>
+  <p>Comparativo: método tradicional por coordenadas fixas (GoogleAI) vs. geração por Equações JNA</p>
+</header>
+
+<div class="tabs">
+  <button class="aba-botao ativo" onclick="abrirAba('aba1', this)">📐 Tradicional (pré-JNA)</button>
+  <button class="aba-botao" onclick="abrirAba('aba2', this)">∑ Equações JNA</button>
+</div>
+
+<!-- ============ ABA 1 — MÉTODO TRADICIONAL ============ -->
+<section id="aba1" class="aba ativa">
+  <div class="painel">
+    <span class="metodo-tag">Método antigo — pré-equações JNA</span>
+    <p class="desc">
+      O carro é descrito como uma <b>lista fixa de coordenadas</b> dentro de um JSON
+      (o blueprint gerado pelo GoogleAI). Um interpretador lê cada comando
+      (<b>moveTo, lineTo, quadraticCurveTo, arc</b>) e redesenha os traços no Canvas.
+      Para mudar qualquer forma, é preciso <b>editar os números ponto a ponto</b>.
+    </p>
+    <canvas id="canvasTradicional" width="900" height="500"></canvas>
+  </div>
+</section>
+
+<!-- ============ ABA 2 — EQUAÇÕES JNA ============ -->
+<section id="aba2" class="aba">
+  <div class="painel">
+    <span class="metodo-tag">Método novo — Equações JNA</span>
+    <p class="desc">
+      O carro nasce de <b>equações matemáticas</b>: o perfil da lataria é uma função
+      sigmoide composta e as rodas são curvas polares. Altere os parâmetros abaixo e
+      a forma se <b>reconfigura sozinha</b> — sem tocar em nenhuma coordenada.
+    </p>
+    <canvas id="canvasJNA" width="900" height="500"></canvas>
+
+    <div class="jna-grid">
+      <div class="eq-box">
+        <h3>⚙ EQUAÇÕES JNA UTILIZADAS</h3>
+        <div class="eq">σ(u) = 1 / (1 + e<sup>−u</sup>) &nbsp; <span style="color:#5d7fa5">(função logística)</span></div>
+        <div class="eq">h(f) = h<sub>capô</sub> + (h<sub>teto</sub> − h<sub>capô</sub>)·σ(k₁(f − f₁)) − (h<sub>teto</sub> − h<sub>tras</sub>)·σ(k₂(f − f₂))</div>
+        <div class="eq">Roda: x(θ) = c<sub>x</sub> + r·cosθ &nbsp;;&nbsp; y(θ) = c<sub>y</sub> + r·sinθ, θ ∈ [0, 2π]</div>
+        <div class="eq">Caixa de roda: semicírculo θ ∈ [0, π], sentido anti-horário</div>
+        <div class="eq">f = fração do comprimento total do carro (0 a 1)</div>
+      </div>
+      <div class="eq-box controles">
+        <h3>🎛 PARÂMETROS AO VIVO</h3>
+        <label>Altura do teto (h<sub>teto</sub>) <b id="vRoof">165 px</b></label>
+        <input type="range" id="sRoof" min="120" max="205" value="165">
+        <label>Inclinação do para-brisa (k₁) <b id="vK1">22</b></label>
+        <input type="range" id="sK1" min="8" max="40" value="22">
+        <label>Caimento fastback (k₂) <b id="vK2">14</b></label>
+        <input type="range" id="sK2" min="6" max="30" value="14">
+        <label>Raio das rodas (r) <b id="vWheel">42 px</b></label>
+        <input type="range" id="sWheel" min="28" max="56" value="42">
+        <button class="btn-reset" onclick="restaurarPadrao()">↺ Restaurar padrão de fábrica</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>Documento comparativo gerado para Jhonatan — dados base: blueprint JSON do GoogleAI (Ford Mustang Fastback, canvas 900×500).</footer>
+
+<script>
+/* =========================================================
+   NÚCLEO — ABA 1: MÉTODO TRADICIONAL (pré-JNA)
+   Blueprint JSON exatamente como gerado pelo GoogleAI
+   ========================================================= */
+const blueprint = {
+  "car_model": "Ford Mustang Fastback",
+  "canvas_dimensions": { "width": 900, "height": 500 },
+  "style": {
+    "stroke_color": "#0284c7", "line_width": 2,
+    "shadow_blur": 4, "shadow_color": "#0ea5e9"
+  },
+  "geometry_groups": [
+    {
+      "name": "silhueta_e_lataria", "type": "path", "closed": true,
+      "commands": [
+        {"op":"moveTo","x":100,"y":320},
+        {"op":"lineTo","x":100,"y":290},
+        {"op":"lineTo","x":140,"y":280},
+        {"op":"quadraticCurveTo","cpX":250,"cpY":265,"x":320,"y":265},
+        {"op":"lineTo","x":360,"y":220},
+        {"op":"quadraticCurveTo","cpX":480,"cpY":160,"x":540,"y":160},
+        {"op":"lineTo","x":720,"y":230},
+        {"op":"lineTo","x":780,"y":235},
+        {"op":"lineTo","x":785,"y":285},
+        {"op":"lineTo","x":740,"y":320},
+        {"op":"lineTo","x":650,"y":320},
+        {"op":"arc","centerX":580,"centerY":320,"radius":50,"startAngle":0,"endAngle":"Math.PI","anticlockwise":true},
+        {"op":"lineTo","x":310,"y":320},
+        {"op":"arc","centerX":240,"centerY":320,"radius":50,"startAngle":0,"endAngle":"Math.PI","anticlockwise":true}
+      ]
+    },
+    {
+      "name": "janela_lateral", "type": "path", "closed": true,
+      "commands": [
+        {"op":"moveTo","x":375,"y":225},
+        {"op":"lineTo","x":515,"y":175},
+        {"op":"quadraticCurveTo","cpX":550,"cpY":175,"x":580,"y":210},
+        {"op":"lineTo","x":510,"y":220},
+        {"op":"lineTo","x":375,"y":225}
+      ]
+    },
+    { "name": "divisoria_janela", "type": "line", "x1":505,"y1":178,"x2":500,"y2":220 },
+    {
+      "name": "linhas_design_porta", "type": "complex_lines",
+      "lines": [
+        {"type":"quadratic","startX":340,"startY":270,"cpX":490,"cpY":270,"endX":510,"endY":255},
+        {"type":"linear_path","points":[{"x":330,"y":310},{"x":480,"y":310},{"x":510,"y":265}]}
+      ]
+    },
+    {
+      "name": "rodas_e_pneus", "type": "circles",
+      "items": [
+        {"id":"roda_dianteira_externa","x":240,"y":320,"r":42},
+        {"id":"roda_dianteira_interna","x":240,"y":320,"r":25},
+        {"id":"roda_traseira_externa","x":580,"y":320,"r":42},
+        {"id":"roda_traseira_interna","x":580,"y":320,"r":25}
+      ]
+    },
+    {
+      "name": "detalhes_finais", "type": "details",
+      "items": [
+        {"element":"farol_dianteiro","type":"circle","x":125,"y":287,"r":6},
+        {"element":"macaneta_porta","type":"rect","x":390,"y":240,"w":15,"h":4}
+      ]
+    }
+  ]
+};
+
+/* Interpretador do blueprint (o mesmo raciocínio do código do GoogleAI) */
+function renderPathFromJSON(group, ctx){
+  ctx.beginPath();
+  group.commands.forEach(cmd => {
+    if (cmd.op === "moveTo")            ctx.moveTo(cmd.x, cmd.y);
+    else if (cmd.op === "lineTo")       ctx.lineTo(cmd.x, cmd.y);
+    else if (cmd.op === "quadraticCurveTo") ctx.quadraticCurveTo(cmd.cpX, cmd.cpY, cmd.x, cmd.y);
+    else if (cmd.op === "arc"){
+      const endAngleValue = cmd.endAngle === "Math.PI" ? Math.PI : cmd.endAngle;
+      ctx.arc(cmd.centerX, cmd.centerY, cmd.radius, cmd.startAngle, endAngleValue, cmd.anticlockwise);
+    }
+  });
+  if (group.closed) ctx.closePath();
+  ctx.stroke();
+}
+
+function desenharTradicional(){
+  const cv = document.getElementById('canvasTradicional');
+  const ctx = cv.getContext('2d');
+  ctx.clearRect(0,0,cv.width,cv.height);
+  ctx.strokeStyle = blueprint.style.stroke_color;
+  ctx.lineWidth   = blueprint.style.line_width;
+  ctx.shadowBlur  = blueprint.style.shadow_blur;
+  ctx.shadowColor = blueprint.style.shadow_color;
+
+  blueprint.geometry_groups.forEach(g => {
+    switch(g.type){
+      case 'path':
+        renderPathFromJSON(g, ctx);
+        break;
+      case 'line':
+        ctx.beginPath(); ctx.moveTo(g.x1,g.y1); ctx.lineTo(g.x2,g.y2); ctx.stroke();
+        break;
+      case 'complex_lines':
+        g.lines.forEach(l => {
+          ctx.beginPath();
+          if(l.type === 'quadratic'){
+            ctx.moveTo(l.startX,l.startY);
+            ctx.quadraticCurveTo(l.cpX,l.cpY,l.endX,l.endY);
+          } else if(l.type === 'linear_path'){
+            l.points.forEach((p,i)=> i ? ctx.lineTo(p.x,p.y) : ctx.moveTo(p.x,p.y));
+          }
+          ctx.stroke();
+        });
+        break;
+      case 'circles':
+        g.items.forEach(c => { ctx.beginPath(); ctx.arc(c.x,c.y,c.r,0,Math.PI*2); ctx.stroke(); });
+        break;
+      case 'details':
+        g.items.forEach(d => {
+          if(d.type === 'circle'){ ctx.beginPath(); ctx.arc(d.x,d.y,d.r,0,Math.PI*2); ctx.stroke(); }
+          else if(d.type === 'rect'){ ctx.strokeRect(d.x,d.y,d.w,d.h); }
+        });
+        break;
+    }
+  });
+}
+
+/* =========================================================
+   NÚCLEO — ABA 2: EQUAÇÕES JNA (núcleo matemático)
+   ➜ Se você já possui a formulação oficial das Equações JNA,
+     substitua as funções deste bloco pela sua versão.
+   ========================================================= */
+const PADRAO_JNA = {
+  x0:110, L:680, yG:330,          // origem, comprimento e linha do solo
+  hHood:55, hRoof:165, hTail:60,  // alturas: capô, teto, traseira
+  f1:0.42, f2:0.63,               // posição do para-brisa e fim do teto (fração)
+  k1:22,  k2:14,                  // inclinações (nitidez das transições)
+  fWheelF:0.20, fWheelR:0.70,     // posição das rodas (fração)
+  wheelR:42                       // raio das rodas
+};
+let JNA = {...PADRAO_JNA};
+
+/* Equação I — função logística */
+const sig = u => 1 / (1 + Math.exp(-u));
+
+/* Equação II — perfil da lataria h(f) */
+function perfilJNA(f, P){
+  return P.hHood
+       + (P.hRoof - P.hHood) * sig(P.k1 * (f - P.f1))
+       - (P.hRoof - P.hTail) * sig(P.k2 * (f - P.f2));
+}
+
+function desenharJNA(){
+  const cv  = document.getElementById('canvasJNA');
+  const ctx = cv.getContext('2d');
+  ctx.clearRect(0,0,cv.width,cv.height);
+  const P = JNA, archR = P.wheelR + 10;
+  const X = f => P.x0 + f * P.L;   // fração → coordenada x
+  const Y = h => P.yG - h;         // altura  → coordenada y
+
+  /* linha do solo */
+  ctx.save();
+  ctx.strokeStyle = '#1e3a5f'; ctx.shadowBlur = 0; ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(P.x0 - 50, P.yG + P.wheelR);
+  ctx.lineTo(P.x0 + P.L + 50, P.yG + P.wheelR);
+  ctx.stroke();
+  ctx.restore();
+
+  ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 2;
+  ctx.shadowBlur = 4; ctx.shadowColor = '#0ea5e9';
+
+  /* ---- Lataria: amostragem da equação de perfil ---- */
+  const N = 240;
+  const cxF = X(P.fWheelF), cxR = X(P.fWheelR);
+  ctx.beginPath();
+  ctx.moveTo(X(0), Y(perfilJNA(0, P)));
+  for(let i = 0; i <= N; i++){
+    const f = i / N;
+    ctx.lineTo(X(f), Y(perfilJNA(f, P)));
+  }
+  ctx.lineTo(X(1), P.yG);                       // traseira
+  ctx.lineTo(cxR + archR, P.yG);                // solo até caixa traseira
+  ctx.arc(cxR, P.yG, archR, 0, Math.PI, true);  // Equação IV — arco traseiro
+  ctx.lineTo(cxF + archR, P.yG);
+  ctx.arc(cxF, P.yG, archR, 0, Math.PI, true);  // Equação IV — arco dianteiro
+  ctx.closePath();
+  ctx.stroke();
+
+  /* ---- Janela lateral: mesmo perfil, deslocado ---- */
+  const fa = P.f1 + 0.015, fb = P.f2 + 0.10;
+  const hBelt = 0.60 * P.hRoof;                 // linha de cintura
+  ctx.beginPath();
+  ctx.moveTo(X(fa), Y(hBelt));
+  ctx.lineTo(X(fb), Y(hBelt));
+  for(let i = 80; i >= 0; i--){
+    const f = fa + (fb - fa) * i / 80;
+    ctx.lineTo(X(f), Y(perfilJNA(f, P) - 10));
+  }
+  ctx.closePath();
+  ctx.stroke();
+
+  /* ---- Coluna central da porta ---- */
+  const fd = 0.60;
+  ctx.beginPath();
+  ctx.moveTo(X(fd), Y(hBelt));
+  ctx.lineTo(X(fd), Y(perfilJNA(fd, P) - 10));
+  ctx.stroke();
+
+  /* ---- Linha de cintura + rebaixo clássico ---- */
+  ctx.beginPath();
+  ctx.moveTo(X(0.33), Y(0.32 * P.hRoof));
+  ctx.quadraticCurveTo(X(0.50), Y(0.33 * P.hRoof), X(0.60), Y(0.42 * P.hRoof));
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(X(0.32), Y(10));
+  ctx.lineTo(X(0.55), Y(10));
+  ctx.lineTo(X(0.60), Y(55));
+  ctx.stroke();
+
+  /* ---- Farol e lanterna ---- */
+  ctx.beginPath();
+  ctx.arc(X(0.035), Y(perfilJNA(0, P) - 14), 6, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.strokeRect(X(1) - 12, Y(perfilJNA(1, P) - 6), 7, 42);
+
+  /* ---- Equação III — rodas polares com raios ---- */
+  [cxF, cxR].forEach(cx => {
+    ctx.beginPath(); ctx.arc(cx, P.yG, P.wheelR, 0, Math.PI * 2); ctx.stroke();
+    const rim = P.wheelR * 0.6;
+    ctx.beginPath(); ctx.arc(cx, P.yG, rim, 0, Math.PI * 2); ctx.stroke();
+    for(let k = 0; k < 5; k++){
+      const a = -Math.PI / 2 + k * 2 * Math.PI / 5;
+      ctx.beginPath();
+      ctx.moveTo(cx, P.yG);
+      ctx.lineTo(cx + rim * Math.cos(a), P.yG + rim * Math.sin(a));
+      ctx.stroke();
+    }
+    ctx.beginPath(); ctx.arc(cx, P.yG, 3, 0, Math.PI * 2);
+    ctx.fillStyle = '#0ea5e9'; ctx.fill();
+  });
+}
+
+/* ---- Controles (sliders) da aba JNA ---- */
+function ligarSlider(idSlider, chave, idValor, formato){
+  const el = document.getElementById(idSlider);
+  el.addEventListener('input', () => {
+    JNA[chave] = +el.value;
+    document.getElementById(idValor).textContent = formato(+el.value);
+    desenharJNA();
+  });
+}
+function restaurarPadrao(){
+  JNA = {...PADRAO_JNA};
+  document.getElementById('sRoof').value  = JNA.hRoof;
+  document.getElementById('sK1').value    = JNA.k1;
+  document.getElementById('sK2').value    = JNA.k2;
+  document.getElementById('sWheel').value = JNA.wheelR;
+  document.getElementById('vRoof').textContent  = JNA.hRoof + ' px';
+  document.getElementById('vK1').textContent    = JNA.k1;
+  document.getElementById('vK2').textContent    = JNA.k2;
+  document.getElementById('vWheel').textContent = JNA.wheelR + ' px';
+  desenharJNA();
+}
+
+/* ---- Navegação entre abas ---- */
+function abrirAba(id, botao){
+  document.querySelectorAll('.aba').forEach(a => a.classList.remove('ativa'));
+  document.querySelectorAll('.aba-botao').forEach(b => b.classList.remove('ativo'));
+  document.getElementById(id).classList.add('ativa');
+  botao.classList.add('ativo');
+}
+
+/* ---- Inicialização ---- */
+window.addEventListener('load', () => {
+  desenharTradicional();
+  ligarSlider('sRoof',  'hRoof',  'vRoof',  v => v + ' px');
+  ligarSlider('sK1',    'k1',     'vK1',    v => v);
+  ligarSlider('sK2',    'k2',     'vK2',    v => v);
+  ligarSlider('sWheel', 'wheelR', 'vWheel', v => v + ' px');
+  desenharJNA();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+
+=== 1. FRAME v1.1 COM DELIMITADOR DUPLO ===
+[PASS] Frame v1.1 'OLA' = 00 01 07 04 03 BE C8 40 5B 00
+[PASS] Frame v1.1 começa com 0x00 (delimitador inicial)
+[PASS] Frame v1.1 termina com 0x00 (delimitador final)
+
+=== 2. COMPATIBILIDADE DO ESCRAVO ===
+[PASS] Escravo decodifica frame v1.1 'OLA' corretamente
+[PASS] Escravo decodifica frame v1.1 'OLA MUNDO' corretamente
+[PASS] Escravo decodifica frame v1.1 'FIM' corretamente
+
+=== 3. DELIMITADOR DUPLO: PROTEÇÃO CONTRA LIXO ===
+[PASS] Lixo antes do frame v1.1: escravo recupera e decodifica 'OLA'
+[PASS] v1.0 com lixo antes → ERR:COBS (comparação)
+[PASS] Múltiplos lixos antes: escravo recupera e decodifica 'RECUPERA'
+
+=== 4. CASOS DE ERRO v1.1 ===
+[PASS] Escravo retorna ERR:CRC para CRC adulterado (v1.1)
+[PASS] Escravo não responde a delimitadores vazios consecutivos
+[PASS] Frame v1.1 sem delimitador final = INCOMPLETE
+
+=== 5. RETROCOMPATIBILIDADE ===
+[PASS] Escravo v1.1 aceita frame v1.0 (retrocompatibilidade)
+
+=== 6. RECUPERAÇÃO APÓS ERRO ===
+[PASS] Frame CRC inválido + frame válido: escravo recupera com 'FIM'
+
+============================================================
+=== RESULTADO AUDITORIA v1.1: 14 PASS / 0 FAIL ===
+============================================================
+✅ Protocolo v1.1 validado em todos os casos.

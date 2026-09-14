@@ -1,0 +1,157 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Trilha Didática — Robótica (J.N.A) — CORRIGIDO: joystick e div3u</title>
+<style>
+ body{background:#0d1a14;color:#e8f0ea;font-family:monospace;margin:0;padding:10px;user-select:none}
+ h1{font-size:14px;color:#e8a33d;text-align:center}
+ #trail{max-width:420px;margin:6px auto;display:flex;gap:4px;overflow-x:auto;padding-bottom:4px}
+ .st{min-width:74px;flex:0 0 auto;background:#12241c;border:1px solid #1e3a2c;border-radius:8px;padding:6px 4px;
+     font-size:10px;text-align:center;cursor:pointer;line-height:1.3}
+ .st.sel{border-color:#e8a33d;background:#1a3a2c;color:#ffd54f}
+ canvas{background:#0a1410;border:1px solid #1e3a2c;border-radius:8px;display:block;margin:auto;touch-action:none}
+ .ctl{max-width:420px;margin:6px auto}
+ .row{display:flex;gap:8px;align-items:center;margin:4px 0;font-size:12px}
+ input[type=range]{flex:1} button{background:#3ddc84;border:0;color:#06281a;font-weight:700;border-radius:6px;padding:7px 9px;margin:2px}
+ #pad{position:relative;width:140px;height:140px;margin:4px auto;background:#12241c;border:2px solid #1e3a2c;border-radius:50%}
+ #knob{position:absolute;width:26px;height:26px;border-radius:50%;background:#e8a33d;left:57px;top:57px}
+ #txt{max-width:420px;margin:6px auto;font-size:12px;background:#0a1410;border:1px solid #1e3a2c;border-radius:8px;padding:8px;line-height:1.5}
+ b{color:#ffd54f}
+</style></head><body>
+<h1>🤖 Trilha Didática — Robótica c/ Arduino & ESP32 · J.N.A</h1>
+<div id="trail"></div>
+<canvas id="cv" width="420" height="400"></canvas>
+<div class="ctl" id="c0"><div class="row">profundidade <input type="range" id="dep" min="2" max="8" value="6"></div></div>
+<div class="ctl" id="c1" style="display:none"><div class="row">duty <input type="range" id="duty" min="0" max="100" value="62"></div></div>
+<div class="ctl" id="c2" style="display:none"><div id="pad"><div id="knob"></div></div>
+ <div class="row">ω <input type="range" id="om" min="-100" max="100" value="0"></div></div>
+<div class="ctl" id="c3" style="display:none"><div class="row">throttle <input type="range" id="thr" min="0" max="100" value="55"></div>
+ <button onclick="perturba()">💨 perturbar</button></div>
+<div class="ctl" id="c4" style="display:none"><div class="row">N <input type="range" id="NN" min="0" max="400" value="100"></div>
+ <button onclick="baseD=3">÷3</button><button onclick="baseD=7">÷7</button></div>
+<div id="txt"></div>
+<script>
+"use strict";
+const cv=document.getElementById('cv'),g=cv.getContext('2d'),W=cv.width,H=cv.height,S3=Math.sqrt(3)/2;
+let stage=0,baseD=3;
+const TXT=[
+ `<b>1·O Mundo (fractais)</b> 🌱 As árvores crescem com <b>len&gt;&gt;1</b> (Regra-Mestra): cada galho é a metade exata do pai, sem "meio pixel". É o cenário onde o robô vai viver.<br>🎓 Recursão em ponto fixo: profundidade = shift, magnitude inteira, erro 0.`,
+ `<b>2·PWM = o "acelerador"</b> 🌱 O pino liga/desliga rápido; a fração de tempo LIGADO (duty) vira velocidade média do motor.<br>🎓 Duty em potências de 2 = shift (J.N.A); o Timer de hardware garante o período (a "redoma" do Exp14).`,
+ `<b>3·Robô Omni</b> 🌱 Arraste o joystick: o robô desliza pra QUALQUER lado sem virar. As setas ciano são a contribuição de cada roda; a laranja é o resultado.<br>🎓 Cinemática inversa: w=inv(vx,vy,ω); ω no HUD sai da <b>Tríade Binária</b> (÷3 por shifts).`,
+ `<b>4·Drone</b> 🛸 Quatro rotores; diferenças de empuxo inclinam e movem. Perturbe e veja o controle recuperar o voo.<br>🎓 Mixagem do quad = somas/subtrações de empuxo (barato em integer); estabilização = PID em ponto fixo.`,
+ `<b>5·Firmware J.N.A</b> 🧮 A cinemática divide por 3 e por 7. No AVR sem divisor, a <b>Tríade/Héptade</b> faz ÷3 e ÷7 só com shifts+somas, exato.<br>🎓 floor(N/d)=Σ N&gt;&gt;(p·k)+floor(s_blocos/d); correção sem divisão. Medido: ~1,3–1,8× mais rápido que a libc no Wokwi.`];
+// ---------- trilha ----------
+const names=["1·Mundo","2·PWM","3·Omni","4·Drone","5·Firmware"];
+const tr=document.getElementById('trail');
+names.forEach((n,i)=>{const d=document.createElement('div');d.className='st'+(i==0?' sel':'');d.textContent=n;
+ d.onclick=()=>{stage=i;document.querySelectorAll('.st').forEach((e,j)=>e.classList.toggle('sel',j==i));
+  for(let c=0;c<5;c++)document.getElementById('c'+c).style.display=c==i?'':'none';
+  document.getElementById('txt').innerHTML=TXT[i];};tr.appendChild(d);});
+document.getElementById('txt').innerHTML=TXT[0];
+// ---------- helpers ----------
+function tree(c,x,y,len,ang,d,sw){if(d<=0||len<3)return;
+ const a=ang+Math.sin(sw)*0.06,x2=x+Math.cos(a)*len,y2=y+Math.sin(a)*len;
+ c.strokeStyle=d>3?'#7a4a22':'#2f8f5b';c.lineWidth=Math.max(1,d*0.7);
+ c.beginPath();c.moveTo(x,y);c.lineTo(x2,y2);c.stroke();
+ tree(c,x2,y2,len>>1,a-0.55,d-1,sw);tree(c,x2,y2,len>>1,a+0.55,d-1,sw);}
+function seta(x,y,dx,dy,c){const m=Math.hypot(dx,dy);if(m<2)return;
+ g.strokeStyle=c;g.lineWidth=2;g.beginPath();g.moveTo(x,y);g.lineTo(x+dx,y+dy);g.stroke();
+ const a=Math.atan2(dy,dx);g.beginPath();g.moveTo(x+dx,y+dy);
+ g.lineTo(x+dx-6*Math.cos(a-.5),y+dy-6*Math.sin(a-.5));g.lineTo(x+dx-6*Math.cos(a+.5),y+dy+6*Math.sin(a+.5));
+ g.closePath();g.fillStyle=c;g.fill();}
+const inv=(vx,vy,om)=>[vy+om,-S3*vx-.5*vy+om,S3*vx-.5*vy+om];
+function s4f(n){let s=0;while(n){s+=n&3;n>>=2}return s}
+function div3u(N){const gg=N<0;let n=Math.abs(N),s=0;
+ for(let k=2;k<=14;k+=2)s+=n>>k;
+ let s4=0;for(let k=0;k<=14;k+=2)s4+=(n>>k)&3;
+ const r=s+((s4*11)>>5);return gg?-r:r;}
+function div7u(N){const gg=N<0;let n=Math.abs(N),s=0;
+ for(let k=3;k<=15;k+=3)s+=n>>k;
+ let s8=0;for(let k=0;k<=15;k+=3)s8+=(n>>k)&7;
+ const r=s+((s8*147)>>10);return gg?-r:r;}
+// ---------- estado ----------
+let leaves=[];for(let i=0;i<26;i++)leaves.push({x:Math.random()*W,y:Math.random()*H,v:8+Math.random()*14,p:Math.random()*6.3});
+let ox=210,oy=250,oth=0,owa=[0,0,0],PVX=0,PVY=0;
+let dx_=120,dy_=120,dth=0,dpert=0;
+// joystick
+const pad=document.getElementById('pad');
+function padSet(e){const r=pad.getBoundingClientRect(),lim=r.width/2-13;
+ let a=e.clientX-(r.left+r.width/2),b=e.clientY-(r.top+r.height/2);
+ a=Math.max(-lim,Math.min(lim,a));b=Math.max(-lim,Math.min(lim,b));
+ PVX=a/lim*100;PVY=-b/lim*100;
+ document.getElementById('knob').style.left=(r.width/2+a)+'px';document.getElementById('knob').style.top=(r.width/2+b)+'px';}
+pad.addEventListener('pointerdown',e=>{pad.setPointerCapture(e.pointerId);padSet(e);});
+pad.addEventListener('pointermove',e=>{if(e.buttons)padSet(e);});
+function perturba(){dpert=1;}
+// ---------- stages ----------
+function draw0(t){const d=+document.getElementById('dep').value;
+ tree(g,80,330,44,-Math.PI/2,d,t*0.001);tree(g,210,320,50,-Math.PI/2,d,t*0.0013+2);tree(g,340,330,44,-Math.PI/2,d,t*0.0011+4);
+ g.fillStyle='#e8a33d';for(const L of leaves){L.y+=L.v*0.016;L.x+=Math.sin(t*0.002+L.p)*0.5;if(L.y>H)L.y=-5;
+  g.save();g.translate(L.x,L.y);g.rotate(L.p+t*0.002);g.beginPath();g.ellipse(0,0,4,2,0,0,Math.PI*2);g.fill();g.restore();}
+ g.fillStyle='#9fd8b8';g.font='11px monospace';g.fillText('len>>1  (prof='+d+')',10,20);}
+function draw1(t){const du=+document.getElementById('duty').value/100;
+ g.strokeStyle='#ffd54f';g.lineWidth=2;g.beginPath();
+ const per=80,off=(t*0.05)%per;
+ for(let x=-per;x<W+per;x+=per){const bx=x-off;
+  g.moveTo(bx,120);g.lineTo(bx+per*du,120);g.lineTo(bx+per*du,200);g.lineTo(bx+per,200);g.lineTo(bx+per,120);}
+ g.stroke();
+ const sp=du*0.3;g.save();g.translate(210,300);g.rotate(t*0.001*sp*10);
+ g.strokeStyle='#3ddc84';g.lineWidth=3;for(let i=0;i<3;i++){g.rotate(2.094);g.beginPath();g.moveTo(0,0);g.lineTo(0,-40);g.stroke();}
+ g.restore();
+ g.fillStyle='#9fd8b8';g.font='12px monospace';g.fillText('duty='+Math.round(du*100)+'%  →  vel. média ∝ duty',10,20);}
+function draw2(t){const omv=+document.getElementById('om').value;
+ const vx=PVX,vy=PVY,om=omv;
+ oth+=om*0.0004;const c=Math.cos(oth),s=Math.sin(oth);
+ ox+=(vx*c-vy*s)*0.02;oy-=(vx*s+vy*c)*0.02;
+ ox=Math.max(40,Math.min(W-40,ox));oy=Math.max(40,Math.min(H-40,oy));
+ const w=inv(vx,vy,om);
+ g.save();g.translate(ox,oy);
+ const C=[[0,2/3],[-(2/3)*S3,-1/3],[(2/3)*S3,-1/3]];
+ for(let i=0;i<3;i++)seta(0,0,(C[i][1]*w[i])*c-(C[i][0]*w[i])*s,(C[i][1]*w[i])*s+(C[i][0]*w[i])*c,'#5bc0be');
+ g.restore();
+ // resultant (world velocity)
+ seta(ox,oy,(vx*c-vy*s)*0.6,-(vx*s+vy*c)*0.6,'#e8a33d');
+ g.save();g.translate(ox,oy);g.rotate(oth);
+ g.fillStyle='#12241c';g.strokeStyle='#3ddc84';g.lineWidth=2;g.beginPath();g.arc(0,0,18,0,Math.PI*2);g.fill();g.stroke();
+ g.strokeStyle='#e8a33d';g.beginPath();g.moveTo(0,0);g.lineTo(0,-18);g.stroke();
+ for(let i=0;i<3;i++){const a=(90+i*120)*Math.PI/180;owa[i]+=w[i]*0.002;
+  g.save();g.translate(Math.cos(a)*18,Math.sin(a)*18);
+  g.fillStyle='#1e3a2c';g.strokeStyle='#5bc0be';g.beginPath();g.arc(0,0,6,0,Math.PI*2);g.fill();g.stroke();
+  g.rotate(owa[i]);g.strokeStyle='#ffd54f';g.beginPath();g.moveTo(0,0);g.lineTo(0,-6);g.stroke();g.restore();}
+ g.restore();
+ g.fillStyle='#9fd8b8';g.font='11px monospace';
+ g.fillText('w=('+w.map(Math.round)+')  ω Tríade='+div3u(Math.round(w[0]+w[1]+w[2])),10,20);}
+function draw3(t){const thr=+document.getElementById('thr').value/100;
+ dpert*=0.985;
+ tree(g,60,380,30,-Math.PI/2,5,t*0.001);tree(g,360,380,30,-Math.PI/2,5,t*0.0012+3);
+ dx_+=Math.sin(t*0.0007)*0.6+dpert*Math.sin(t*0.02)*2;dy_=120+Math.sin(t*0.001)*20+dpert*Math.cos(t*0.02)*30;
+ dx_=Math.max(60,Math.min(W-60,dx_));
+ const tilt=Math.sin(t*0.0007)*0.2+dpert*Math.sin(t*0.02)*0.4;
+ const m=[thr+tilt,thr-tilt,thr+tilt*0.5,thr-tilt*0.5];
+ g.save();g.translate(dx_,dy_);g.rotate(tilt);
+ g.strokeStyle='#9fd8b8';g.lineWidth=2;g.beginPath();g.moveTo(-26,-8);g.lineTo(26,8);g.moveTo(-26,8);g.lineTo(26,-8);g.stroke();
+ g.fillStyle='#12241c';g.strokeStyle='#3ddc84';g.beginPath();g.arc(0,0,8,0,Math.PI*2);g.fill();g.stroke();
+ const pos=[[-26,-8],[26,-8],[-26,8],[26,8]];
+ for(let i=0;i<4;i++){g.save();g.translate(pos[i][0],pos[i][1]);g.rotate(t*0.02*(0.5+m[i]));
+  g.strokeStyle='#5bc0be';g.beginPath();g.moveTo(-7,0);g.lineTo(7,0);g.stroke();g.restore();}
+ g.restore();
+ g.fillStyle='#9fd8b8';g.font='11px monospace';
+ g.fillText('throttle='+Math.round(thr*100)+'%  motores='+m.map(x=>Math.round(x*100)),10,20);}
+function draw4(){const N=+document.getElementById('NN').value;
+ const q=baseD==3?div3u(N):div7u(N),real=Math.floor(N/baseD);
+ g.fillStyle='#ffd54f';g.font='16px monospace';
+ g.fillText('N='+N+'   N÷'+baseD+' = '+q+'   (real '+real+')  '+(q==real?'✅':'❌'),20,60);
+ g.font='11px monospace';g.fillStyle='#9fd8b8';
+ const p=baseD==3?2:3;let y=100;
+ g.fillText('série de shifts (1/'+baseD+' = dízima binária):',20,y);y+=18;
+ for(let k=p;k<=p*5;k+=p){const v=N>>k;g.fillText('N>>'+k+' = '+v,20,y);
+  g.fillStyle='#1e3a2c';g.fillRect(150,y-10,Math.min(200,v),10);g.fillStyle='#3ddc84';g.fillRect(150,y-10,Math.min(200,v),3);g.fillStyle='#9fd8b8';y+=16;}
+ g.fillText(baseD==3?'correção (s4*11)>>5':'correção (s8*147)>>10',20,y+6);
+ g.fillText('usado no robô: ω=(w1+w2+w3)/3 e na mistura do drone',20,y+24);}
+// ---------- loop ----------
+function loop(t){g.clearRect(0,0,W,H);
+ g.strokeStyle='#12241c';for(let i=0;i<W;i+=30){g.beginPath();g.moveTo(i,0);g.lineTo(i,H);g.stroke();}
+ for(let i=0;i<H;i+=30){g.beginPath();g.moveTo(0,i);g.lineTo(W,i);g.stroke();}
+ [draw0,draw1,draw2,draw3,draw4][stage](t);
+ requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+</script></body></html>

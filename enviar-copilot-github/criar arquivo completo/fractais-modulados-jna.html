@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fractais Modulados J.N.A - Versão Interativa</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: linear-gradient(135deg, #0a0f0d 0%, #1a2520 100%);
+      color: #e8f0ea;
+      font-family: 'Courier New', monospace;
+      min-height: 100vh;
+      padding: 10px;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    h1 {
+      text-align: center;
+      color: #ffd54f;
+      font-size: 20px;
+      margin-bottom: 10px;
+      text-shadow: 0 0 10px rgba(255, 213, 79, 0.3);
+    }
+    .controls {
+      background: rgba(13, 26, 20, 0.9);
+      border: 1px solid #1e3a2c;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 15px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      align-items: center;
+      justify-content: center;
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .control-group label {
+      font-size: 11px;
+      color: #5bc0be;
+    }
+    select, input[type="range"], button {
+      background: #060d09;
+      border: 1px solid #1e3a2c;
+      color: #e8f0ea;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-family: monospace;
+      font-size: 12px;
+    }
+    button {
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    button:hover {
+      background: #1e3a2c;
+      border-color: #3ddc84;
+    }
+    button.active {
+      background: #3ddc84;
+      color: #0a0f0d;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+    .card {
+      background: rgba(13, 26, 20, 0.95);
+      border: 1px solid #1e3a2c;
+      border-radius: 10px;
+      padding: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    }
+    .card h2 {
+      font-size: 14px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #1e3a2c;
+    }
+    .c-std { color: #5bc0be; }
+    .c-jna { color: #3ddc84; }
+    canvas {
+      background: #060d09;
+      border: 1px solid #12241c;
+      border-radius: 6px;
+      width: 100%;
+      height: 500px;
+      cursor: grab;
+    }
+    canvas:active { cursor: grabbing; }
+    .hud {
+      margin-top: 10px;
+      padding: 10px;
+      background: rgba(6, 13, 9, 0.8);
+      border: 1px solid #12241c;
+      border-radius: 6px;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+    .val { color: #ffd54f; font-weight: bold; }
+    .info {
+      background: rgba(13, 26, 20, 0.95);
+      border: 1px solid #1e3a2c;
+      border-radius: 10px;
+      padding: 15px;
+      margin-top: 15px;
+    }
+    .info h3 {
+      color: #ffd54f;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+    .info p {
+      font-size: 12px;
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+    .math {
+      background: rgba(6, 13, 9, 0.8);
+      padding: 8px;
+      border-radius: 5px;
+      border-left: 3px solid #3ddc84;
+      margin: 5px 0;
+      font-size: 11px;
+    }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🌌 Fractais Modulados pela Família J.N.A</h1>
+
+    <div class="controls">
+      <div class="control-group">
+        <label>Modo:</label>
+        <select id="modeSelect">
+          <option value="flower">Flor Cósmica</option>
+          <option value="heart">Coração 3D</option>
+          <option value="galaxy">Galáxia Espiral</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label>Zoom: <span id="zoomVal">1.0</span>x</label>
+        <input type="range" id="zoomSlider" min="0.5" max="3" step="0.1" value="1">
+      </div>
+
+      <div class="control-group">
+        <label>Rotação: <span id="rotVal">1.0</span>x</label>
+        <input type="range" id="rotSlider" min="0" max="3" step="0.1" value="1">
+      </div>
+
+      <div class="control-group">
+        <label>Intensidade JNA:</label>
+        <input type="range" id="intensitySlider" min="0" max="1" step="0.1" value="0.5">
+      </div>
+
+      <div class="control-group">
+        <button id="pauseBtn">⏸ Pausar</button>
+      </div>
+
+      <div class="control-group">
+        <button id="resetBtn">↺ Reset</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2 class="c-std">📐 Geometria Tradicional</h2>
+        <canvas id="cvStd"></canvas>
+        <div id="hudStd" class="hud">Inicializando...</div>
+      </div>
+
+      <div class="card">
+        <h2 class="c-jna">✨ Geometria Modulada J.N.A</h2>
+        <canvas id="cvJna"></canvas>
+        <div id="hudJna" class="hud">Inicializando...</div>
+      </div>
+    </div>
+
+    <div class="info">
+      <h3>🧮 Como Funciona a Modulação J.N.A</h3>
+      <p><strong>s4(n)</strong> - Soma dos dígitos em base 4:</p>
+      <div class="math">
+        Para n=10 (decimal) = 22₄ → s4(10) = 2+2 = 4<br>
+        Cria padrões suaves e pseudo-aleatórios perfeitos para modulação orgânica
+      </div>
+
+      <p><strong>div3(N)</strong> - Divisão por 3 sem usar / ou %:</p>
+      <div class="math">
+        Usa a propriedade 4≡1 (mod 3): soma de dígitos em base 4 preserva resto<br>
+        Implementação: multiplica por 11 e desloca 5 bits (truque da Tríade Binária)
+      </div>
+
+      <p><strong>Aplicação:</strong> Essas funções modulam ângulos, raios e cores de forma determinística mas não-linear, criando texturas orgânicas que geometria tradicional não consegue reproduzir.</p>
+    </div>
+  </div>
+
+  <script>
+    "use strict";
+
+    // === NÚCLEO MATEMÁTICO J.N.A ===
+    function s4(n) {
+      n = Math.abs(Math.floor(n));
+      let s = 0;
+      while (n) { s += n & 3; n >>= 2; }
+      return s;
+    }
+
+    function div3(N) {
+      N = Math.floor(N);
+      const gg = N < 0;
+      let n = Math.abs(N), s = 0, k = 2;
+      while (n >> k) { s += n >> k; k += 2; }
+      const r = s + ((s4(n) * 11) >> 5);
+      return gg ? -r : r;
+    }
+
+    // === ESTADO GLOBAL ===
+    const state = {
+      mode: 'flower',
+      zoom: 1.0,
+      rotSpeed: 1.0,
+      intensity: 0.5,
+      paused: false,
+      time: 0,
+      rotX: 0,
+      rotY: 0,
+      dragging: false,
+      lastX: 0,
+      lastY: 0
+    };
+
+    // === CONTROLES ===
+    document.getElementById('modeSelect').addEventListener('change', e => {
+      state.mode = e.target.value;
+      state.time = 0;
+      state.rotX = 0;
+      state.rotY = 0;
+    });
+
+    document.getElementById('zoomSlider').addEventListener('input', e => {
+      state.zoom = parseFloat(e.target.value);
+      document.getElementById('zoomVal').textContent = state.zoom.toFixed(1);
+    });
+
+    document.getElementById('rotSlider').addEventListener('input', e => {
+      state.rotSpeed = parseFloat(e.target.value);
+      document.getElementById('rotVal').textContent = state.rotSpeed.toFixed(1);
+    });
+
+    document.getElementById('intensitySlider').addEventListener('input', e => {
+      state.intensity = parseFloat(e.target.value);
+    });
+
+    document.getElementById('pauseBtn').addEventListener('click', e => {
+      state.paused = !state.paused;
+      e.target.textContent = state.paused ? '▶ Continuar' : '⏸ Pausar';
+      e.target.classList.toggle('active', state.paused);
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      state.time = 0;
+      state.rotX = 0;
+      state.rotY = 0;
+      state.zoom = 1.0;
+      document.getElementById('zoomSlider').value = 1;
+      document.getElementById('zoomVal').textContent = '1.0';
+    });
+
+    // === CANVAS SETUP ===
+    const cvStd = document.getElementById('cvStd');
+    const cvJna = document.getElementById('cvJna');
+    const gStd = cvStd.getContext('2d');
+    const gJna = cvJna.getContext('2d');
+
+    function resizeCanvases() {
+      const rect = cvStd.getBoundingClientRect();
+      if (rect.width > 0) {
+        cvStd.width = rect.width;
+        cvStd.height = rect.height;
+        cvJna.width = rect.width;
+        cvJna.height = rect.height;
+      }
+    }
+    window.addEventListener('resize', resizeCanvases);
+    resizeCanvases();
+
+    // === MOUSE/TOUCH CONTROLS ===
+    [cvStd, cvJna].forEach(canvas => {
+      canvas.addEventListener('mousedown', e => {
+        state.dragging = true;
+        state.lastX = e.clientX;
+        state.lastY = e.clientY;
+      });
+      canvas.addEventListener('mousemove', e => {
+        if (state.dragging) {
+          state.rotY += (e.clientX - state.lastX) * 0.01;
+          state.rotX += (e.clientY - state.lastY) * 0.01;
+          state.lastX = e.clientX;
+          state.lastY = e.clientY;
+        }
+      });
+      canvas.addEventListener('mouseup', () => state.dragging = false);
+      canvas.addEventListener('mouseleave', () => state.dragging = false);
+    });
+
+    // === PROJEÇÃO 3D ===
+    function project3D(x, y, z, rotX, rotY, cx, cy, zoom) {
+      const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+      const x1 = x * cosY + z * sinY;
+      const z1 = -x * sinY + z * cosY;
+
+      const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+      const y2 = y * cosX - z1 * sinX;
+      const z2 = y * sinX + z1 * cosX;
+
+      const fLen = 400 * zoom;
+      const scale = fLen / Math.max(50, fLen + z2 + 200);
+
+      return {
+        px: cx + x1 * scale,
+        py: cy + y2 * scale,
+        scale: scale,
+        z: z2
+      };
+    }
+
+    // === MODO: FLOR CÓSMICA ===
+    function renderFlower(g, cv, useJna, time) {
+      const cx = cv.width / 2;
+      const cy = cv.height / 2;
+      g.fillStyle = '#060d09';
+      g.fillRect(0, 0, cv.width, cv.height);
+
+      let count = 0;
+      const numStars = useJna ? 200 : 150;
+      for (let i = 0; i < numStars; i++) {
+        const mod = useJna ? s4(i) * state.intensity : 0;
+        const r = (i * 1.5) + mod;
+        const a = i * 0.4 + (useJna ? s4(i) * 0.03 * state.intensity : 0);
+        const x = cx + Math.cos(a) * r;
+        const y = cy + Math.sin(a) * r;
+        const colors = ['#ffffff', '#ffd54f', '#3ddc84', '#74b9ff'];
+        g.fillStyle = useJna ? colors[s4(i) % 4] : '#ffffff';
+        g.fillRect(x, y, useJna ? 1 + (s4(i) % 2) : 1, useJna ? 1 + (s4(i) % 2) : 1);
+      }
+
+      const numSeeds = useJna ? 400 : 300;
+      const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+      for (let i = 0; i < numSeeds; i++) {
+        const phi = i * goldenAngle + (useJna ? div3(i) * 0.005 * state.intensity : 0);
+        const radius = 8 * Math.sqrt(i) + (useJna ? s4(i) % 2 * state.intensity : 0);
+        const x = cx + Math.cos(phi) * radius;
+        const y = cy + Math.sin(phi) * radius;
+        const colors = ['#ffd54f', '#e84393', '#3ddc84', '#5bc0be'];
+        g.fillStyle = useJna ? colors[s4(i) % 4] : (i < 100 ? '#ffd54f' : '#e84393');
+        g.beginPath();
+        g.arc(x, y, useJna ? 1.5 + s4(i) * 0.3 * state.intensity : 1.5, 0, Math.PI * 2);
+        g.fill();
+        count++;
+      }
+
+      const numPetals = useJna ? 20 : 16;
+      for (let layer = 1; layer <= 3; layer++) {
+        for (let i = 0; i < numPetals; i++) {
+          const angle = (i * Math.PI * 2 / numPetals) + (layer * 0.2) + time * 0.1;
+          g.save();
+          g.translate(cx, cy);
+          g.rotate(angle);
+          const len = layer * 40 * state.zoom;
+          const wid = layer * 15;
+          const curve = useJna ? wid + div3(i) * state.intensity : wid;
+          g.strokeStyle = useJna ? `rgba(232, 67, 147, ${0.4 + s4(i) * 0.05})` : 'rgba(232, 67, 147, 0.5)';
+          g.lineWidth = 1.5;
+          g.beginPath();
+          g.moveTo(0, 0);
+          g.quadraticCurveTo(curve, -len * 0.5, 0, -len);
+          g.quadraticCurveTo(-curve, -len * 0.5, 0, 0);
+          g.stroke();
+          g.restore();
+          count++;
+        }
+      }
+      return count;
+    }
+
+    // === MODO: CORAÇÃO 3D ===
+    function renderHeart(g, cv, useJna, time) {
+      const cx = cv.width / 2;
+      const cy = cv.height / 2;
+      g.fillStyle = '#060d09';
+      g.fillRect(0, 0, cv.width, cv.height);
+
+      const pulse = 1.0 + Math.sin(time * 5) * 0.1;
+      const rotY = state.rotY + time * 0.5 * state.rotSpeed;
+      const rotX = state.rotX;
+
+      let count = 0;
+      const steps = 18;
+      for (let i = 0; i <= steps; i++) {
+        for (let j = 0; j < steps; j++) {
+          const u = (i * Math.PI) / steps;
+          const v = (j * 2 * Math.PI) / steps;
+
+          let x = 16 * Math.pow(Math.sin(u), 3) * Math.cos(v);
+          let y = -(13 * Math.cos(u) - 5 * Math.cos(2*u) - 2 * Math.cos(3*u) - Math.cos(4*u));
+          let z = 16 * Math.pow(Math.sin(u), 3) * Math.sin(v);
+
+          if (useJna) {
+            const mod = (div3(i * 7 + j) * 0.2 + s4(j) * 0.1) * state.intensity;
+            x *= pulse + mod * 0.05;
+            y *= pulse + mod * 0.05;
+            z *= pulse + mod * 0.05;
+          } else {
+            x *= pulse; y *= pulse; z *= pulse;
+          }
+
+          const p = project3D(x * 4.5, y * 4.5 - 15, z * 4.5, rotX, rotY, cx, cy, state.zoom);
+          const colors = ['#ff4757', '#ff6b81', '#ff85a0', '#ffa3b5'];
+          g.fillStyle = useJna ? colors[s4(i + j) % 4] : colors[0];
+          g.fillRect(p.px, p.py, 2 * p.scale, 2 * p.scale);
+          count++;
+        }
+      }
+      return count;
+    }
+
+    // === MODO: GALÁXIA ESPIRAL ===
+    function renderGalaxy(g, cv, useJna, time) {
+      const cx = cv.width / 2;
+      const cy = cv.height / 2;
+      g.fillStyle = '#060d09';
+      g.fillRect(0, 0, cv.width, cv.height);
+
+      const rotX = state.rotX + 0.6;
+      const rotY = state.rotY + time * 0.25 * state.rotSpeed;
+
+      let count = 0;
+      const numStars = 500;
+      const numArms = 4;
+
+      for (let i = 0; i < numStars; i++) {
+        const arm = i % numArms;
+        const dist = Math.pow(i / numStars, 0.75);
+        const radius = 15 + dist * 140;
+        const baseAngle = arm * (Math.PI * 2 / numArms);
+        
+        // CORREÇÃO: Uso de 'let' para permitir a modulação sem travar o script
+        let spiralAngle = baseAngle + 2.2 * Math.log(radius / 12);
+
+        if (useJna) {
+          spiralAngle += div3(i) * 0.015 * state.intensity;
+        }
+
+        const angle = spiralAngle + time * 0.08 * state.rotSpeed;
+        const x = Math.cos(angle) * radius;
+        const y = useJna ? (div3(i * 3) * 0.8 * state.intensity) : 0;
+        const z = Math.sin(angle) * radius;
+
+        const p = project3D(x, y, z, rotX, rotY, cx, cy, state.zoom);
+        const colors = ['#ffffff', '#74b9ff', '#3ddc84', '#ffd54f', '#ff7675'];
+        g.fillStyle = useJna ? colors[s4(i) % 5] : (i < 150 ? '#ffffff' : '#74b9ff');
+        const size = useJna ? (1 + (s4(i) % 2) * state.intensity) * p.scale : p.scale;
+        g.fillRect(p.px, p.py, Math.max(1, size), Math.max(1, size));
+        count++;
+      }
+      return count;
+    }
+
+    // === LOOP PRINCIPAL ===
+    let lastTime = performance.now();
+
+    function animate() {
+      const now = performance.now();
+      const dt = (now - lastTime) / 1000;
+      lastTime = now;
+
+      if (!state.paused) {
+        state.time += dt;
+      }
+
+      if (cvStd.width === 0) resizeCanvases();
+
+      const t0 = performance.now();
+      const countStd = state.mode === 'flower' ? renderFlower(gStd, cvStd, false, state.time) :
+                       state.mode === 'heart' ? renderHeart(gStd, cvStd, false, state.time) :
+                       renderGalaxy(gStd, cvStd, false, state.time);
+      const timeStd = (performance.now() - t0).toFixed(2);
+
+      const t1 = performance.now();
+      const countJna = state.mode === 'flower' ? renderFlower(gJna, cvJna, true, state.time) :
+                       state.mode === 'heart' ? renderHeart(gJna, cvJna, true, state.time) :
+                       renderGalaxy(gJna, cvJna, true, state.time);
+      const timeJna = (performance.now() - t1).toFixed(2);
+
+      document.getElementById('hudStd').innerHTML =
+        `Elementos: <span class="val">${countStd}</span> | Tempo: <span class="val">${timeStd}ms</span>`;
+
+      document.getElementById('hudJna').innerHTML =
+        `Elementos: <span class="val">${countJna}</span> | Modulação: <span class="val">s4+div3 (${(state.intensity*100).toFixed(0)}%)</span>`;
+
+      requestAnimationFrame(animate);
+    }
+
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>

@@ -1,0 +1,3684 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+Sistema J.N.A
+Livro Interativo
+</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+
+background:#111;
+color:#eee;
+
+display:flex;
+
+}
+
+aside{
+
+width:300px;
+height:100vh;
+
+overflow:auto;
+
+background:#1b1b1b;
+
+padding:20px;
+
+position:fixed;
+
+}
+
+main{
+
+margin-left:300px;
+
+padding:40px;
+
+max-width:1200px;
+
+}
+
+h1{
+
+color:#66ccff;
+
+margin-bottom:20px;
+
+}
+
+h2{
+
+margin-top:40px;
+
+color:#00ffaa;
+
+}
+
+h3{
+
+margin-top:20px;
+
+color:orange;
+
+}
+
+p{
+
+margin-top:15px;
+
+line-height:1.8;
+
+}
+
+code{
+
+background:#222;
+
+padding:3px;
+
+}
+
+pre{
+
+background:#222;
+
+padding:15px;
+
+overflow:auto;
+
+border-radius:8px;
+
+margin-top:15px;
+
+}
+
+a{
+
+color:#66ccff;
+
+text-decoration:none;
+
+}
+
+a:hover{
+
+text-decoration:underline;
+
+}
+
+.caixa{
+
+background:#1f1f1f;
+
+padding:20px;
+
+margin-top:20px;
+
+border-left:6px solid #00ffaa;
+
+border-radius:8px;
+
+}
+
+.crianca{
+
+border-color:#00dd55;
+
+}
+
+.estudante{
+
+border-color:#ffaa00;
+
+}
+
+.engenheiro{
+
+border-color:#ff4444;
+
+}
+
+svg{
+
+width:100%;
+
+height:auto;
+
+margin-top:20px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<aside>
+
+<h2>Índice</h2>
+
+<br>
+
+<a href="#cap0">Prefácio</a><br><br>
+
+<a href="#cap1">Capítulo 1</a><br>
+<a href="#cap2">Capítulo 2</a><br>
+<a href="#cap3">Capítulo 3</a><br>
+<a href="#cap4">Capítulo 4</a><br>
+<a href="#cap5">Capítulo 5</a><br>
+<a href="#cap6">Capítulo 6</a><br>
+<a href="#cap7">Capítulo 7</a><br>
+<a href="#cap8">Capítulo 8</a><br>
+<a href="#cap9">Capítulo 9</a><br>
+<a href="#cap10">Capítulo 10</a><br>
+<a href="#cap11">Capítulo 11</a><br>
+<a href="#cap12">Capítulo 12</a><br>
+<a href="#cap13">Capítulo 13</a><br>
+<a href="#cap14">Capítulo 14</a><br>
+<a href="#cap15">Capítulo 15</a><br>
+
+</aside>
+
+<main>
+
+<section id="cap0">
+
+<h1>
+
+Sistema J.N.A
+
+</h1>
+
+<p>
+
+Livro didático sobre firmware, eletrônica,
+DSP, robótica, matemática e otimizações
+embarcadas.
+
+</p>
+
+<div class="caixa crianca">
+
+<h3>Para crianças</h3>
+
+<p>
+
+Imagine que um computador é um cérebro muito pequeno.
+
+Ele entende apenas dois números:
+
+0 e 1.
+
+Todo o restante nasce da combinação desses dois símbolos.
+
+</p>
+
+</div>
+
+<div class="caixa estudante">
+
+<h3>Para estudantes</h3>
+
+<p>
+
+Este livro começa do nível zero e chega até técnicas
+utilizadas em firmware profissional.
+
+Cada conceito será construído sobre o anterior.
+
+</p>
+
+</div>
+
+<div class="caixa engenheiro">
+
+<h3>Para engenheiros</h3>
+
+<p>
+
+Todos os capítulos conterão:
+
+fórmulas,
+
+implementações,
+
+análise de custo,
+
+medições,
+
+comparações,
+
+limitações,
+
+e referências para reprodução experimental.
+
+</p>
+
+</div>
+
+</section>
+
+<section id="cap1">
+
+<h2>
+
+Capítulo 1
+
+O Universo dos Bits
+
+</h2>
+
+<p>
+
+Tudo começa com dois estados.
+
+</p>
+
+<svg viewBox="0 0 700 120">
+
+<circle cx="120" cy="60" r="30"
+fill="#0099ff"/>
+
+<text x="112"
+y="68"
+fill="white"
+font-size="28">0</text>
+
+<line
+x1="150"
+y1="60"
+x2="550"
+y2="60"
+stroke="white"
+stroke-width="3"/>
+
+<circle
+cx="580"
+cy="60"
+r="30"
+fill="#ff4444"/>
+
+<text
+x="572"
+y="68"
+fill="white"
+font-size="28">
+
+1
+
+</text>
+
+</svg>
+
+<div class="caixa crianca">
+
+<p>
+
+Uma lâmpada apagada representa 0.
+
+Uma lâmpada acesa representa 1.
+
+</p>
+
+</div>
+
+<div class="caixa estudante">
+
+<p>
+
+Bits formam bytes.
+
+Bytes formam palavras.
+
+Palavras representam números.
+
+</p>
+
+</div>
+
+<div class="caixa engenheiro">
+
+<pre>
+
+1 bit
+
+↓
+
+8 bits = byte
+
+↓
+
+16 bits
+
+↓
+
+32 bits
+
+↓
+
+64 bits
+
+↓
+
+registradores
+
+↓
+
+ULA
+
+↓
+
+FPU
+
+↓
+
+software
+
+</pre>
+
+</div>
+
+</section>
+
+<!-- ====================================================== -->
+<!-- CAPÍTULO 2 -->
+<!-- ====================================================== -->
+
+<section id="cap2">
+
+<h2>
+
+Capítulo 2
+
+Álgebra Booleana
+
+</h2>
+
+<p>
+
+Antes de existirem computadores existia a lógica.
+
+George Boole percebeu que qualquer raciocínio pode ser
+representado usando apenas dois estados:
+
+Verdadeiro e Falso.
+
+Nos computadores esses estados são representados por
+
+0 e 1.
+
+</p>
+
+<div class="caixa crianca">
+
+<h3>Para crianças</h3>
+
+<p>
+
+Imagine dois interruptores.
+
+Se os dois estiverem ligados...
+
+a lâmpada acende.
+
+Isso é uma operação lógica.
+
+</p>
+
+</div>
+
+<div class="caixa estudante">
+
+<h3>Portas Lógicas</h3>
+
+<table border="1" cellpadding="8">
+
+<tr>
+
+<th>A</th>
+
+<th>B</th>
+
+<th>AND</th>
+
+<th>OR</th>
+
+<th>XOR</th>
+
+</tr>
+
+<tr>
+
+<td>0</td>
+
+<td>0</td>
+
+<td>0</td>
+
+<td>0</td>
+
+<td>0</td>
+
+</tr>
+
+<tr>
+
+<td>0</td>
+
+<td>1</td>
+
+<td>0</td>
+
+<td>1</td>
+
+<td>1</td>
+
+</tr>
+
+<tr>
+
+<td>1</td>
+
+<td>0</td>
+
+<td>0</td>
+
+<td>1</td>
+
+<td>1</td>
+
+</tr>
+
+<tr>
+
+<td>1</td>
+
+<td>1</td>
+
+<td>1</td>
+
+<td>1</td>
+
+<td>0</td>
+
+</tr>
+
+</table>
+
+</div>
+
+<div class="caixa engenheiro">
+
+<h3>Implementação em C</h3>
+
+<pre>
+
+uint8_t a=1;
+
+uint8_t b=0;
+
+a & b;
+
+a | b;
+
+a ^ b;
+
+~a;
+
+</pre>
+
+</div>
+
+</section>
+
+
+
+<!-- ====================================================== -->
+<!-- CAPÍTULO 3 -->
+<!-- ====================================================== -->
+
+<section id="cap3">
+
+<h2>
+
+Sistema Binário
+
+</h2>
+
+<p>
+
+O computador não entende decimal.
+
+Ele trabalha naturalmente em base dois.
+
+</p>
+
+<div class="caixa crianca">
+
+<p>
+
+Imagine que você só pode contar usando
+
+0
+
+e
+
+1.
+
+</p>
+
+</div>
+
+<div class="caixa estudante">
+
+<p>
+
+Decimal
+
+</p>
+
+<pre>
+
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+
+</pre>
+
+<p>
+
+Binário
+
+</p>
+
+<pre>
+
+0
+1
+10
+11
+100
+101
+110
+111
+1000
+1001
+1010
+
+</pre>
+
+</div>
+
+<div class="caixa engenheiro">
+
+<h3>Pesos Binários</h3>
+
+<pre>
+
+bit7 bit6 bit5 bit4 bit3 bit2 bit1 bit0
+
+128 64 32 16 8 4 2 1
+
+</pre>
+
+<p>
+
+Exemplo
+
+</p>
+
+<pre>
+
+11001010
+
+=
+
+128
+
++
+
+64
+
++
+
+8
+
++
+
+2
+
+=
+
+202
+
+</pre>
+
+</div>
+
+</section>
+
+
+
+<!-- ====================================================== -->
+<!-- CAPÍTULO 4 -->
+<!-- ====================================================== -->
+
+<section id="cap4">
+
+<h2>
+
+Complemento de Dois
+
+</h2>
+
+<p>
+
+Como representar números negativos?
+
+</p>
+
+<div class="caixa crianca">
+
+<p>
+
+Imagine uma régua.
+
+O zero fica no meio.
+
+À direita ficam os positivos.
+
+À esquerda ficam os negativos.
+
+</p>
+
+</div>
+
+<div class="caixa estudante">
+
+<pre>
+
++5
+
+00000101
+
+----------------
+
+Inverte
+
+11111010
+
++
+
+1
+
+11111011
+
+=
+
+-5
+
+</pre>
+
+</div>
+
+<div class="caixa engenheiro">
+
+<h3>Faixa de um inteiro</h3>
+
+<pre>
+
+int8
+
+-128
+
+...
+
+127
+
+int16
+
+-32768
+
+...
+
+32767
+
+int32
+
+-2147483648
+
+...
+
+2147483647
+
+</pre>
+
+</div>
+
+</section>
+
+
+
+<!-- ====================================================== -->
+<!-- CAPÍTULO 5 -->
+<!-- ====================================================== -->
+
+<section id="cap5">
+
+<h2>
+
+Operações Bitwise
+
+</h2>
+
+<p>
+
+Manipular bits diretamente é uma das técnicas mais
+importantes da programação embarcada.
+
+</p>
+
+<div class="caixa crianca">
+
+<p>
+
+Cada bit é como um interruptor.
+
+Você pode ligar ou desligar cada um separadamente.
+
+</p>
+
+</div>
+
+<div class="caixa estudante">
+
+<h3>Shift</h3>
+
+<pre>
+
+00100110
+
+<<1
+
+01001100
+
+</pre>
+
+<pre>
+
+00100110
+
+>>1
+
+00010011
+
+</pre>
+
+</div>
+
+<div class="caixa engenheiro">
+
+<h3>Aplicações</h3>
+
+<ul>
+
+<li>Multiplicar por potência de dois</li>
+
+<li>Dividir por potência de dois</li>
+
+<li>Máscaras de registradores</li>
+
+<li>Protocolos SPI</li>
+
+<li>I²C</li>
+
+<li>UART</li>
+
+<li>GPIO</li>
+
+<li>PWM</li>
+
+</ul>
+
+<pre>
+
+PORTB |= (1<<3);
+
+PORTB &= ~(1<<3);
+
+if(PORTB&(1<<3)){}
+
+</pre>
+
+</div>
+
+</section>
+
+
+
+<!-- ====================================================== -->
+<!-- RELAÇÃO ENTRE OS CAPÍTULOS -->
+<!-- ====================================================== -->
+
+<section>
+
+<h2>
+
+Como tudo se conecta
+
+</h2>
+
+<pre>
+
+ÁLGEBRA BOOLEANA
+
+↓
+
+BIT
+
+↓
+
+BYTE
+
+↓
+
+BINÁRIO
+
+↓
+
+SHIFT
+
+↓
+
+BITWISE
+
+↓
+
+REGISTRADORES
+
+↓
+
+ULA
+
+↓
+
+MICROCONTROLADOR
+
+↓
+
+PWM
+
+↓
+
+DSP
+
+↓
+
+ROBÓTICA
+
+↓
+
+SISTEMA J.N.A
+
+</pre>
+
+</section>
+
+<!-- ====================================================== -->
+<!-- CAPÍTULO 6 -->
+<!-- ====================================================== -->
+
+<section id="cap6">
+
+<h2>
+
+Capítulo 6
+
+Registradores
+
+</h2>
+
+<p>
+
+Os registradores são pequenas memórias extremamente rápidas
+existentes dentro do processador.
+
+Toda operação matemática passa por eles.
+
+</p>
+
+<div class="caixa crianca">
+
+<h3>Para crianças</h3>
+
+<p>
+
+Imagine que você está montando um quebra-cabeça.
+
+Você não coloca todas as peças na mochila.
+
+Você segura algumas peças nas mãos.
+
+As mãos são os registradores.
+
+</p>
+
+</div>
+
+<div class="caixa estudante">
+
+<p>
+
+Enquanto a RAM pode armazenar milhares ou milhões de valores,
+
+os registradores armazenam apenas poucos números,
+
+porém em velocidade muito maior.
+
+</p>
+
+<!-- ====================================================== -->
+<!-- CAPÍTULO 12 -->
+<!-- COMPILADORES -->
+<!-- ====================================================== -->
+
+<section id="cap12">
+
+<h2>
+
+Capítulo 12
+
+Compiladores
+
+</h2>
+
+<p>
+
+Até agora vimos como o computador funciona.
+
+Agora veremos como um programa escrito por um ser humano
+vira instruções que o processador realmente executa.
+
+</p>
+
+<div class="caixa crianca">
+
+<h3>Para crianças</h3>
+
+<p>
+
+Imagine que você escreve uma carta em português.
+
+Mas seu amigo só entende japonês.
+
+Você precisa de um tradutor.
+
+O compilador é esse tradutor.
+
+</p>
+
+</div>
+
+<div class="caixa estudante">
+
+<p>
+
+Fluxo completo:
+
+</p>
+
+<pre>
+
+Programa em C
+
+↓
+
+Compilador
+
+↓
+
+Assembly
+
+↓
+
+Código de Máquina
+
+↓
+
+Microcontrolador
+
+</pre>
+
+</div>
+
+<div class="caixa engenheiro">
+
+<pre>
+
+main.c
+
+↓
+
+clang
+
+↓
+
+LLVM IR
+
+↓
+
+Assembly
+
+↓
+
+Linker
+
+↓
+
+Firmware.bin
+
+</pre>
+
+<p>
+
+Nem todo compilador produz o mesmo código.
+
+GCC
+
+Clang
+
+IAR
+
+Keil
+
+podem gerar números diferentes de instruções.
+
+</p>
+
+</div>
+
+</section>
+
+
+
+<!-- ====================================================== -->
+<!-- CAPÍTULO 13 -->
+<!-- OTIMIZAÇÕES -->
+<!-- ====================================================== -->
+
+<section id="cap13">
+
+<h2>
+
+Capítulo 13
+
+Strength Reduction
+
+</h2>
+
+<p>
+
+Uma das técnicas mais importantes de otimização consiste
+em trocar operações caras por operações mais simples.
+
+</p>
+
+<div class="caixa crianca">
+
+<p>
+
+É como subir uma escada.
+
+Você pode subir pulando.
+
+Ou pode subir caminhando.
+
+Os dois chegam ao mesmo lugar.
+
+Mas um gasta menos energia.
+
+</p>
+
+</div>
+
+<div class="caixa estudante">
+
+<pre>
+
+x * 2
+
+↓
+
+x << 1
+
+</pre>
+
+<pre>
+
+x / 4
+
+↓
+
+x >> 2
+
+</pre>
+
+</div>
+
+<div class="caixa engenheiro">
+
+<table border="1" cellpadding="8">
+
+<tr>
+
+<th>Operação</th>
+
+<th>Substituição</th>
+
+</tr>
+
+<tr>
+
+<td>x*2</td>
+
+<td>x<<1</td>
+
+</tr>
+
+<tr>
+
+<td>x*8</td>
+
+<td>x<<3</td>
+
+</tr>
+
+<tr>
+
+<td>x/8</td>
+
+<td>x>>3</td>
+
+</tr>
+
+<tr>
+
+<td>x%8</td>
+
+<td>x&7</td>
+
+</tr>
+
+</table>
+
+</div>
+
+</section>
+
+
+
+<!-- ====================================================== -->
+<!-- CAPÍTULO 14 -->
+<!-- BITWISE -->
+<!-- ====================================================== -->
+
+<section id="cap14">
+
+<h2>
+
+Capítulo 14
+
+Operações Bitwise Avançadas
+
+</h2>
+
+<p>
+
+Bits podem ser usados para muito mais do que ligar LEDs.
+
+</p>
+
+<div class="caixa estudante">
+
+<pre>
+
+AND
+
+OR
+
+XOR
+
+NOT
+
+SHIFT
+
+MASK
+
+ROTATE
+
+</pre>
+
+</div>
+
+<div class="caixa engenheiro">
+
+<pre>
+
+x &= 0x0F
+
+x |= 0x80
+
+x ^= 0x20
+
+</pre>
+
+<pre>
+
+Bit 7
+
+↓
+
+10000000
+
+</pre>
+
+<p>
+
+Protocolos digitais,
+
+registradores,
+
+PWM,
+
+SPI,
+
+I²C,
+
+UART,
+
+CRC,
+
+criptografia,
+
+todos utilizam manipulação de bits.
+
+</p>
+
+</div>
+
+</section>
+
+
+
+<!-- ====================================================== -->
+<!-- CAPÍTULO 15 -->
+<!-- IEEE754 -->
+<!-- ====================================================== -->
+
+<section id="cap15">
+
+<h2>
+
+Capítulo 15
+
+IEEE-754
+
+</h2>
+
+<p>
+
+Os números de ponto flutuante possuem uma organização
+completamente diferente dos inteiros.
+
+</p>
+
+<div class="caixa crianca">
+
+<p>
+
+É como escrever um número científico.
+
+3,14
+
+é parecido com
+
+314 × 10⁻²
+
+</p>
+
+</div>
+
+<div class="caixa estudante">
+
+<pre>
+
+31........23
+
+22........0
+
+S
+
+Expoente
+
+Mantissa
+
+</pre>
+
+</div>
+
+<div class="caixa engenheiro">
+
+<pre>
+
+float
+
+31
+
+30........23
+
+22........0
+
+S
+
+Expoente
+
+Mantissa
+
+</pre>
+
+<p>
+
+Valor
+
+</p>
+
+<pre>
+
+(-1)^S
+
+×
+
+1.M
+
+×
+
+2^(E-127)
+
+</pre>
+
+</div>
+
+</section>
+
+
+
+<!-- ====================================================== -->
+<!-- CAPÍTULO 16 -->
+<!-- BIT CAST -->
+<!-- ====================================================== -->
+
+<section id="cap16">
+
+<h2>
+
+Bit-Cast IEEE754
+
+</h2>
+
+<p>
+
+Em algumas situações podemos construir diretamente os bits
+de um float.
+
+</p>
+
+<div class="caixa estudante">
+
+<pre>
+
+2⁻ⁿ
+
+↓
+
+Expoente
+
+↓
+
+127-n
+
+</pre>
+
+</div>
+
+<div class="caixa engenheiro">
+
+<pre>
+
+uint32_t u;
+
+u=(127-n)<<23;
+
+float f;
+
+memcpy(&f,&u,4);
+
+</pre>
+
+<p>
+
+Esse método evita chamadas para
+
+pow()
+
+e
+
+ldexp()
+
+em muitos casos.
+
+</p>
+
+<p>
+
+Funciona apenas para números normais.
+
+Subnormais exigem outro tratamento.
+
+</p>
+
+</div>
+
+</section>
+
+
+
+<!-- ====================================================== -->
+<!-- CAPÍTULO 17 -->
+<!-- PONTO FIXO -->
+<!-- ====================================================== -->
+
+<section id="cap17">
+
+<h2>
+
+Ponto Fixo
+
+Q15
+
+Q31
+
+</h2>
+
+<p>
+
+Nem todo microcontrolador possui FPU.
+
+Nesses casos usamos números inteiros para representar frações.
+
+</p>
+
+<div class="caixa crianca">
+
+<p>
+
+Imagine medir uma pizza em fatias.
+
+Você não precisa escrever
+
+0,25
+
+Pode dizer
+
+1 fatia de 4.
+
+</p>
+
+</div>
+
+<div class="caixa estudante">
+
+<pre>
+
+Q15
+
+32767
+
+↓
+
+1.0
+
+</pre>
+
+<pre>
+
+16384
+
+↓
+
+0.5
+
+</pre>
+
+</div>
+
+<div class="caixa engenheiro">
+
+<pre>
+
+float
+
+↓
+
+Q15
+
+round(x×32768)
+
+</pre>
+
+<pre>
+
+Q15
+
+↓
+
+float
+
+x/32768
+
+</pre>
+
+</div>
+
+</section>
+
+
+
+<!-- ====================================================== -->
+<!-- CAPÍTULO 18 -->
+<!-- PONTO FLUTUANTE -->
+<!-- ====================================================== -->
+
+<section id="cap18">
+
+<h2>
+
+Quando usar Float?
+
+</h2>
+
+<div class="caixa estudante">
+
+<table border="1">
+
+<tr>
+
+<th>Problema</th>
+
+<th>Inteiro</th>
+
+<th>Float</th>
+
+</tr>
+
+<tr>
+
+<td>LED</td>
+
+<td>✓</td>
+
+<td></td>
+
+</tr>
+
+<tr>
+
+<td>PWM</td>
+
+<td>✓</td>
+
+<td></td>
+
+</tr>
+
+<tr>
+
+<td>Filtro DSP</td>
+
+<td>✓</td>
+
+<td>✓</td>
+
+</tr>
+
+<tr>
+
+<td>Trigonometria</td>
+
+<td></td>
+
+<td>✓</td>
+
+</tr>
+
+<tr>
+
+<td>IA</td>
+
+<td></td>
+
+<td>✓</td>
+
+</tr>
+
+</table>
+
+</div>
+
+<div class="caixa engenheiro">
+
+<p>
+
+Regra geral:
+
+Se existe FPU,
+
+float costuma simplificar o código.
+
+Sem FPU,
+
+ponto fixo frequentemente reduz custo computacional.
+
+A escolha ideal depende do algoritmo, do compilador e do hardware, devendo ser confirmada por medições.
+
+</p>
+
+</div>
+
+</section>
+
+
+
+<!-- ====================================================== -->
+<!-- MAPA -->
+<!-- ====================================================== -->
+
+<section>
+
+<h2>
+
+Mapa Mental
+
+</h2>
+
+<pre>
+
+Bits
+
+↓
+
+Registradores
+
+↓
+
+Compilador
+
+↓
+
+Assembly
+
+↓
+
+Strength Reduction
+
+↓
+
+Bitwise
+
+↓
+
+IEEE754
+
+↓
+
+Bit Cast
+
+↓
+
+Ponto Fixo
+
+↓
+
+Ponto Flutuante
+
+↓
+
+DSP
+
+↓
+
+Firmware
+
+</pre>
+
+</section>
+
+<!-- ====================================================== -->
+<!-- CAPÍTULO 19 -->
+<!-- PWM -->
+<!-- ====================================================== -->
+
+<section id="cap19">
+
+<h2>
+
+Capítulo 19
+
+PWM
+(Pulse Width Modulation)
+
+</h2>
+
+<p>
+
+O microcontrolador normalmente só consegue produzir dois níveis elétricos:
+
+0 V
+
+e
+
+3,3 V (ou 5 V).
+
+Mesmo assim conseguimos controlar motores, LEDs e fontes de alimentação.
+
+O segredo chama-se PWM.
+
+</p>
+
+<div class="caixa crianca">
+
+<h3>Para crianças</h3>
+
+<p>
+
+Imagine uma lanterna.
+
+Você liga e desliga tão rapidamente que seus olhos pensam que ela está com "meio brilho".
+
+Na verdade ela nunca ficou na metade.
+
+Ela apenas ficou ligada metade do tempo.
+
+</p>
+
+</div>
+
+<div class="caixa estudante">
+
+<pre>
+
+████____████____████____
+
+</pre>
+
+<p>
+
+Quanto maior o tempo ligado,
+
+maior será a energia média entregue.
+
+</p>
+
+</div>
+
+<div class="caixa engenheiro">
+
+<p>
+
+Duty Cycle
+
+</p>
+
+<pre>
+
+D = Ton / T
+
+</pre>
+
+<p>
+
+Potência média aproximada
+
+</p>
+
+<pre>
+
+P ≈ D · Pmáx
+
+</pre>
+
+</div>
+
+</section>
+
+
+
+<!-- ====================================================== -->
+<!-- CAPÍTULO 20 -->
+<!-- DUTY -->
+<!-- ====================================================== -->
+
+<section id="cap20">
+
+<h2>
+
+Duty Cycle
+
+</h2>
+
+<p>
+
+Duty Cycle é a fração do período durante a qual o sinal permanece ligado.
+
+</p>
+
+<div class="caixa estudante">
+
+<table border="1">
+
+<tr>
+
+<th>Duty</th>
+
+<th>Ligado</th>
+
+</tr>
+
+<tr>
+
+<td>0%</td>
+
+<td>Nunca</td>
+
+</tr>
+
+<tr>
+
+<td>25%</td>
+
+<td>1/4</td>
+
+</tr>
+
+<tr>
+
+<td>50%</td>
+
+<td>Metade</td>
+
+</tr>
+
+<tr>
+
+<td>75%</td>
+
+<td>3/4</td>
+
+</tr>
+
+<tr>
+
+<td>100%</td>
+
+<td>Sempre</td>
+
+</tr>
+
+</table>
+
+</div>
+
+<div class="caixa engenheiro">
+
+<pre>
+
+Duty = Ton / Período
+
+</pre>
+
+<pre>
+
+Exemplo
+
+Ton = 20 µs
+
+Período = 100 µs
+
+Duty = 20%
+
+</pre>
+
+</div>
+
+</section>
+
+
+
+<!-- ====================================================== -->
+<!-- CAPÍTULO 21 -->
+<!-- FREQUÊNCIA -->
+<!-- ====================================================== -->
+
+<section id="cap21">
+
+<h2>
+
+Período e Frequência
+
+</h2>
+
+<p>
+
+Todo PWM possui um período.
+
+A frequência é apenas o inverso desse período.
+
+</p>
+
+<div class="caixa estudante">
+
+<pre>
+
+f = 1/T
+
+</pre>
+
+</div>
+
+<div class="caixa engenheiro">
+
+<pre>
+
+T = 100 µs
+
+↓
+
+f = 10 kHz
+
+</pre>
+
+<p>
+
+Quanto maior a frequência,
+
+mais rápido o PWM muda de estado.
+
+</p>
+
+</div>
+
+</section>
+
+
+
+<!-- ====================================================== -->
+<!-- CAPÍTULO 22 -->
+<!-- DITHER -->
+<!-- ====================================================== -->
+
+<section id="cap22">
+
+<h2>
+
+Dither
+
+</h2>
+
+<p>
+
+Às vezes o hardware não consegue representar exatamente o valor desejado.
+
+O dither distribui o erro entre vários ciclos para que a média fique mais próxima do valor ideal.
+
+</p>
+
+<div class="caixa crianca">
+
+<p>
+
+Imagine dividir um chocolate entre duas crianças.
+
+Hoje uma ganha um pedacinho maior.
+
+Amanhã a outra ganha.
+
+No fim da semana,
+
+as duas receberam praticamente a mesma quantidade.
+
+</p>
+
+</div>
+
+<div class="caixa estudante">
+
+<pre>
+
+Desejado
+
+50,5 %
+
+Hardware
+
+50 %
+
+↓
+
+Sequência
+
+50
+
+51
+
+50
+
+51
+
+50
+
+51
+
+...
+
+</pre>
+
+</div>
+
+<div class="caixa engenheiro">
+
+<p>
+
+O dither não cria resolução física.
+
+Ele melhora a resolução média observada ao longo do tempo.
+
+</p>
+
+<p>
+
+Ele pode ser:
+
+</p>
+
+<ul>
+
+<li>Determinístico</li>
+
+<li>Pseudoaleatório</li>
+
+<li>Aleatório</li>
+
+</ul>
+
+</div>
+
+</section>
+
+
+
+<!-- ====================================================== -->
+<!-- CAPÍTULO 23 -->
+<!-- JITTER -->
+<!-- ====================================================== -->
+
+<section id="cap23">
+
+<h2>
+
+Jitter
+
+</h2>
+
+<p>
+
+Jitter significa variação temporal.
+
+O instante em que um evento deveria acontecer muda um pouco.
+
+</p>
+
+<div class="caixa crianca">
+
+<p>
+
+Imagine um baterista.
+
+Se ele bater exatamente no ritmo,
+
+a música fica firme.
+
+Se adiantar ou atrasar,
+
+surge jitter.
+
+</p>
+
+</div>
+
+<div class="caixa estudante">
+
+<pre>
+
+Ideal
+
+|----|----|----|
+
+Real
+
+|---|-----|---|
+
+</pre>
+
+</div>
+
+<div class="caixa engenheiro">
+
+<p>
+
+Nem todo jitter é ruim.
+
+Em alguns sistemas ele é introduzido propositalmente para espalhar energia espectral.
+
+</p>
+
+</div>
+
+</section>
+
+
+
+<!-- ====================================================== -->
+<!-- CAPÍTULO 24 -->
+<!-- SPREAD -->
+<!-- ====================================================== -->
+
+<section id="cap24">
+
+<h2>
+
+Spread Spectrum
+
+</h2>
+
+<p>
+
+Quando o PWM possui período fixo,
+
+grande parte da energia fica concentrada em poucas frequências.
+
+Isso pode aumentar interferência eletromagnética.
+
+</p>
+
+<div class="caixa estudante">
+
+<pre>
+
+PWM fixo
+
+↓
+
+Energia concentrada
+
+</pre>
+
+<pre>
+
+PWM variando ligeiramente
+
+↓
+
+Energia espalhada
+
+</pre>
+
+</div>
+
+<div class="caixa engenheiro">
+
+<p>
+
+Spread Spectrum não elimina energia.
+
+Ele redistribui essa energia ao longo do espectro,
+
+reduzindo picos.
+
+</p>
+
+</div>
+
+</section>
+
+
+
+<!-- ====================================================== -->
+<!-- CAPÍTULO 25 -->
+<!-- GOERTZEL -->
+<!-- ====================================================== -->
+
+<section id="cap25">
+
+<h2>
+
+Algoritmo de Goertzel
+
+</h2>
+
+<p>
+
+Às vezes queremos medir apenas uma frequência.
+
+Calcular uma FFT inteira seria desperdício.
+
+</p>
+
+<div class="caixa crianca">
+
+<p>
+
+Imagine procurar apenas uma pessoa numa sala.
+
+Você não precisa entrevistar todas.
+
+</p>
+
+</div>
+
+<div class="caixa estudante">
+
+<p>
+
+Goertzel mede praticamente uma única frequência.
+
+</p>
+
+</div>
+
+<div class="caixa engenheiro">
+
+<pre>
+
+s(n)
+
+=
+
+x(n)
+
++
+
+2 cos(w)
+
+s(n-1)
+
+-
+
+s(n-2)
+
+</pre>
+
+<p>
+
+Excelente para DTMF,
+
+monitoramento,
+
+PWM,
+
+ressonância,
+
+detecção de tons.
+
+</p>
+
+</div>
+
+</section>
+
+
+
+<!-- ====================================================== -->
+<!-- CAPÍTULO 26 -->
+<!-- FFT -->
+<!-- ====================================================== -->
+
+<section id="cap26">
+
+<h2>
+
+FFT
+
+</h2>
+
+<p>
+
+A FFT transforma um sinal do tempo para o domínio da frequência.
+
+</p>
+
+<div class="caixa crianca">
+
+<p>
+
+Uma música parece única.
+
+Mas ela é formada pela soma de muitas notas.
+
+A FFT separa essas notas.
+
+</p>
+
+</div>
+
+<div class="caixa estudante">
+
+<pre>
+
+Tempo
+
+↓
+
+FFT
+
+↓
+
+Frequências
+
+</pre>
+
+</div>
+
+<div class="caixa engenheiro">
+
+<p>
+
+Complexidade
+
+</p>
+
+<pre>
+
+DFT
+
+O(N²)
+
+FFT
+
+O(N log₂N)
+
+</pre>
+
+</div>
+
+</section>
+
+
+
+<!-- ====================================================== -->
+<!-- MAPA -->
+<!-- ====================================================== -->
+
+<section>
+
+<h2>
+
+Como os conceitos dependem uns dos outros
+
+</h2>
+
+<pre>
+
+Clock
+↓
+
+Timers
+↓
+
+PWM
+↓
+
+Duty Cycle
+↓
+
+Energia Média
+↓
+
+Dither
+↓
+
+Jitter
+↓
+
+Spread Spectrum
+↓
+
+Goertzel
+↓
+
+FFT
+↓
+
+DSP
+
+</pre>
+
+<p>
+
+Observe que cada conceito utiliza o anterior.
+
+Sem clock não existe temporizador.
+
+Sem temporizador não existe PWM.
+
+Sem PWM não há duty cycle.
+
+Sem duty cycle não podemos estudar dither.
+
+Sem dither e jitter não entendemos o espalhamento espectral.
+
+Sem espalhamento espectral não conseguimos interpretar corretamente uma FFT ou validar uma técnica usando Goertzel.
+
+</p>
+
+</section>
+
+<!-- ===================================================== -->
+<!-- PARTE 6 -->
+<!-- ===================================================== -->
+
+<section id="capitulo16">
+<h2>Capítulo 16 — O Método Científico do Sistema J.N.A</h2>
+
+<p>
+Um dos maiores objetivos do Sistema J.N.A não é apenas ensinar algoritmos.
+Ele procura ensinar como descobrir algoritmos.
+</p>
+
+<h3>A metodologia</h3>
+
+<ol>
+<li>Observar um problema.</li>
+<li>Criar uma hipótese.</li>
+<li>Implementar.</li>
+<li>Medir.</li>
+<li>Tentar destruir a hipótese.</li>
+<li>Se sobreviver aos testes, procurar o mecanismo.</li>
+<li>Documentar tudo.</li>
+</ol>
+
+<p>
+
+Não basta um algoritmo funcionar.
+
+É preciso saber POR QUE funciona.
+
+</p>
+
+<div class="important">
+
+Hipótese → Medição → Falsificador → Mecanismo
+
+</div>
+
+</section>
+
+
+<section id="capitulo17">
+
+<h2>Capítulo 17 — O que significa "Medir Nunca Supor"</h2>
+
+<p>
+
+Uma das maiores contribuições do Sistema J.N.A é combater um problema comum na engenharia:
+
+</p>
+
+<blockquote>
+
+"Todo mundo acha que sabe."
+
+</blockquote>
+
+<p>
+
+Na prática ninguém sabe até medir.
+
+</p>
+
+<table>
+
+<tr>
+
+<th>Errado</th>
+
+<th>Correto</th>
+
+</tr>
+
+<tr>
+
+<td>Acho que ficou mais rápido.</td>
+
+<td>Medi em quatro arquiteturas.</td>
+
+</tr>
+
+<tr>
+
+<td>Parece consumir menos.</td>
+
+<td>Medi corrente.</td>
+
+</tr>
+
+<tr>
+
+<td>Talvez tenha menos EMI.</td>
+
+<td>Medi espectro.</td>
+
+</tr>
+
+<tr>
+
+<td>Parece melhor.</td>
+
+<td>Existe gráfico.</td>
+
+</tr>
+
+</table>
+
+</section>
+
+
+
+<section id="capitulo18">
+
+<h2>Capítulo 18 — Descobrir o mecanismo</h2>
+
+<p>
+
+Resultados não bastam.
+
+Sempre devemos perguntar:
+
+</p>
+
+<ul>
+
+<li>Por que aconteceu?</li>
+
+<li>Qual propriedade matemática explica?</li>
+
+<li>Isso vale sempre?</li>
+
+<li>Quais são os limites?</li>
+
+</ul>
+
+<p>
+
+No Sistema J.N.A toda descoberta procura uma explicação estrutural.
+
+</p>
+
+</section>
+
+
+
+<section id="capitulo19">
+
+<h2>Capítulo 19 — Engenharia reproduzível</h2>
+
+<p>
+
+Outro princípio importante é que qualquer pessoa deve conseguir repetir um experimento.
+
+</p>
+
+<p>
+
+Por isso os documentos incluem:
+
+</p>
+
+<ul>
+
+<li>código;</li>
+
+<li>compilador;</li>
+
+<li>flags;</li>
+
+<li>hardware;</li>
+
+<li>versão;</li>
+
+<li>metodologia.</li>
+
+</ul>
+
+<p>
+
+Se outro pesquisador não consegue reproduzir o resultado,
+
+o resultado ainda não está completo.
+
+</p>
+
+</section>
+
+
+
+<section id="capitulo20">
+
+<h2>Capítulo 20 — Integração completa dos conceitos</h2>
+
+<p>
+
+Agora podemos ligar tudo o que foi estudado.
+
+</p>
+
+<pre>
+
+Matemática
+
+↓
+
+Álgebra
+
+↓
+
+Bits
+
+↓
+
+ULA
+
+↓
+
+Operações Inteiras
+
+↓
+
+Strength Reduction
+
+↓
+
+Ponto Fixo
+
+↓
+
+IEEE754
+
+↓
+
+FPU
+
+↓
+
+DSP
+
+↓
+
+Filtros
+
+↓
+
+PWM
+
+↓
+
+Dither
+
+↓
+
+Jitter
+
+↓
+
+Spread Spectrum
+
+↓
+
+Controle
+
+↓
+
+Robótica
+
+↓
+
+Sistema Embarcado
+
+↓
+
+Produto
+
+↓
+
+Ciência
+
+</pre>
+
+<p>
+
+Nada aparece sozinho.
+
+Cada conceito depende dos anteriores.
+
+</p>
+
+</section>
+
+
+
+<section id="capitulo21">
+
+<h2>Capítulo 21 — O legado</h2>
+
+<p>
+
+Imagine uma criança lendo este material hoje.
+
+</p>
+
+<p>
+
+Ela talvez não compreenda tudo.
+
+</p>
+
+<p>
+
+Mas daqui a quinze anos,
+
+quando estiver projetando um satélite,
+
+um robô cirúrgico,
+
+um marcapasso,
+
+ou um carro autônomo,
+
+ela poderá lembrar:
+
+</p>
+
+<blockquote>
+
+"A engenharia começa quando decidimos medir em vez de imaginar."
+
+</blockquote>
+
+<p>
+
+Esse é o espírito do Sistema J.N.A.
+
+</p>
+
+</section>
+
+
+
+<section id="bibliografia">
+
+<h2>Bibliografia sugerida</h2>
+
+<ul>
+
+<li>Digital Signal Processing — Oppenheim</li>
+
+<li>Understanding Digital Signal Processing — Lyons</li>
+
+<li>The Scientist and Engineer's Guide to DSP — Steven Smith</li>
+
+<li>Hacker's Delight — Henry Warren</li>
+
+<li>Computer Systems — Bryant & O'Hallaron</li>
+
+<li>ARM Cortex-M Architecture Reference</li>
+
+<li>AVR Instruction Set Manual</li>
+
+<li>IEEE 754 Floating Point Standard</li>
+
+<li>Microchip Application Notes</li>
+
+<li>Texas Instruments DSP Application Reports</li>
+
+</ul>
+
+</section>
+
+
+
+<footer>
+
+<h2>Fim do Curso</h2>
+
+<p>
+
+Se você chegou até aqui,
+
+parabéns.
+
+</p>
+
+<p>
+
+Você percorreu uma jornada que começou com um único bit
+
+e terminou na construção de sistemas embarcados completos,
+
+robótica,
+
+DSP,
+
+firmware,
+
+matemática,
+
+ciência experimental
+
+e metodologia de pesquisa.
+
+</p>
+
+<p>
+
+Mais importante do que decorar algoritmos,
+
+é aprender a pensar como um engenheiro:
+
+</p>
+
+<h3 style="text-align:center">
+
+MEDIR.<br>
+
+QUESTIONAR.<br>
+
+EXPLICAR.<br>
+
+REPRODUZIR.<br>
+
+COMPARTILHAR.
+
+</h3>
+
+<p style="text-align:center">
+
+<strong>Fim.</strong>
+
+</p>
+
+</footer>
+
+</body>
+
+</html>
+
+
+
+<svg viewBox="0 0 800 180">
+
+<rect x="40" y="50" width="140" height="70"
+fill="#2277aa"/>
+
+<text x="70" y="92"
+fill="white"
+font-size="24">
+
+RAM
+
+</text>
+
+<line x1="180"
+y1="85"
+x2="300"
+y2="85"
+stroke="white"
+stroke-width="4"/>
+
+<rect x="300"
+y="50"
+width="180"
+height="70"
+fill="#00aa55"/>
+
+<text
+x="330"
+y="92"
+fill="white"
+font-size="24">
+
+Registradores
+
+</text>
+
+<line
+x1="480"
+y1="85"
+x2="620"
+y2="85"
+stroke="white"
+stroke-width="4"/>
+
+<rect
+x="620"
+y="50"
+width="140"
+height="70"
+fill="#cc4444"/>
+
+<text
+x="660"
+y="92"
+fill="white"
+font-size="24">
+
+ULA
+
+</text>
+
+</svg>
+
+</div>
+
+<div class="caixa engenheiro">
+
+<pre>
+
+LOAD
+
+RAM
+
+↓
+
+R0
+
+↓
+
+ADD
+
+↓
+
+R1
+
+↓
+
+STORE
+
+↓
+
+RAM
+
+</pre>
+
+</div>
+
+</section>
+
+<!-- ====================================================== -->
+<!-- CAPÍTULO 7 -->
+<!-- ====================================================== -->
+
+<section id="cap7">
+
+<h2>
+
+Capítulo 7
+
+ULA
+
+(Unidade Lógica e Aritmética)
+
+</h2>
+
+<p>
+
+A ULA é a calculadora do processador.
+
+</p>
+
+<div class="caixa crianca">
+
+<p>
+
+Quando você soma
+
+2 + 3
+
+quem faz essa conta
+
+é a ULA.
+
+</p>
+
+</div>
+
+<div class="caixa estudante">
+
+<table border="1" cellpadding="8">
+
+<tr>
+
+<th>Operação</th>
+
+<th>Executada pela ULA</th>
+
+</tr>
+
+<tr>
+
+<td>Soma</td>
+
+<td>✓</td>
+
+</tr>
+
+<tr>
+
+<td>Subtração</td>
+
+<td>✓</td>
+
+</tr>
+
+<tr>
+
+<td>AND</td>
+
+<td>✓</td>
+
+</tr>
+
+<tr>
+
+<td>OR</td>
+
+<td>✓</td>
+
+</tr>
+
+<tr>
+
+<td>XOR</td>
+
+<td>✓</td>
+
+</tr>
+
+<tr>
+
+<td>SHIFT</td>
+
+<td>✓</td>
+
+</tr>
+
+</table>
+
+</div>
+
+<div class="caixa engenheiro">
+
+<pre>
+
+R0 = 10
+
+R1 = 20
+
+ADD
+
+↓
+
+R2 = 30
+
+</pre>
+
+<pre>
+
+R0 = R1 << 3
+
+=
+
+R1 × 8
+
+</pre>
+
+</div>
+
+</section>
+
+<!-- ====================================================== -->
+<!-- CAPÍTULO 8 -->
+<!-- ====================================================== -->
+
+<section id="cap8">
+
+<h2>
+
+Capítulo 8
+
+FPU
+
+(Floating Point Unit)
+
+</h2>
+
+<p>
+
+A FPU é um hardware especializado em cálculos de ponto flutuante.
+
+</p>
+
+<div class="caixa crianca">
+
+<p>
+
+Números inteiros são fáceis.
+
+Mas números como
+
+3,141592...
+
+são mais difíceis.
+
+A FPU ajuda nisso.
+
+</p>
+
+</div>
+
+<div class="caixa estudante">
+
+<table border="1" cellpadding="8">
+
+<tr>
+
+<th>ULA</th>
+
+<th>FPU</th>
+
+</tr>
+
+<tr>
+
+<td>Inteiros</td>
+
+<td>Float</td>
+
+</tr>
+
+<tr>
+
+<td>Bitwise</td>
+
+<td>Seno</td>
+
+</tr>
+
+<tr>
+
+<td>Shift</td>
+
+<td>Raiz</td>
+
+</tr>
+
+<tr>
+
+<td>Comparações</td>
+
+<td>Multiplicações float</td>
+
+</tr>
+
+</table>
+
+</div>
+
+<div class="caixa engenheiro">
+
+<pre>
+
+Sem FPU
+
+float
+
+↓
+
+biblioteca
+
+↓
+
+centenas de instruções
+
+</pre>
+
+<pre>
+
+Com FPU
+
+float
+
+↓
+
+hardware
+
+↓
+
+1 ou poucas instruções
+
+</pre>
+
+</div>
+
+</section>
+
+<!-- ====================================================== -->
+<!-- CAPÍTULO 9 -->
+<!-- ====================================================== -->
+
+<section id="cap9">
+
+<h2>
+
+Capítulo 9
+
+Memória
+
+</h2>
+
+<p>
+
+Nem toda memória é igual.
+
+Cada uma existe por um motivo.
+
+</p>
+
+<div class="caixa estudante">
+
+<table border="1" cellpadding="8">
+
+<tr>
+
+<th>Tipo</th>
+
+<th>Velocidade</th>
+
+<th>Perde dados?</th>
+
+</tr>
+
+<tr>
+
+<td>Registrador</td>
+
+<td>Muito alta</td>
+
+<td>Sim</td>
+
+</tr>
+
+<tr>
+
+<td>Cache</td>
+
+<td>Alta</td>
+
+<td>Sim</td>
+
+</tr>
+
+<tr>
+
+<td>RAM</td>
+
+<td>Média</td>
+
+<td>Sim</td>
+
+</tr>
+
+<tr>
+
+<td>Flash</td>
+
+<td>Baixa</td>
+
+<td>Não</td>
+
+</tr>
+
+</table>
+
+</div>
+
+<div class="caixa engenheiro">
+
+<pre>
+
+Flash
+
+↓
+
+RAM
+
+↓
+
+Registradores
+
+↓
+
+ULA
+
+</pre>
+
+</div>
+
+</section>
+
+<!-- ====================================================== -->
+<!-- CAPÍTULO 10 -->
+<!-- ====================================================== -->
+
+<section id="cap10">
+
+<h2>
+
+Capítulo 10
+
+Clock
+
+</h2>
+
+<p>
+
+Todo processador possui um relógio interno.
+
+Cada batida desse relógio é chamada de ciclo de clock.
+
+</p>
+
+<div class="caixa crianca">
+
+<p>
+
+Imagine um maestro.
+
+Cada batida da batuta diz quando todos podem tocar.
+
+</p>
+
+</div>
+
+<div class="caixa estudante">
+
+<pre>
+
+16 MHz
+
+=
+
+16 milhões
+
+de ciclos
+
+por segundo
+
+</pre>
+
+</div>
+
+<div class="caixa engenheiro">
+
+<pre>
+
+Tempo
+
+=
+
+Ciclos
+
+/
+
+Frequência
+
+</pre>
+
+<p>
+
+Exemplo
+
+</p>
+
+<pre>
+
+320 ciclos
+
+/
+
+16 MHz
+
+=
+
+20 µs
+
+</pre>
+
+</div>
+
+</section>
+
+<!-- ====================================================== -->
+<!-- CAPÍTULO 11 -->
+<!-- ====================================================== -->
+
+<section id="cap11">
+
+<h2>
+
+Pipeline
+
+</h2>
+
+<p>
+
+Em vez de terminar uma instrução para depois começar outra,
+
+o processador trabalha em etapas.
+
+</p>
+
+<div class="caixa crianca">
+
+<p>
+
+Imagine uma fábrica.
+
+Uma pessoa pinta.
+
+Outra monta.
+
+Outra embala.
+
+Todas trabalham ao mesmo tempo.
+
+</p>
+
+</div>
+
+<div class="caixa estudante">
+
+<pre>
+
+Buscar
+
+↓
+
+Decodificar
+
+↓
+
+Executar
+
+↓
+
+Gravar
+
+</pre>
+
+</div>
+
+<div class="caixa engenheiro">
+
+<pre>
+
+Fetch
+
+↓
+
+Decode
+
+↓
+
+Execute
+
+↓
+
+Memory
+
+↓
+
+Write Back
+
+</pre>
+
+</div>
+
+</section>
+
+<!-- ====================================================== -->
+<!-- COMO TUDO SE LIGA -->
+<!-- ====================================================== -->
+
+<section>
+
+<h2>
+
+Mapa de Dependências
+
+</h2>
+
+<pre>
+
+Álgebra Booleana
+
+↓
+
+Bits
+
+↓
+
+Registradores
+
+↓
+
+Clock
+
+↓
+
+Pipeline
+
+↓
+
+ULA
+
+↓
+
+FPU
+
+↓
+
+Memória
+
+↓
+
+Compilador
+
+↓
+
+Firmware
+
+↓
+
+Microcontrolador
+
+↓
+
+Sistema Embarcado
+
+</pre>
+
+<p>
+
+Cada conceito depende dos anteriores.
+
+Sem bits não existem registradores.
+
+Sem registradores não existe ULA.
+
+Sem ULA não existe processador.
+
+Sem processador não existe firmware.
+
+</p>
+
+</section>
+
+</main>
+
+</body>
+
+</html>

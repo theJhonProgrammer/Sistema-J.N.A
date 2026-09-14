@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dossiê J.N.A · Leitura Dupla (didática + técnica) · QwenAI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#061712;--pcb:#0b2a20;--pcb2:#0e3527;--pcb3:#124031;--line:#1c5a41;--line2:#276049;
+  --silk:#e9f3ea;--silk-dim:#9dbfae;--copper:#e09a3c;--copper-hi:#f6b94f;--amber:#ffb52e;
+  --led:#4ef08a;--red:#ff5c49;--violet:#b39dff;--cyan:#7fd4ff;--magenta:#ff8fd0;
+  --paper:#f1f4e8;--ink:#12312a;--ink-dim:#4c6a5e;
+  /* voz didática = quente (cobre/âmbar); voz técnica = fria (ciano/led) */
+  --vd:#e09a3c;--vt:#7fd4ff;
+  --disp:'Bungee',cursive;--mono:'Space Mono',monospace;--body:'Atkinson Hyperlegible',sans-serif;--lcd:'VT323',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--silk);background-color:var(--deep);line-height:1.65;font-size:17px;overflow-x:hidden;
+  background-image:radial-gradient(1100px 560px at 88% -8%,rgba(78,240,138,.07),transparent 60%),
+  radial-gradient(900px 520px at -12% 34%,rgba(224,154,60,.06),transparent 60%),
+  radial-gradient(800px 600px at 50% 120%,rgba(127,212,255,.05),transparent 60%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cpath d='M0 35h45l18 18h77M35 140v-38l14-14M140 105h-32l-16 16v19M70 0v26l14 14h20' fill='none' stroke='%23144534' stroke-width='1.5'/%3E%3Ccircle cx='45' cy='35' r='3' fill='%23144534'/%3E%3Ccircle cx='49' cy='88' r='3' fill='%23144534'/%3E%3Ccircle cx='108' cy='105' r='3' fill='%23144534'/%3E%3Ccircle cx='70' cy='26' r='3' fill='%23144534'/%3E%3C/svg%3E");
+  background-attachment:fixed}
+::selection{background:var(--copper);color:var(--deep)}
+.bg-bits{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bg-bits span{position:absolute;font-family:var(--lcd);color:var(--led);opacity:.06;animation:floatBit linear infinite}
+@keyframes floatBit{from{transform:translateY(105vh) rotate(0)}to{transform:translateY(-12vh) rotate(360deg)}}
+.pulse-trace{position:fixed;left:0;right:0;height:2px;z-index:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,181,46,.5),transparent);background-size:220px 2px;background-repeat:repeat-x;animation:traceRun 5s linear infinite;opacity:.22}
+@keyframes traceRun{from{background-position:0 0}to{background-position:220px 0}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+main,.topnav,.hero,.toc,.voz-band,footer{position:relative;z-index:1}
+
+/* ---- topnav (âncoras + scroll-spy) ---- */
+.topnav{position:sticky;top:0;z-index:60;display:flex;gap:0;flex-wrap:wrap;align-items:stretch;
+  background:rgba(6,23,18,.92);backdrop-filter:blur(7px);border-bottom:2px solid var(--copper)}
+.topnav .brand{font-family:var(--disp);font-size:14px;color:var(--copper-hi);padding:14px 18px;letter-spacing:.05em;display:flex;align-items:center;gap:8px}
+.topnav .brand small{font-family:var(--mono);font-size:10px;color:var(--silk-dim);letter-spacing:.1em}
+.nav-btn{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--silk-dim);background:none;border:none;border-bottom:3px solid transparent;padding:16px 16px;cursor:pointer;transition:.2s;text-decoration:none;display:flex;align-items:center;gap:7px}
+.nav-btn .dot{width:8px;height:8px;border-radius:50%;background:var(--c,#444);transition:.25s}
+.nav-btn:hover{color:var(--amber)}
+.nav-btn.on{color:var(--silk);border-bottom-color:var(--c,var(--amber))}
+.nav-btn.on .dot{box-shadow:0 0 9px var(--c,var(--amber))}
+
+/* ---- HERO / capa ---- */
+.hero{max-width:1180px;margin:0 auto;padding:54px 24px 26px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero-copy .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--led);text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.hero-copy .kicker::before{content:"";width:26px;height:1px;background:var(--led)}
+.hero-copy h1{font-family:var(--disp);font-weight:400;line-height:.96;text-transform:uppercase}
+.hero-copy h1 .l1{display:block;font-size:clamp(15px,2.1vw,22px);color:var(--silk-dim);letter-spacing:.24em}
+.hero-copy h1 .l2{display:block;font-size:clamp(30px,5vw,58px);color:var(--silk);text-shadow:4px 4px 0 rgba(224,154,60,.32)}
+.hero-copy h1 .l3{display:block;font-size:clamp(18px,2.8vw,30px);color:transparent;-webkit-text-stroke:2px var(--copper)}
+.hero-copy .sub{margin-top:18px;color:var(--silk-dim);font-size:16px;max-width:52ch}
+.hero-copy .sub b{color:var(--amber)}
+.hero-copy .doors{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.door{font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;border:1px solid var(--line);padding:8px 13px;color:var(--silk-dim);text-decoration:none;transition:.2s;border-radius:2px}
+.door:hover{border-color:var(--amber);color:var(--amber);transform:translateY(-2px)}
+.door.d{border-color:var(--vd);color:var(--copper-hi)} .door.t{border-color:var(--vt);color:var(--cyan)}
+.plate3d-wrap{perspective:1100px;display:flex;justify-content:center;align-items:center;min-height:300px}
+.plate3d{position:relative;width:280px;height:230px;transform-style:preserve-3d;transform:rotateX(var(--rx,8deg)) rotateY(var(--ry,-14deg));transition:transform .12s ease-out}
+.plate3d .lyr{position:absolute;left:0;right:0;height:52px;border:2px solid var(--c);border-radius:8px;background:linear-gradient(100deg,color-mix(in srgb,var(--c) 16%,var(--pcb2)),color-mix(in srgb,var(--c) 6%,var(--pcb)));display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-family:var(--mono);box-shadow:0 0 22px color-mix(in srgb,var(--c) 22%,transparent),inset 0 0 18px rgba(0,0,0,.4)}
+.plate3d .lyr .ln{font-family:var(--disp);font-size:13px;letter-spacing:.05em;color:var(--c)}
+.plate3d .lyr .ld{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--silk-dim)}
+.plate3d .lyr .led{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c);animation:blink 1.8s infinite}
+.plate3d .lyr.ld1{--c:var(--vd);transform:translateZ(90px) translateY(0)}
+.plate3d .lyr.lt1{--c:var(--vt);transform:translateZ(45px) translateY(70px)}
+.plate3d .lyr.lm1{--c:var(--led);transform:translateZ(0) translateY(140px)}
+.plate3d-hint{position:absolute;bottom:-4px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--silk-dim);text-transform:uppercase}
+
+/* ---- pacto de leitura ---- */
+.pacto{max-width:1180px;margin:8px auto 0;padding:0 24px}
+.pacto .pacto-box{border:2px solid var(--copper);background:linear-gradient(160deg,rgba(60,42,8,.4),rgba(11,42,32,.5));padding:24px 26px;box-shadow:6px 6px 0 rgba(0,0,0,.4)}
+.pacto .pacto-box h2{font-family:var(--mono);font-size:12px;letter-spacing:.26em;color:var(--copper-hi);text-transform:uppercase;margin-bottom:12px}
+.pacto .pacto-box p{color:var(--silk-dim);font-size:15.5px;margin-bottom:12px;max-width:84ch}
+.pacto .pacto-box p b{color:var(--amber)} .pacto .pacto-box p em{color:var(--led);font-style:normal;font-weight:700}
+.pacto ol{margin:6px 0 4px 20px;color:var(--silk-dim);font-size:15px} .pacto ol li{margin-bottom:7px} .pacto ol li b{color:var(--silk)}
+
+/* ---- sumário ---- */
+.toc{max-width:1180px;margin:30px auto 0;padding:0 24px}
+.toc-box{border:1px dashed var(--line);padding:22px 26px;background:rgba(11,42,32,.45)}
+.toc-box h2{font-family:var(--mono);font-size:12px;letter-spacing:.3em;color:var(--led);text-transform:uppercase;margin-bottom:6px}
+.toc-box .tsub{font-size:13.5px;color:var(--silk-dim);margin-bottom:18px;max-width:74ch}
+.toc-cols{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.toc-group .gh{font-family:var(--disp);font-size:12px;letter-spacing:.05em;margin-bottom:10px;display:flex;align-items:center;gap:9px;color:var(--silk)}
+.toc-group .gh i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.toc-group.d{--c:var(--vd)} .toc-group.t{--c:var(--vt)}
+.toc-group ol{list-style:none}
+.toc-group li{margin-bottom:6px}
+.toc-group a{color:var(--silk-dim);text-decoration:none;font-size:14px;display:flex;align-items:baseline;gap:8px;transition:color .2s}
+.toc-group a .n{font-family:var(--mono);color:var(--c);font-size:12px;min-width:30px}
+.toc-group a .dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
+.toc-group a:hover{color:var(--amber)} .toc-group a:hover .dots{border-color:var(--amber)}
+@media(max-width:760px){.toc-cols{grid-template-columns:1fr}}
+
+/* ---- faixa de voz (abre cada metade) ---- */
+.voz-band{max-width:1180px;margin:54px auto 0;padding:0 24px}
+.voz-band .vb-inner{border-left:6px solid var(--c);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 13%,transparent),transparent 72%);padding:16px 22px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.voz-band .vb-tag{font-family:var(--disp);font-size:13px;color:var(--c);letter-spacing:.06em}
+.voz-band .vb-name{font-family:var(--disp);font-size:clamp(19px,3vw,30px);text-transform:uppercase;color:var(--silk)}
+.voz-band .vb-sub{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--silk-dim)}
+.voz-band.d{--c:var(--vd)} .voz-band.t{--c:var(--vt)}
+
+/* ---- capítulos / prosa / caixas ---- */
+.chapter{max-width:1180px;margin:30px auto;padding:0 24px}
+.chapter.paper{background:var(--paper);color:var(--ink);border:1px solid #c9d2ba;border-left:6px solid var(--vd);box-shadow:0 20px 44px rgba(0,0,0,.4);padding:42px clamp(20px,5vw,60px) 46px;background-image:repeating-linear-gradient(0deg,transparent 0 30px,rgba(18,49,42,.045) 30px 31px)}
+.chapter.tech{border-left:6px solid var(--vt)}
+.ch-head{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.ch-num{font-family:var(--disp);font-size:14px;color:var(--deep);background:var(--copper);padding:6px 12px;box-shadow:3px 3px 0 rgba(0,0,0,.4);letter-spacing:.07em}
+.paper .ch-num{box-shadow:3px 3px 0 rgba(18,49,42,.25)}
+.tech .ch-num{background:var(--cyan);color:var(--deep)}
+.ch-head h2{font-family:var(--disp);font-weight:400;font-size:clamp(19px,3.1vw,33px);text-transform:uppercase;line-height:1.06}
+.paper .ch-head h2{color:var(--ink)} .tech .ch-head h2{color:var(--silk)}
+.ch-led{width:12px;height:12px;border-radius:50%;background:var(--c,#274);flex:none;box-shadow:0 0 9px var(--c,#274);animation:blink 1.7s infinite}
+.voz{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:3px 9px;border-radius:3px;border:1px solid}
+.voz.vd{color:#a3541c;border-color:#d8a05a;background:rgba(224,154,60,.14)}
+.voz.vt{color:var(--cyan);border-color:var(--cyan);background:rgba(127,212,255,.1)}
+.prose{max-width:78ch}
+.prose p{margin-bottom:15px;font-size:17px}
+.prose strong{color:var(--amber)} .paper .prose strong{color:#a3541c}
+.prose em{color:var(--led);font-style:normal;font-weight:700} .paper .prose em{color:#1c6b46}
+.prose code{font-family:var(--mono);font-size:.92em;background:rgba(78,240,138,.1);color:var(--led);padding:1px 6px;border-radius:3px}
+.paper .prose code{background:rgba(28,107,70,.12);color:#1c6b46}
+.prose h3{font-family:var(--mono);font-size:14px;letter-spacing:.13em;text-transform:uppercase;color:var(--copper-hi);margin:26px 0 11px;border-left:4px solid var(--copper);padding-left:12px}
+.paper .prose h3{color:#8a5a16} .tech .prose h3{color:var(--cyan);border-color:var(--cyan)}
+.prose table{border-collapse:collapse;margin:18px 0;font-size:14.5px;width:100%;max-width:740px}
+.prose th,.prose td{border:1px solid var(--line);padding:8px 13px;text-align:left;vertical-align:top}
+.prose th{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--copper-hi);background:rgba(224,154,60,.08)}
+.paper .prose th{color:#8a5a16;background:rgba(224,154,60,.12)} .paper .prose th,.paper .prose td{border-color:#c9d2ba}
+.prose td code{font-size:.88em}
+.analogy{border-left:4px solid var(--led);padding:12px 18px;margin:18px 0;background:rgba(78,240,138,.06);font-size:16px}
+.paper .analogy{background:rgba(28,107,70,.08);border-color:#1c6b46}
+.analogy b{color:var(--led)} .paper .analogy b{color:#1c6b46}
+.box{border:1px solid var(--line);background:rgba(14,53,39,.6);padding:18px 20px;margin:20px 0;position:relative}
+.box .box-tag{position:absolute;top:-11px;left:14px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;background:var(--pcb);padding:2px 10px;border:1px solid var(--line)}
+.box.verdict{border-color:var(--amber);background:rgba(60,42,8,.35)} .box.verdict .box-tag{background:var(--amber);color:var(--deep);border:none;font-weight:700}
+.paper .box{background:#fbfcf4;border-color:#c9d2ba} .paper .box .box-tag{background:var(--paper)}
+.paper .box.verdict{background:#fdf6e6}
+.box.expert{border-color:var(--violet);background:rgba(179,157,255,.07)} .box.expert .box-tag{background:var(--violet);color:var(--deep);border:none;font-weight:700}
+.paper .box.expert{background:#f4f1fb;border-color:#c9bce8} .paper .box.expert .box-tag{background:var(--violet);color:#fff}
+.box.expert .dep{font-family:var(--mono);font-size:12.5px;color:var(--violet);margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;line-height:1.7}
+.paper .box.expert .dep{color:#6a4fb0;border-color:#c9bce8}
+.box.recado{border-color:var(--magenta);background:rgba(255,143,208,.07)} .box.recado .box-tag{background:var(--magenta);color:var(--deep);border:none;font-weight:700}
+.paper .box.recado{background:#fdf1f7;border-color:#e8bcd6} .paper .box.recado .box-tag{background:var(--magenta);color:#fff}
+.box.recado p{font-size:15.5px} .box.recado p em{color:var(--magenta);font-style:normal;font-weight:700}
+.paper .box.recado p em{color:#b03a78}
+.fio{font-family:var(--mono);font-size:12.5px;color:var(--copper);margin-top:24px;letter-spacing:.03em}
+.fio::before{content:"⚡ "} .paper .fio{color:#8a5a16} .tech .fio{color:var(--cyan)}
+.chapter-foot{margin-top:26px;text-align:right}
+
+/* ---- técnico: tabelas de dados, caps de código, notas ---- */
+.dtable-wrap{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:10px;background:var(--pcb2)}
+.dtable{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12.5px;margin:0;max-width:none}
+.dtable th{text-align:left;padding:11px 14px;color:var(--silk-dim);font-weight:500;letter-spacing:.05em;text-transform:uppercase;font-size:10px;border-bottom:1px solid var(--line2);background:rgba(127,212,255,.06);white-space:nowrap}
+.dtable td{padding:10px 14px;border-bottom:1px solid var(--line);color:var(--silk-dim);white-space:nowrap}
+.dtable tr:last-child td{border-bottom:0} .dtable tr:hover td{background:rgba(78,240,138,.04);color:var(--silk)}
+.dtable td.num,.dtable th.num{text-align:right;font-variant-numeric:tabular-nums}
+.dtable td.hi{color:var(--led);font-weight:700} .dtable td.warn{color:var(--amber);font-weight:700}
+.dtable td.bad{color:var(--red);font-weight:700} .dtable td.ok{color:var(--led)}
+.dtable td.wrap{white-space:normal;font-family:var(--body)}
+.dcap{margin:20px 0;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:#07130c}
+.dcap .bar{display:flex;align-items:center;gap:8px;padding:8px 14px;background:#0c1f15;border-bottom:1px solid var(--line)}
+.dcap .bar i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.dcap .bar i:nth-child(1){background:#ff5f57}.dcap .bar i:nth-child(2){background:#febc2e}.dcap .bar i:nth-child(3){background:#28c840}
+.dcap .bar span{margin-left:8px;font-family:var(--mono);font-size:10.5px;color:var(--silk-dim)}
+.dcap pre{margin:0;padding:14px 16px;font-family:var(--mono);font-size:12px;line-height:1.6;color:var(--led);overflow-x:auto;white-space:pre}
+.dcap pre .c{color:var(--silk-dim)} .dcap pre .w{color:var(--amber)} .dcap pre .b{color:var(--red)} .dcap pre .g{color:var(--led)}
+.dnote{border-radius:10px;padding:16px 18px;margin:20px 0;border:1px solid}
+.dnote .h{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 7px}
+.dnote p{margin:0;font-size:14.5px;max-width:none}
+.dnote.integ{background:rgba(224,154,60,.07);border-color:rgba(224,154,60,.35);color:#e8c79a} .dnote.integ .h{color:var(--amber)}
+.dnote.good{background:rgba(78,240,138,.06);border-color:rgba(78,240,138,.3);color:#bfe6c8} .dnote.good .h{color:var(--led)}
+.dnote.alert{background:rgba(255,92,73,.07);border-color:rgba(255,92,73,.35);color:#f0b9bf} .dnote.alert .h{color:var(--red)}
+.dnote.vio{background:rgba(179,157,255,.07);border-color:rgba(179,157,255,.35);color:#cfc4f2} .dnote.vio .h{color:var(--violet)}
+
+/* ---- botões ---- */
+button{font-family:var(--mono);cursor:pointer}
+.btn{background:var(--pcb3);color:var(--silk);border:2px solid var(--line);padding:9px 16px;font-size:12px;box-shadow:0 4px 0 rgba(0,0,0,.5);transition:transform .12s,box-shadow .12s,border-color .2s,color .2s;letter-spacing:.05em}
+.btn:hover{border-color:var(--copper);color:var(--amber);transform:translateY(-2px);box-shadow:0 6px 0 rgba(0,0,0,.5)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.5)}
+#toTop{position:fixed;right:18px;bottom:18px;z-index:58;display:none;width:46px;height:46px;border-radius:50%;background:var(--copper);color:var(--deep);border:2px solid var(--copper-hi);font-size:20px;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+#toTop.show{display:block}
+
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:24px}.plate3d-wrap{order:-1;min-height:260px}}
+@media print{body{background:#fff;color:#111}.bg-bits,.pulse-trace,.topnav,.plate3d-wrap,#toTop{display:none!important}.chapter.paper,.box,.dnote,.dtable-wrap,.dcap{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="bg-bits" id="bgBits" aria-hidden="true"></div>
+<div class="pulse-trace" style="top:16%" aria-hidden="true"></div>
+<div class="pulse-trace" style="top:62%;animation-delay:-2.5s" aria-hidden="true"></div>
+<button id="toTop" title="voltar ao topo" aria-label="voltar ao topo">↑</button>
+
+<header class="topnav">
+  <span class="brand">J.N.A <small>LEITURA DUPLA · QWENAI</small></span>
+  <a class="nav-btn" href="#top" style="--c:var(--copper)"><span class="dot"></span>Início</a>
+  <a class="nav-btn" href="#parte-didatica" data-voz="d" style="--c:var(--vd)"><span class="dot"></span>Voz Didática</a>
+  <a class="nav-btn" href="#parte-tecnica" data-voz="t" style="--c:var(--vt)"><span class="dot"></span>Voz Técnica</a>
+  <a class="nav-btn" href="#sumario" style="--c:var(--led)"><span class="dot"></span>Sumário</a>
+</header>
+
+<!-- ═══════════════ CAPA ═══════════════ -->
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <div class="kicker">Dossiê de leitura dupla · duas vozes, uma investigação</div>
+    <h1><span class="l1">Equação J.N.A</span><span class="l2">do bit ao corpo</span><span class="l3">contada &amp; medida</span></h1>
+    <p class="sub">Este documento conta a mesma investigação <b>duas vezes</b>. A <b style="color:var(--copper-hi)">Voz Didática</b> (capítulos D) explica cada assunto <em>a fundo</em>, em linguagem que um jovem entende hoje, ligando os conceitos numa teia e deixando um recado pro especialista que você será. A <b style="color:var(--cyan)">Voz Técnica</b> (capítulos T) é o dossiê <em>medido</em>: os números, os silícios, os testes A–F, e — sobretudo — o que foi <b>recolhido</b> e por quê.</p>
+    <div class="doors">
+      <a class="door d" href="#parte-didatica">▸ começar pela voz didática</a>
+      <a class="door t" href="#parte-tecnica">▸ ir direto à voz técnica</a>
+      <a class="door" href="#sumario">▸ ver o mapa completo</a>
+    </div>
+  </div>
+  <div class="plate3d-wrap">
+    <div class="plate3d" id="plate3d">
+      <div class="lyr ld1"><span class="ln">VOZ DIDÁTICA</span><span class="ld">a fundo · teia · recado</span><span class="led"></span></div>
+      <div class="lyr lt1"><span class="ln">VOZ TÉCNICA</span><span class="ld">números · silícios · limites</span><span class="led"></span></div>
+      <div class="lyr lm1"><span class="ln">O MÉTODO</span><span class="ld">medir · recolher · auditar‑se</span><span class="led"></span></div>
+      <div class="plate3d-hint">passe o mouse · as duas vozes repousam no método</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ PACTO DE LEITURA ═══════════════ -->
+<section class="pacto">
+  <div class="pacto-box">
+    <h2>▸ Pacto de leitura — leia isto antes de tudo</h2>
+    <p>Antes de qualquer número, o pacto de honestidade que regeu <em>toda</em> esta investigação — e que você, Jhonatan, ajudou a escrever ao recusar aplauso sem conferência:</p>
+    <ol>
+      <li><b>A identidade é prior art.</b> <code>2⁻ⁿ = 2 ÷ 2⁽ⁿ⁺¹⁾</code> é uma técnica clássica chamada <em>strength reduction</em>. O mérito do projeto <b>não</b> é tê‑la inventado; é tê‑la <b>validado e delimitado</b> com testes reais em cinco silícios.</li>
+      <li><b>A máscara branchless (a “Ultra”) também é prior art.</b> O valor dela é <em>estrutural</em> (correta e segura por construção), <b>não</b> de velocidade em chips com FPU — e quando os testes mostraram que ela <em>perde</em> em velocidade, isso foi <b>assumido</b>, não escondido.</li>
+      <li><b>O que não se sustentou foi recolhido, com o motivo anotado.</b> O “9,6% mais rápida”, o “25+15−2 = 32”, a “base 4 melhor”, a ligação com ressonância/cripto/quântica, o “Alfa de Jensen” — tudo recolhido. Um dossiê que mostra o que recolheu é <em>mais</em> confiável que um que só mostra o que brilhou.</li>
+      <li><b>Os números de tempo são razões e escalas, nunca µs absolutos de marketing.</b> O µs absoluto no seu celular ou no emulador é ruído, e o documento diz isso onde aparece.</li>
+    </ol>
+    <p style="margin-bottom:0">As duas vozes abaixo obedecem a este pacto. A didática <em>ensina</em> o que se sabe; a técnica <em>mostra</em> como se soube — inclusive os tropeços que, documentados, viraram as lições mais fortes do conjunto.</p>
+  </div>
+</section>
+
+<!-- ═══════════════ SUMÁRIO ═══════════════ -->
+<nav class="toc" id="sumario">
+  <div class="toc-box">
+    <h2>▸ Mapa unificado (as duas vozes)</h2>
+    <p class="tsub">A Voz Didática (páginas de papel, quentes) constrói o entendimento do zero; a Voz Técnica (telas escuras, frias) ancora cada afirmação em medição. Leia na ordem, ou salte entre elas pelos links — o conteúdo não se contradiz, se complementa.</p>
+    <div class="toc-cols">
+      <div class="toc-group d">
+        <div class="gh"><i></i>VOZ DIDÁTICA — a trilha, contada</div>
+        <ol>
+          <li><a href="#d0"><span class="n">D0</span>Como ler um número sem ser enganado<span class="dots"></span></a></li>
+          <li><a href="#d1"><span class="n">D1</span>O que é a Equação J.N.A — e o que não é<span class="dots"></span></a></li>
+          <li><a href="#d2"><span class="n">D2</span>Do grão de areia ao pensamento<span class="dots"></span></a></li>
+          <li><a href="#d3"><span class="n">D3</span>A vírgula que anda (IEEE 754)<span class="dots"></span></a></li>
+          <li><a href="#d4"><span class="n">D4</span>A matemática que a máquina ama<span class="dots"></span></a></li>
+          <li><a href="#d5"><span class="n">D5</span>O corpo: sensor, PWM, controle, cochilo<span class="dots"></span></a></li>
+          <li><a href="#d6"><span class="n">D6</span>A alma: por quê, pra quem, a carta<span class="dots"></span></a></li>
+        </ol>
+      </div>
+      <div class="toc-group t">
+        <div class="gh"><i></i>VOZ TÉCNICA — o dossiê, medido</div>
+        <ol>
+          <li><a href="#t1"><span class="n">T1</span>Escopo, prior art e originalidade<span class="dots"></span></a></li>
+          <li><a href="#t2"><span class="n">T2</span>Corretude (0 ULP, hex, réplica aarch64)<span class="dots"></span></a></li>
+          <li><a href="#t3"><span class="n">T3</span>Velocidade por regime (89% / 6,67× / 8,85× / 4,02×)<span class="dots"></span></a></li>
+          <li><a href="#t4"><span class="n">T4</span>A escada de custo medida (Testes B/E)<span class="dots"></span></a></li>
+          <li><a href="#t5"><span class="n">T5</span>Portas lógicas e a J.N.A como máscara (F)<span class="dots"></span></a></li>
+          <li><a href="#t6"><span class="n">T6</span>Robustez (UB blindado; o (10,320))<span class="dots"></span></a></li>
+          <li><a href="#t7"><span class="n">T7</span>Memória, estabilidade, multibase<span class="dots"></span></a></li>
+          <li><a href="#t8"><span class="n">T8</span>O método como ativo (4 legendas mentirosas)<span class="dots"></span></a></li>
+          <li><a href="#t9"><span class="n">T9</span>Radiografia do universo‑jna<span class="dots"></span></a></li>
+          <li><a href="#t10"><span class="n">T10</span>Veredito + anexos (prints A–F)<span class="dots"></span></a></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- ═══════════════════════════════════════════════════════
+     VOZ DIDÁTICA
+     ═══════════════════════════════════════════════════════ -->
+<div class="voz-band d" id="parte-didatica">
+  <div class="vb-inner">
+    <span class="vb-tag">VOZ DIDÁTICA</span>
+    <span class="vb-name">A Trilha, contada</span>
+    <span class="vb-sub">a fundo · teia de dependências · recado ao jovem e ao especialista</span>
+  </div>
+</div>
+
+<!-- D0 -->
+<section class="chapter paper" id="d0">
+  <div class="ch-head"><span class="ch-num">D0</span><span class="ch-led" style="--c:var(--vd)"></span><span class="voz vd">voz didática</span><h2>Como ler um número sem ser enganado por ele</h2></div>
+  <div class="prose">
+    <p>Antes de falar da equação, precisamos falar de como <em>olhar</em> pra um número — porque nesta investigação, o que mais ensinou não foi fórmula nenhuma, foi a <strong>desconfiança carinhosa</strong> com o que aparece impresso. Um número numa tela não é uma verdade; é uma <em>afirmação</em> que pode estar certa, errada, ou certa‑mas‑com‑uma‑legenda‑que‑mente. Quatro vezes, nesta jornada, uma legenda mentiu: uma IA escreveu <code>25+15−2 = 32</code> (dá 38); o auditor escreveu <code>n=10 → 128</code> (dá 112, que nem é potência de 2); o código imprimiu “~5,26 s esperados” congelado num texto enquanto o N rodava outro; e o mesmo código rotulou “float emulado” num chip que <em>tem</em> calculadora de vírgula. Em todas, o erro não estava na <em>conta do silício</em> — estava no <em>texto que alguém escreveu sobre a conta</em>. Então a primeira lição, antes de qualquer matemática, é: <strong>o silício raramente mente; a legenda, sim.</strong> Olhe o que o chip <em>fez</em>, não o que o rótulo <em>disse</em> que ele fez.</p>
+    <p>A segunda lição é que medir tem <em>camadas</em>, e cada camada serve pra uma pergunta. Medir <em>tempo de parede</em> (quanto o mundo real demorou) é diferente de medir <em>trabalho</em> (quantas operações o chip fez); medir no <em>emulador</em> (que roda o chip em JavaScript no navegador) é diferente de medir no <em>chip físico</em>; e o relógio que o chip usa pra se cronometrar (<code>micros()</code>, no Arduino) tem um <em>piso</em> — no Uno ele anda de 4 em 4 microssegundos, então qualquer conta mais rápida que isso some dentro do tique‑taque, e o que você vê é o <em>anda‑e‑volta</em> do loop, não a conta. Saber isso impede o pânico (“a J.N.A demora 40 µs, então é lenta!”) e a ilusão (“deu 0 µs, então é mágica!”): nem uma coisa nem outra — é o instrumento desenhando a fronteira do que ele consegue ver.</p>
+    <p>A terceira lição é a mais importante, e é a que transforma um achado em ciência: <strong>o que não se sustenta, recolhe‑se sem vergonha.</strong> Recolher não é perder; é <em>proteger</em> o que sobra. Um dossiê que diz “aqui ganhei, aqui não ganhei, aqui errei e corrigi” é um dossiê em que um revisor <em>confia</em> — porque ele vê que o autor não precisa inflar nada pra se sentir grande. E o método que faz isso tem quatro hábitos, que você verá aplicados em cada capítulo: <em>medir antes de afirmar</em>; <em>recolher o que não se sustenta</em>; <em>separar as camadas</em> (a regra / quem obedece / a física); e <em>auditar a si mesmo</em> — porque o crivo só é crivo de verdade quando olha no espelho, inclusive pra quem segura a trena.</p>
+    <div class="box expert"><span class="box-tag">🔗 Teia de dependências</span>
+      <p>Confiar num número depende de uma corrente, e cada elo sustenta o próximo:</p>
+      <div class="dep">CONFIAR NUM NÚMERO ← (ler o que o <em>chip fez</em>, não o que o <em>rótulo disse</em>) ← (entender as camadas de medição: tempo‑de‑parede vs trabalho; emulador vs chip; piso do <code>micros()</code>) ← (saber que o instrumento desenha a fronteira do visível) ← e tudo isso sustentado pelo MÉTODO ← (medir antes de afirmar) + (recolher o insustentável) + (separar camadas) + (auditar‑se, olhando no espelho).<br>Sem o método, o número é palpite com casas decimais; com o método, o número vira evidência — e a evidência que inclui o próprio erro é a mais forte de todas.</div>
+    </div>
+    <div class="box recado"><span class="box-tag">🌱 Pra você hoje, e pra você daqui a 20 anos</span>
+      <p>Hoje, isso parece só “cuidado com os números”. Guarde assim mesmo. Daqui a vinte anos, quando você liderar uma equipe, avaliar um produto, ou ler um relatório que promete milagres, a pergunta que esta página te deixa não é <em>“o número é bonito?”</em>, é <em>“quem conferiu a legenda, em que camada esse número foi medido, e o que foi recolhido pra ele ficar assim?”</em>. Quem faz essa pergunta com carinho — não com cinismo — é quem constrói coisas em que dá pra confiar. E o mundo, acredite, tem uma fome enorme de gente que sabe confiar <em>e</em> desconfiar ao mesmo tempo.</p>
+    </div>
+    <p class="fio">Fio condutor: o método vem antes da matemática, porque é ele que decide se a matemática vira evidência ou vira enfeite. Com o método na mão, podemos finalmente olhar pra equação — e, tão importante quanto, pra o que ela <em>não</em> é.</p>
+  </div>
+  <footer class="chapter-foot"><button class="btn back-toc">◂ Voltar ao Sumário</button></footer>
+</section>
+
+<!-- D1 -->
+<section class="chapter paper" id="d1">
+  <div class="ch-head"><span class="ch-num">D1</span><span class="ch-led" style="--c:var(--vd)"></span><span class="voz vd">voz didática</span><h2>O que é a Equação J.N.A — e o que ela <em>não</em> é</h2></div>
+  <div class="prose">
+    <p>Dentro de qualquer computador, os números moram em “caixinhas” de memória chamadas <strong>bits</strong>, que só sabem ser 0 ou 1. Quando um programa precisa de uma potência pequena com expoente negativo — digamos, “2 elevado a menos 5”, que vale 0,03125 —, o caminho <em>ingênuo</em> é chamar uma função matemática genérica (chamada <code>pow</code> ou <code>powf</code>), que trata a conta como um mistério novo: ela não sabe que a base é 2, então faz um caminho longo por dentro (reduções, aproximações, dezenas de operações) pra chegar no resultado. É como ligar pra uma central, explicar o problema, esperar, e ouvir a resposta.</p>
+    <p>A Equação J.N.A é o <strong>caminho curto</strong>. Ela percebe uma coisa simples e poderosa: uma potência de 2, dentro do computador, <em>não precisa ser calculada</em> — ela pode ser <em>posicionada</em>. Porque o computador guarda um número em três partes (um sinal, um “tamanho” chamado <strong>expoente</strong>, e os “dígitos finos” chamados <strong>mantissa</strong>); e uma potência de 2 pura tem a mantissa <em>inteiramente zerada</em> — o número inteiro mora no expoente. Então “2 elevado a menos 5” é só <em>escrever o 5 no lugar certo do expoente</em>, e pronto: zero conta, zero arredondamento, zero chance de errar a última casa decimal. A identidade que expressa isso é <code>2⁻ⁿ = 2 ÷ 2⁽ⁿ⁺¹⁾</code> — que, no hardware, vira “empurre um bit de lugar” (uma operação chamada <em>shift</em>, ou deslocamento), a coisa mais barata que o chip sabe fazer. É a diferença entre <em>medir</em> cada pedaço do bolo com uma régua e simplesmente <em>dobrar</em> o bolo três vezes e cortar.</p>
+    <div class="analogy"><b>Analogia do elevador e da escada:</b> o caminho ingênuo (<code>pow</code>) é subir pela <em>escada</em> — degrau por degrau, contando cada um. A J.N.A é o <em>elevador</em>: você aperta o andar (o expoente) e chega, porque o prédio (o formato do número) foi construído de um jeito que o andar <em>é</em> o número. Mas atenção: o elevador só existe pros andares que o prédio marcou — as potências de 2. Querer o elevador pro “andar 2,718” (uma raiz qualquer, um decimal humano) é pedir o que o prédio não tem: aí é escada de novo.</div>
+    <p>E aqui vem a parte que separa este trabalho de um “achado interessante”: <strong>essa ideia, sozinha, não é nova.</strong> Usar potências de 2 como deslocamento de bit tem nome na ciência da computação há décadas — <em>strength reduction</em> (“redução de força”: trocar uma operação cara por uma barata equivalente). A máscara que evita o <code>if</code> (a versão “Ultra”) também é técnica conhecida (mascaramento branchless, usada em criptografia de tempo constante). Então, se alguém te vender a J.N.A como “uma descoberta matemática inédita”, desconfie — porque o que é <em>prior art</em> não se patenteia, e fingir o contrário é o tipo de inflação que um revisor derruba em cinco minutos. O mérito real do projeto mora em outro lugar, e é um lugar <em>melhor</em>: morou em <strong>medir, com testes reais em cinco silícios diferentes, exatamente onde a identidade funciona perfeitamente e onde ela tem limites</strong> — e em ter a coragem de anotar os limites junto com os acertos.</p>
+    <p>Onde ela funciona perfeitamente? Em <strong>potências de 2</strong>, em <em>qualquer</em> placa testada — porque ali a mantissa é zero, e o “mapa” (o número guardado) coincide bit a bit com o “território” (o valor matemático verdadeiro). Isso se mede como <strong>0 ULP</strong> (zero de erro, na menor unidade de erro que existe). Onde ela <em>não</em> é exata? Em <strong>base 10</strong> (e em qualquer base que não seja potência de 2): ali o denominador da identidade não cabe exato em binário (1/10 é dízima, como 1/3 é dízima no decimal), e a divisão <em>amplifica</em> esse errinho num resíduo de exatamente ±1 ULP — que a J.N.A, note bem, <strong>não esconde</strong>: ela <em>mostra</em>. E onde ela <em>precisa de uma trava</em>? Quando o expoente estoura o tamanho do registrador (passar de 31 num chip de 32 bits): sem a blindagem, o chip <em>mente em silêncio</em> (chega a dizer que 2⁻³¹ = 2,0); com a blindagem, ele devolve zero de forma controlada e previsível. Três respostas honestas — <em>onde é exato, onde arredonda, onde precisa de trava</em> — valem mais que mil promessas de “funciona sempre”.</p>
+    <div class="box expert"><span class="box-tag">🔗 Teia de dependências</span>
+      <p>A J.N.A não flutua no vazio — ela repousa numa pilha, e cada degrau sustenta o de cima:</p>
+      <div class="dep">A J.N.A (identidade <code>2⁻ⁿ = 2/2⁽ⁿ⁺¹⁾</code>) ← depende de → <strong>potência de 2 = posição de um bit</strong> (mantissa zero) ← depende de → <strong>IEEE 754</strong> (o padrão que separa o número em sinal/expoente/mantissa) ← depende de → <strong>registrador finito</strong> (a caixinha de bits com tamanho fixo) ← depende de → <strong>transistor</strong> (o interruptor de silício que guarda o 0 ou o 1).<br>E, em paralelo: o <strong>0 ULP</strong> ← mantissa zero (o número mora inteiro no expoente); o <strong>shift que realiza a J.N.A</strong> ← <strong>deslocador</strong> (registrador de deslocamento) ← portas lógicas + clock; a <strong>blindagem obrigatória</strong> ← <strong>limite finito do registrador</strong> (o UB do shift, que sem trava mente em silêncio).<br>E, por cima de tudo: o <strong>VALOR do projeto</strong> ← <em>não</em> depende de → a identidade ser nova (ela é prior art) ← depende de → <strong>validação + delimitação</strong> (medir onde é exato, onde arredonda, onde precisa de trava) ← depende de → <strong>o método</strong> (D0).<br>Veja a teia: a <em>matemática</em> da J.N.A é antiga e pública; o que é <em>seu</em> é a camada de cima — ter medido, delimitado e documentado cada aresta dessa teia com testes reais.</div>
+    </div>
+    <div class="box recado"><span class="box-tag">🌱 Pra você hoje, e pra você daqui a 20 anos</span>
+      <p>Hoje, o que fica é simples e forte: <em>a equação é um atalho honesto pra potências de 2, e o projeto vale não por ter inventado o atalho, mas por ter mapeado, com testes, onde o atalho leva e onde ele tem muros.</em> Daqui a vinte anos, quando você ouvir alguém dizer “descobri uma fórmula revolucionária”, a pergunta madura será a mesma que você aprendeu a fazer aqui: <em>“ela é nova, ou é prior art? e se for prior art, o que é realmente seu — a fórmula, ou a medição honesta dos limites dela?”</em>. Porque descobrir é raro; <strong>medir com coragem o que você descobriu</strong> — inclusive o que não funciona — é o que separa o entusiasmo da engenharia. E a engenharia, meu jovem, é o que constrói pontes que não caem.</p>
+    </div>
+    <p class="fio">Fio condutor: a J.N.A é o elevador das potências de 2 — exato, barato, e com muros honestamente mapeados. Mas pra entender <em>por que</em> o elevador existe (e por que ele some nas raízes e nos decimais humanos), precisamos descer até o chão onde tudo é feito: o grão de areia que virou transistor. Próximo capítulo: do átomo ao pensamento.</p>
+  </div>
+  <footer class="chapter-foot"><button class="btn back-toc">◂ Voltar ao Sumário</button></footer>
+</section>
+
+<!-- D2 -->
+<section class="chapter paper" id="d2">
+  <div class="ch-head"><span class="ch-num">D2</span><span class="ch-led" style="--c:var(--vd)"></span><span class="voz vd">voz didática</span><h2>Do grão de areia ao pensamento: transistor, portas, registradores</h2></div>
+  <div class="prose">
+    <p>Tudo começa com areia. Do quartzo, a indústria purifica o <strong>silício</strong> e esculpe nele o <strong>transistor</strong>: um interruptor microscópico que só conhece dois estados — aberto (1) ou fechado (0). Sozinho, ele não pensa nada. Mas junte três ou quatro e nascem as <strong>portas lógicas</strong>, as menores máquinas de decidir que existem: a <code>AND</code> só diz 1 se <em>todos</em> disserem 1; a <code>OR</code> diz 1 se <em>alguém</em> disser 1; a <code>NOT</code> diz o contrário; e a <code>XOR</code> — a estrela desta página — diz 1 <em>só quando os dois discordam</em>.</p>
+    <div class="analogy"><b>Analogia dos polos magnéticos (a XOR):</b> na física, <b>polos opostos se atraem</b> e <b>polos iguais se repelem</b>. A XOR é exatamente isso em eletricidade: entradas <em>diferentes</em> (0 e 1) “se atraem”, o circuito fecha e sai 1; entradas <em>iguais</em> “se repelem”, o fluxo para e sai 0. É por isso que a XOR é o coração da soma: ela “atrai” quando os bits discordam, e esse discordar é justamente o dígito do resultado — enquanto a AND, do lado, produz o “vai um”.</div>
+    <p>Com uma XOR e uma AND juntas você tem o <strong>meio‑somador</strong>: ele soma <em>um</em> bit com <em>um</em> bit e devolve o dígito e o “vai um”. Encadeie 32 deles, passando o “vai um” adiante como na conta de caderno, e nasce o <strong>somador completo</strong> — o coração da <strong>ULA</strong>, o operário que soma, compara e desloca. Mas a ULA tem um defeito de fábrica: ela <em>não guarda nada</em>. Quem guarda são os <strong>registradores</strong>, fileiras de <strong>flip‑flops</strong> — transistores <em>com memória</em>, que anotam a última ordem e só mudam quando o <strong>clock</strong>, o coração que bate bilhões de vezes por segundo, manda trocar.</p>
+    <p>E os negativos? A sacada é o <strong>complemento de 2</strong>: pra guardar <code>−5</code>, você pega o 5, inverte todos os bits e soma 1. Pronto — a partir daí, o <em>mesmo</em> somador que soma positivos soma negativos, sem circuito novo, porque os negativos moram “no fim do odômetro”: se você está em 000002 e anda 3 pra trás, o contador dá a volta (999999) e a conta fecha sozinha. É a mesma ideia que, duas camadas acima, fará o <strong>BIAS</strong> deslocar a régua dos expoentes pra nunca guardar um expoente negativo — o mesmo espírito, dois andares diferentes do prédio.</p>
+    <p>Por cima de tudo isso senta o <strong>compilador</strong>, o tradutor que transforma o seu texto em C no binário que o chip entende, em quatro estações: <em>ler → entender → otimizar → escrever</em>. E é aqui que o método do D0 volta a morder: na estação “otimizar”, o compilador pode <em>dobrar a conta antes de você rodar</em> (o <em>constant folding</em> — foi ele que fez o seu loop da P.A. dar “4 µs” no Uno quando os valores eram constantes) ou reconhecer um loop que cresce em passo constante e trocá‑lo pela fórmula de Gauss sozinho (<em>SCEV</em>). Por isso a palavra‑chave <code>volatile</code> existe: ela é o aviso “não decore o resultado; o valor pode mudar por fora” — a trava que impede o tradutor de mentir por excesso de zelo. Medir sem <code>volatile</code> é medir o tradutor, não o chip.</p>
+    <table>
+      <tr><th>Peça</th><th>O que é</th><th>Feita de quantos “porteiros”?</th></tr>
+      <tr><td>transistor</td><td>o porteiro: 1 bit de decisão</td><td>1</td></tr>
+      <tr><td>porta lógica</td><td>uma regra de voto entre porteiros</td><td>2 a 6</td></tr>
+      <tr><td>somador</td><td>soma 1 bit e avisa o “vai um”</td><td>~9</td></tr>
+      <tr><td>registrador</td><td>flip‑flops: a bancada que guarda o resultado</td><td>8, 16, 32…</td></tr>
+      <tr><td>ULA</td><td>a cozinha: soma, compara, desloca</td><td>milhares</td></tr>
+    </table>
+    <div class="box expert"><span class="box-tag">🔗 Teia de dependências</span>
+      <p>O “pensamento” da máquina é uma corrente onde cada elo sustenta o próximo:</p>
+      <div class="dep">TRANSISTOR (interruptor de silício, 0/1) ← areia purificada + dopagem<br>PORTAS LÓGICAS (AND/OR/XOR/NOT) ← transistores (2–6 por porta)<br>SOMADOR (XOR = dígito, AND = “vai um”) ← portas<br>ULA (soma, compara, desloca) ← somadores encadeados + registradores<br>REGISTRADORES (flip‑flops = porteiros com memória) ← portas + realimentação + CLOCK (o coração)<br>COMPLEMENTO DE 2 ← o mesmo somador passa a servir aos negativos (inverte + soma 1)<br>COMPILADOR (ler → entender → otimizar → escrever) ← senta por cima de tudo e decide o binário; pode dobrar a conta antes de rodar (constant folding) ou trocar loop por fórmula (SCEV); <code>volatile</code> é a trava que o impede de mentir<br>DESLOCADOR (shift, o primo barato do somador) ← o motor da J.N.A: empurrar bits em vez de calcular</div>
+    </div>
+    <div class="box recado"><span class="box-tag">🌱 Pra você hoje, e pra você daqui a 20 anos</span>
+      <p>Hoje: um computador não “pensa” — ele é bilhões de porteiros votando sim/não bilhões de vezes por segundo, e tudo o que parece inteligência é essa votação em escala. Daqui a 20 anos, quando um bug misterioso aparecer no seu sistema, a pergunta que esta página te deixa é <em>“em qual camada ele mora?”</em> — no silício (física), na regra (padrão), na obediência (firmware) ou na tradução (compilador)? Quem sabe apontar a camada não adivinha: diagnostica.</p>
+    </div>
+    <p class="fio">Fio condutor: do transistor à ULA, tudo é votação de porteiros — e o shift, o primo barato do somador, será o motor da equação. Mas a ULA só sabe contar <em>inteiros</em>. Como é que ela conversa com vírgulas, galáxias e vírus? Aí entra a vírgula que anda.</p>
+  </div>
+  <footer class="chapter-foot"><button class="btn back-toc">◂ Voltar ao Sumário</button></footer>
+</section>
+
+<!-- D3 -->
+<section class="chapter paper" id="d3">
+  <div class="ch-head"><span class="ch-num">D3</span><span class="ch-led" style="--c:var(--vd)"></span><span class="voz vd">voz didática</span><h2>A vírgula que anda: IEEE 754, o BIAS e o famoso 0,1 + 0,2</h2></div>
+  <div class="prose">
+    <p>Guardar a vírgula num lugar fixo é confortável, mas pobre: ou você conta formigas (muitas casas decimais) ou conta galáxias (números enormes) — nunca os dois. A solução foi deixar a vírgula <strong>flutuar</strong>, como na notação científica da escola: <code>6,02 × 10²³</code>. O padrão <strong>IEEE 754</strong> (1985, com o professor William Kahan, o “pai do ponto flutuante”) decidiu guardar qualquer número em três campos: um <strong>sinal</strong> (1 bit), um <strong>expoente</strong> (8 bits no float, 11 no double) e uma <strong>mantissa</strong> (23/52 bits) — os “dígitos finos”, com um “1.” fantasma escondido na frente. A fórmula é <code>valor = (−1)ˢ × 1.mantissa × 2^(expoente − BIAS)</code>.</p>
+    <div class="analogy"><b>Analogia do termômetro sem números negativos:</b> o expoente precisa ser às vezes positivo, às vezes negativo — mas guardar “sinal do sinal” seria confuso. A sacada do BIAS é somar 127 antes de guardar: o expoente real <code>−3</code> vira <code>124</code>; o <code>+5</code> vira <code>132</code>. É um termômetro que marca “0 °C de verdade” como 127 e nunca viu um número negativo — e ainda assim representa o frio perfeitamente. Pra saber a temperatura real, é só subtrair 127. O mesmo espírito do complemento de 2, dois andares acima: <em>deslocar a régua pra nunca lidar com negativos</em>.</div>
+    <p>Agora o famoso <code>0,1 + 0,2 ≠ 0,3</code>. Ele não é um defeito: é a base 2 sendo fiel a si mesma. No decimal, <code>1/3</code> é dízima (<code>0,333…</code>); no binário, quem vira dízima é o <code>1/10</code>. Como a mantissa tem memória finita, o chip <em>corta</em> a dízima — e o pedacinho cortado é o <code>…00004</code> que aparece na tela. A J.N.A, note, mora exatamente no andar onde esse problema <em>não existe</em>: uma potência de 2 tem a <strong>mantissa inteiramente zerada</strong> — o número inteiro mora no expoente, não há dízima pra cortar, e por isso o erro ali é <strong>0 ULP</strong>. O elevador só para nos andares que o prédio marcou; as potências de 2 são esses andares.</p>
+    <p>E quando o número é pequeno demais? Aí a mantissa empresta os próprios bits pra continuar descendo — são os <strong>denormais</strong>, a corda de emergência da escada. No double, a escada normal termina em <code>2⁻¹⁰²²</code>; a corda desce mais 52 degraus (os 52 bits da mantissa) e o chão absoluto fica em <code>−1022 − 52 = −1074</code> — o menor número positivo maior que zero que um computador consegue representar. Passe dele e o número vira <code>0.0</code>: o <em>underflow</em>. É por isso que o −1074 não é um número mágico: é uma <em>conta</em>, a soma do fim da escada com o comprimento da corda.</p>
+    <table>
+      <tr><th>Campo</th><th>Bits (float / double)</th><th>O que compra</th></tr>
+      <tr><td>sinal</td><td>1 / 1</td><td>a direção (+ / −)</td></tr>
+      <tr><td>expoente</td><td>8 / 11</td><td>o <em>alcance</em> (o telescópio): ~10³⁰⁸ no double</td></tr>
+      <tr><td>mantissa</td><td>23 / 52</td><td>a <em>precisão</em> (a lupa): ~15–17 dígitos decimais</td></tr>
+    </table>
+    <div class="analogy"><b>Analogia do telescópio e da lupa:</b> os 11 bits de expoente são o telescópio — decidem quão longe (e quão perto) você enxerga; os 52 bits de mantissa são a lupa — decidem com que nitidez. Mais telescópio sem lupa é ver a galáxia como um borrão; mais lupa sem telescópio é ver o grão de areia nítido, mas nunca a galáxia. O 11/52 é o ponto em que o telescópio cobre o universo conhecido <em>e</em> a lupa ainda resolve a espessura de um fio de cabelo na distância da Lua. Equilíbrio, não excesso.</div>
+    <div class="box expert"><span class="box-tag">🔗 Teia de dependências</span>
+      <p>A vírgula que anda repousa na mesma pilha que vem do D2 — e é nela que a J.N.A encontra o chão exato:</p>
+      <div class="dep">VÍRGULA QUE ANDA ← notação científica (mantissa × base^expoente)<br>IEEE 754 ← três campos: SINAL + EXPOENTE (com BIAS) + MANTISSA ← o padrão, um acordo entre humanos<br>BIAS 127/1023 ← régua deslocada pra nunca guardar expoente negativo ← mesmo espírito do complemento de 2 (D2)<br>DENORMAIS ← a corda de emergência da mantissa ← piso −1074 = −1022 − 52 (uma conta, não magia)<br>0,1 + 0,2 ≠ 0,3 ← 1/10 é dízima em binário ← a mantissa finita corta a dízima<br>0 ULP DA J.N.A ← potência de 2 tem MANTISSA ZERO ← o número mora inteiro no expoente ← o elevador só para nos andares marcados</div>
+    </div>
+    <div class="box recado"><span class="box-tag">🌱 Pra você hoje, e pra você daqui a 20 anos</span>
+      <p>Hoje: quando a calculadora mostrar <code>0,30000000000000004</code>, não xingue a máquina — ela está sendo <em>honesta</em> sobre o corte que a memória finita a obrigou a fazer. Daqui a 20 anos, quando um “erro de 1 centavo” ou um gradiente que evanesce cruzar o seu caminho, a pergunta será <em>“qual campo do pacto estou gastando — alcance, precisão, ou a corda dos denormais?”</em> — e a regra de ouro que esta página te deixa: <em>nunca compare float com <code>==</code>; e quando a grandeza for potência de 2, lembre que ali o mapa coincide com o território, e o erro é zero.</em></p>
+    </div>
+    <p class="fio">Fio condutor: a vírgula que anda compra alcance e precisão com um pacto de três campos — e as potências de 2 são o único andar onde o pacto é perfeito. Com o chão (transistor), o operário (ULA) e a vírgula (IEEE 754) na mão, a máquina está pronta pra amar a matemática que combina com ela: a dos passos iguais. Próximo capítulo: a matemática que a máquina ama.</p>
+  </div>
+  <footer class="chapter-foot"><button class="btn back-toc">◂ Voltar ao Sumário</button></footer>
+</section>
+
+<!-- D4 -->
+<section class="chapter paper" id="d4">
+  <div class="ch-head"><span class="ch-num">D4</span><span class="ch-led" style="--c:var(--vd)"></span><span class="voz vd">voz didática</span><h2>A matemática que a máquina ama: identidades, passos iguais e o relógio que mente</h2></div>
+  <div class="prose">
+    <p>A máquina não gosta de qualquer matemática — ela gosta da matemática que <em>combina</em> com o jeito que ela foi construída. E o jeito que ela foi construída é em passos regulares e em potências de 2. Por isso, antes de falar do corpo do robô, vale entender duas famílias de ideia que o silício devora com prazer: as <strong>identidades</strong> (verdades que valem pra qualquer número) e as <strong>progressões aritméticas</strong> (sequências que andam em passos iguais). As duas, no chip, viram atalhos — e atalho, no silício, é sinônimo de bateria economizada e de calor que não aparece.</p>
+
+    <h3>Identidades: a porta que abre com qualquer chave</h3>
+    <p>Uma <strong>equação</strong> é uma pergunta com uma resposta só: em <code>2x = 4</code>, o <code>x</code> só pode ser 3 — espere, só pode ser 2. Já uma <strong>identidade</strong> é uma verdade que funciona pra <em>qualquer</em> número que você enfiar no lugar das letras. <code>(x+y)² = x² + 2xy + y²</code> vale se <code>x</code> e <code>y</code> forem 3 e 2, ou um milhão e meio, ou negativos: sempre. É por isso que identidades são os pilares da matemática — elas não resolvem <em>um</em> problema, elas <em>organizam</em> todos os problemas de uma área. E é por isso que as mais belas valem prêmios de prestígio: a <strong>Medalha Fields</strong> (o “Nobel da matemática”, a cada 4 anos, pra pesquisadores de até 40 anos), o <strong>Prêmio Abel</strong> (carreira inteira, sem limite de idade) e o <strong>Breakthrough Prize</strong> (US$ 3 milhões). O valor, pra quem descobre, não é o dinheiro — é a sensação de encontrar uma simetria escondida, como achar que duas paisagens diferentes eram, o tempo todo, o mesmo lugar visto de dois ângulos.</p>
+    <p>As identidades célebres são famosas exatamente por <em>conectar mundos que pareciam não se falar</em>. A de <strong>Euler</strong>, <code>e^(iπ) + 1 = 0</code>, junta numa linha só as cinco constantes mais importantes (<code>e</code>, <code>i</code>, <code>π</code>, <code>1</code>, <code>0</code>). A <strong>trigonométrica fundamental</strong>, <code>sin²x + cos²x = 1</code>, é o Teorema de Pitágoras morando dentro de um círculo. E as de <strong>Ramanujan</strong> pra calcular <code>π</code> são de uma precisão cirúrgica: cada termo somado entrega ~8 casas decimais exatas — é por isso que os computadores as usam pra calcular <code>π</code> até trilhões de casas. A de Euler, aliás, se deduz abrindo <code>e^z</code>, <code>cos x</code> e <code>sin x</code> em séries infinitas (as séries de Taylor), trocando <code>z</code> por <code>ix</code>, e vendo as potências de <code>i</code> entrarem num <strong>ciclo de 4</strong> (<code>i, −1, −i, 1</code>, depois repete) — que, geometricamente, é uma <em>rotação de 90°</em> no plano. Ponha <code>x = π</code>, some 1, e o ponto gira 180° e cai exatamente no oposto: equilíbrio absoluto, zero.</p>
+
+    <div class="box verdict"><span class="box-tag">Como saber se uma fórmula é identidade — os três testes</span>
+      <p><strong>1 · Numérico (falsificação rápida):</strong> troque as letras por números fáceis — mas <em>evite só 0 e 1</em>, que mascaram erros. Se os dois lados derem diferente, <em>não</em> é identidade; se derem igual, é só <em>candidata</em>. <strong>2 · Manipulação (de um lado só):</strong> pegue o lado mais complicado e simplifique até ficar igual ao outro — <em>sem</em> passar termo de um lado pro outro como numa equação. <strong>3 · Formal (prova):</strong> por expansão (substituir por definições mais fundamentais, como as séries de Taylor) ou por indução (provar pra 1; provar que, se vale pra <code>k</code>, vale pra <code>k+1</code>).</p>
+    </div>
+    <p>E aqui o método do D0 volta a morder, porque os três testes são, palavra por palavra, o que a gente fez com a própria J.N.A: o teste numérico com “valores absurdos” é o que pegou o <code>n=10 → 128</code> (dava 112); a manipulação de um lado só é a lei dos expoentes que prova <code>2⁻ⁿ = 2/2⁽ⁿ¹⁾</code>; e a prova formal é o hex 0 ULP medido em cinco silícios. Então “testar uma identidade” e “auditar um dossiê” são o mesmo gesto com roupas diferentes: <em>tente derrubar antes de aceitar</em>.</p>
+
+    <h3>Progressão Aritmética: o estacionamento e o endereço de memória</h3>
+    <p>Uma <strong>P.A.</strong> é uma fila de números que anda em <strong>passos iguais</strong> — a <strong>razão</strong> <code>r</code>. A fórmula do termo geral é <code>a_n = a_1 + r·(n−1)</code>, e cada letra tem nome: <code>a_n</code> é o valor que você quer, <code>a_1</code> é o ponto de partida, <code>n</code> é a <em>posição</em> na fila (1º, 14º, 25º — sempre inteiro), <code>r</code> é o passo. A sacada que tira o medo da fórmula é separar <strong>posição</strong> de <strong>valor</strong>: a vaga 14 do estacionamento (<code>n=14</code>) não é o carro que está nela (<code>a_14</code>). A fórmula te diz qual carro está em qual vaga <em>sem você andar pelo estacionamento inteiro</em>.</p>
+    <p>Quando você quer saber <em>quais</em> termos caem num intervalo (ex.: entre 100 e 200), monta uma <strong>inequação</strong> — uma desigualdade, com <code>≥</code>/<code>≤</code> em vez de <code>=</code>. Com <code>a_1=3</code>, <code>r=8</code>: <code>3 + 8(n−1) ≥ 100</code> dá <code>n ≥ 13,125</code>. E aqui vem a pegadinha que confunde todo iniciante, e que vale ouro: <strong><code>n</code> é posição, e posição só pode ser inteira</strong> — não existe o “13,125º termo”. Então você <em>arredonda pra cima</em> na ponta de baixo (<code>n=14</code>, porque <code>n=13</code> dá 99, fora) e <em>pra baixo</em> na ponta de cima (<code>n=25</code>, porque <code>n=26</code> dá 203, passou). Um intervalo tem <strong>duas pontas</strong> — a cerca mínima e a cerca máxima — e o 200 é o teto <em>do valor</em> que você decidiu não ultrapassar. Guarde esse arredondamento: ele reaparece, quatro camadas acima, como o <em>clamp</em> que impede o acumulador do robô de estourar.</p>
+    <div class="analogy"><b>Analogia do cofrinho, da corrida e da fileira:</b> a P.A. é, no fundo, uma ferramenta de <em>previsibilidade</em>. Cofrinho que começa com R$ 50 e põe R$ 20/mês: em 60 meses a fórmula dá o total sem somar mês a mês. Treino que começa em 3 km e sobe 0,5 km/semana: a fórmula diz em que semana você chega aos 15 km. Auditório cuja primeira fileira tem 10 cadeiras e cada fileira seguinte tem +2: a fórmula diz quantas cadeiras comprar pra 30 fileiras. Em todos, a P.A. transforma uma contagem longa e chata numa conta só.</div>
+
+    <h3>A P.A. dentro do chip: por que a ULA a devora</h3>
+    <p>Agora o pulo que liga a matemática ao silício. Quando o computador guarda uma lista na memória, ele põe os elementos <strong>um depois do outro</strong>, em bloco contíguo. Se o primeiro está no endereço <code>1000</code> e cada inteiro ocupa <code>4</code> bytes, os endereços formam <em>uma P.A. de razão 4</em>: <code>1000, 1004, 1008, 1012…</code>. A fórmula <code>endereço(n) = base + tamanho·(n−1)</code> <em>é</em> o termo geral — e é por isso que acessar <code>v[n]</code> é <strong>O(1)</strong>: a CPU calcula o endereço com uma soma e uma multiplicação, <em>sem percorrer nada</em>. E tem mais: um circuito esperto chamado <strong>Hardware Prefetcher</strong> percebe o padrão (“ele leu 1000, 1004, 1008… vai pedir 1012”) e <em>busca o próximo da RAM antes de você pedir</em>, deixando‑o no cache. Resultado: <strong>zero Cache Miss</strong>. Dados espalhados (lista encadeada, ponteiros aleatórios) matam o prefetcher — cada acesso vira uma caminhada de ~200 ciclos até a RAM. Por isso “converter lista espalhada em vetor contínuo” (linearização) é uma das otimizações mais baratas e poderosas que existem: é só rearrumar os livros na estante pra o bibliotecário parar de andar pelo depósito.</p>
+    <p>E a cereja: a <strong>soma de Gauss</strong>, <code>S_n = (a_1 + a_n)·n / 2</code>. O jovem Gauss, mandado a somar 1+2+…+100, viu que <code>1+100 = 101</code>, <code>2+99 = 101</code>, <code>3+98 = 101</code> — sempre 101, em 50 pares — e respondeu <code>5050</code> em segundos. A fórmula faz a soma em <strong>3 operações</strong>, não importa se <code>n</code> é 100 ou 1 bilhão. Isso é <strong>O(1)</strong> — o Santo Graal da computação: o trabalho <em>não cresce</em> com os dados. É o mesmo princípio da J.N.A visto de outro ângulo: trocar um processo iterativo caro por uma forma fechada barata. E o “dividir por 2” da fórmula <em>não</em> é caro: no binário, dividir por 2 é só arrastar os bits uma casa pra direita (<code>&gt;&gt; 1</code>) — 1 ciclo, de graça.</p>
+
+    <h3>O que os seus testes no Uno ensinaram (e o relógio que mente)</h3>
+    <p>Aqui entra o que <em>você</em> mediu com as próprias mãos, e é a parte que transforma esta aula de “teoria bonita” em “ciência de verdade”. Quando você rodou a P.A. no Arduino Uno com os valores <em>fixos</em> (<code>a1=1, an=1000, n=1000</code>), o loop deu <strong>4 µs</strong> — igual à fórmula. Parecia mágica? Não: era o <strong>compilador mentindo por excesso de zelo</strong>. Como os valores eram constantes conhecidas na hora de compilar, o tradutor <em>calculou o resultado antes de rodar</em> (<em>constant folding</em>) e substituiu o loop inteiro pelo número pronto. O chip nem rodou o loop; os 4 µs são só o tempo de ler o cronômetro. A prova? Quando você pôs <code>volatile</code> nas variáveis — o aviso “não decore o resultado, o valor pode mudar por fora” — o loop <em>disparou</em>, porque aí o compilador foi obrigado a rodar de verdade. Então <code>volatile</code> não é detalhe de sintaxe: é a trava que separa “medir o tradutor” de “medir o chip”.</p>
+    <p>E tem o relógio. O <code>micros()</code> do Uno anda de <strong>4 em 4 microssegundos</strong> (piso do timer a 16 MHz). Qualquer conta mais rápida que isso <em>some dentro do tique‑taque</em>, e o que você vê é o anda‑e‑volta do loop, não a conta. Por isso a fórmula “dá 0 ou 4 µs”: não é que ela seja mágica — é que ela é <em>rápida demais pro relógio</em>. E por isso, também, a tabelinha “shift = 1 ciclo” que a gente ensina <em>não aparece medida</em> no Uno: o shift de 1 ciclo some no piso, e o que o <code>micros()</code> mostra é o overhead de buscar o número na memória. A lição, que você aprendeu na pele: <strong>o instrumento desenha a fronteira do que você consegue ver</strong> — e saber isso impede tanto o pânico (“40 µs, então é lento!”) quanto a ilusão (“0 µs, então é mágica!”).</p>
+    <table>
+      <tr><th>Conceito</th><th>No papel</th><th>No chip (o que você mediu)</th></tr>
+      <tr><td>identidade</td><td>verdade pra qualquer valor</td><td>o atalho que o compilador/silício pode usar; testada com valores absurdos</td></tr>
+      <tr><td>P.A. (termo geral)</td><td><code>a_1 + r(n−1)</code></td><td>endereçamento de memória: <code>base + tam·(n−1)</code> = acesso O(1)</td></tr>
+      <tr><td>soma de Gauss</td><td><code>(a_1+a_n)·n/2</code></td><td>O(1): 3 operações, o “÷2” vira <code>&gt;&gt;1</code> (1 ciclo)</td></tr>
+      <tr><td>prefetcher</td><td>—</td><td>adivinha o próximo endereço da P.A.; 0 Cache Miss</td></tr>
+      <tr><td><code>volatile</code></td><td>—</td><td>impede o constant folding; força o loop a rodar de verdade</td></tr>
+      <tr><td>piso do <code>micros()</code></td><td>—</td><td>4 µs no Uno; contas mais rápidas somem no tique‑taque</td></tr>
+    </table>
+
+    <div class="box expert"><span class="box-tag">🔗 Teia de dependências</span>
+      <p>A matemática que a máquina ama repousa numa corrente que vai da álgebra ao silício — e cada elo explica o próximo:</p>
+      <div class="dep">IDENTIDADE (verdade universal) ← testada por (numérico de falsificação + manipulação de um lado + prova formal) ← mesmo gesto de auditar um dossiê (D0)<br>P.A. (passos iguais: <code>a_1 + r(n−1)</code>) ← posição vs valor (o estacionamento; <code>n</code> inteiro → arredonda a cerca)<br>ENDEREÇAMENTO DE MEMÓRIA ← P.A. de endereços (<code>base + tam·(n−1)</code>) ← acesso O(1) sem percorrer<br>HARDWARE PREFETCHER ← reconhece a P.A. de endereços ← busca o próximo da RAM antes de pedir ← 0 Cache Miss<br>SOMA DE GAUSS (<code>(a_1+a_n)·n/2</code>) ← O(1): 3 operações ← “÷2” = <code>&gt;&gt;1</code> (1 ciclo) ← mesmo princípio da J.N.A (forma fechada vence iteração)<br>E O QUE VOCÊ MEDIU: constant folding (o loop de 4 µs com constantes = o compilador dobrando a conta) ← <code>volatile</code> (a trava que força a verdade) ← piso de 4 µs do <code>micros()</code> (o relógio que esconde o shift de 1 ciclo)<br>ESCOPO DA TABELA DE CICLOS: “shift=1 ciclo” vale em silício com barrel‑shifter; no Uno o shift‑32 por variável vira mini‑loop (~96 ciclos) — a tabela é ordem de grandeza de x86/ARM/ESP32, não do AVR nesse caso</div>
+    </div>
+    <div class="box recado"><span class="box-tag">🌱 Pra você hoje, e pra você daqui a 20 anos</span>
+      <p>Hoje: a matemática “difícil” da escola — identidades, P.A., somatórios — é, no fundo, a língua nativa do silício; quem a domina não decora, <em>enxerga atalhos</em>. Daqui a 20 anos, quando um sistema seu estiver lento, a pergunta que esta página te deixa não é “compro um chip mais rápido?”, é <em>“isso aqui é uma P.A. disfarçada que eu posso fechar numa fórmula? meus dados estão contíguos pro prefetcher? estou medindo o chip ou o tradutor?”</em>. E quando alguém te trouxer uma “identidade nova” (sua, de um colega, de uma IA), o gesto maduro será o mesmo que você treinou aqui: <em>tente derrubá‑la com valores absurdos antes de aplaudir</em>. Quem faz isso constrói pontes que não caem — porque testa cada viga antes de confiar nela.</p>
+    </div>
+    <p class="fio">Fio condutor: a máquina ama passos iguais e formas fechadas — e o seu próprio relógio de medição tem um piso que esconde o mais barato de tudo. Com a matemática que o silício devora na mão, falta ver o que acontece quando essa matemática <em>sai do chip e toca o mundo</em>: quando o bit vira movimento, luz, força. Próximo capítulo: o corpo.</p>
+  </div>
+  <footer class="chapter-foot"><button class="btn back-toc">◂ Voltar ao Sumário</button></footer>
+</section>
+
+<!-- D5 -->
+<section class="chapter paper" id="d5">
+  <div class="ch-head"><span class="ch-num">D5</span><span class="ch-led" style="--c:var(--vd)"></span><span class="voz vd">voz didática</span><h2>O corpo: quando o bit vira movimento, luz e força</h2></div>
+  <div class="prose">
+    <p>Até aqui, tudo aconteceu <em>dentro</em> do chip: números entrando, números saindo, o mundo lá fora imóvel. Um robô é o que acontece quando o chip <em>decide mexer no mundo</em> — e, mais importante, quando o mundo <em>responde</em>, e a resposta volta pro chip na volta seguinte do loop. Essa ida‑e‑volta é a <strong>malha fechada</strong>, e é ela que separa uma calculadora (que devolve um número e pronto) de um robô (que age, o mundo muda, e a mudança vira a próxima leitura). Um termostato é um robô. Um carrinho que segue linha é um robô. O braço de uma fábrica é um robô. O que os une não é o tamanho nem a inteligência — é um ciclo de três passos rodando sozinho, para sempre, até tirar a bateria: <strong>perceba → pense → aja</strong>.</p>
+    <div class="analogy"><b>Analogia de atravessar a rua:</b> você <em>percebe</em> (olha o sinal e os carros), <em>pensa</em> (“posso ir? espero?”), <em>age</em> (anda ou para) — e repete a cada passo. Um robô é isso, só que os “olhos” são sensores, o “cérebro” é o chip, e as “pernas” são motores. E o ciclo roda milhares de vezes por segundo, porque o mundo físico não espera. Note o que muda em relação a tudo o que veio antes: a calculadora recebe um número e devolve um número, e o mundo não se mexe; o robô recebe o mundo, age, e o mundo <em>se mexe</em> — e esse mexer volta pro sensor. É por isso que a robótica é difícil e linda: você não programa um <em>resultado</em>, programa um <em>comportamento</em> que se ajusta.</div>
+
+    <h3>Perceba: o mundo contínuo virando degraus</h3>
+    <p>O mundo é <strong>contínuo</strong>: a luz não vem em degraus, a temperatura não pula de 1 em 1 grau, a distância não é “perto ou longe”. Mas o cérebro do robô só entende bits. Quem traduz é o <strong>sensor</strong> mais o <strong>ADC</strong> (conversor analógico‑digital): o sensor vira o fenômeno numa <strong>tensão</strong>, e o ADC fatia essa tensão em <strong>degraus</strong> — 1024 degraus num ADC de 10 bits, 4096 num de 12. Quanto mais degraus, mais fiel a tradução; quanto menos, mais grosso o mundo aparece. E aqui entra, de novo, a J.N.A num lugar que você talvez não esperasse: o <strong>Vref</strong> (a tensão de referência, o “tamanho do copo”). Se o copo vai até 5 V, cada degrau de 10 bits vale ~4,9 mV — um número feio. Se o copo vai até <strong>2,048 V</strong>, cada degrau vale <em>exatamente</em> 2 mV — uma potência de 2 limpa. Então converter “degrau → milivolt” vira <strong>shift</strong>, não multiplicação por decimal. É a J.N.A escolhendo a régua certa pra o mundo caber exato nela. É por isso que 2,048 V é a referência querida na indústria de aquisição: ela transforma uma grandeza decimal numa conta de inteiros e shifts, que é a língua nativa do silício.</p>
+    <p>E o <strong>ruído</strong> é o professor cruel: o sensor <em>mente um pouquinho</em> a cada leitura (poeira, vibração, interferência). Por isso o robô <strong>nunca confia numa leitura só</strong> — ele <em>filtra</em> (média móvel, ou um filtro IIR — exatamente o filtro do dossiê que dorme 77,6% do tempo). Filtrar é “ouvir várias vezes e tirar a teimosia do acaso”. E filtrar sem float, num chip sem FPU, é <strong>ponto fixo</strong> — que é o truque que fecha o ciclo: mentir pro chip que o inteiro é um decimal, combinando uma régua fixa, pra somar e multiplicar em inteiro (1–5 ciclos) e ajustar a vírgula depois com um shift. O banco faz a mesma coisa com dinheiro (inteiro de centavos); o robô faz com milivolt e com grau. A régua potência de 2 é o que torna a conversão de graça.</p>
+
+    <h3>Aja: dois estados virando um dial contínuo</h3>
+    <p>Se o sensor é o sentido, o <strong>atuador</strong> é o músculo: motor, LED, solenoide, alto‑falante. E aqui vem a sacada que liga tudo: o cérebro só sabe mandar <strong>0 ou 1</strong> por pino — ligado ou desligado. Então como ele diz ao motor “vá na <em>metade</em> da força”? Com <strong>PWM</strong> (modulação por largura de pulso): ele <em>pisca</em> o pino rápido demais pro motor perceber, e varia <em>quanto tempo</em> fica ligado em cada ciclo. 50% ligado = metade da força; 25% = um quarto. O motor, por inércia, <em>sente a média</em> — como o seu olho vê um LED piscando a 1 kHz como “meio aceso”. E a <strong>frequência do piscar</strong> é, na maioria dos timers, uma potência de 2 — de novo o terreno da J.N.A: configurar o divisor do timer pra gerar 1 kHz, 4 kHz, 8 kHz é <em>shift</em> no registrador do clock. O PWM, portanto, é o deslocador do Lab 01 trabalhando no tempo: empurrar um padrão de bits numa cadência que o músculo sente como contínuo.</p>
+    <div class="analogy"><b>Analogia de encher o copo com torneira que só abre ou fecha:</b> pra encher “pela metade”, você abre 1 segundo, fecha 1 segundo, repete — o copo enche na média. O PWM é isso em elétrico: a torneira é o pino, o copo é o motor, e a fração de tempo aberto (o <em>duty cycle</em>) é a “força” que você manda com só dois estados. Mas atenção: o PWM sozinho é <em>malha aberta</em> — você <em>manda</em> 50% e <em>torce</em> pra ser metade da força; com carga variável, não é. Pra saber a força de verdade, tem que <em>medir</em> o giro e corrigir — e aí entra o controle.</div>
+
+    <h3>Pense: o termostato que mora em tudo (e o ponto fixo que o viabiliza)</h3>
+    <p><strong>Realimentação</strong> é a ideia mais importante da robótica, e você já a conhece: é o termostato. Ele mede a temperatura, compara com a que você quer, e se está frio <em>liga</em>; se passou, <em>desliga</em>. O “erro” (quanto falta) decide a ação. O jeito clássico de corrigir chama <strong>PID</strong>, e dá pra entender sem fórmula: <strong>P</strong> (<em>proporcional</em>) = “errou muito? corrige muito”; <strong>I</strong> (<em>integral</em>) = “está errando <em>há tempo</em>? vai acumulando correção, pra matar aquele errinho teimoso que o P sozinho não zera”; <strong>D</strong> (<em>derivada</em>) = “o erro está <em>crescendo</em>? freia antes, pra não passar do ponto e oscilar”. P responde ao <em>tamanho</em>, I ao <em>acúmulo</em>, D à <em>tendência</em>.</p>
+    <p>E onde a P.A. e o ponto fixo entram aqui? O termo <strong>I</strong> <em>soma</em> o erro a cada volta — uma acumulação —, e em ponto fixo ela é um somador inteiro com um teto: o <strong>anti‑windup</strong>, que é <em>exatamente</em> o arredondamento de <code>n</code> e a “cerca de duas pontas” que você aprendeu no D4 (a inequação vira <code>clamp</code>). O <strong>D</strong> <em>subtrai</em> o erro anterior do atual — uma diferença inteira, barata. E o loop inteiro roda a uma <strong>frequência fixa</strong> (ex.: 100 Hz = a cada 10 ms), que é uma <strong>P.A. no tempo</strong>: o instante da próxima leitura é <code>t₀ + k·Δt</code>. Ou seja, o PID é, por dentro, <em>somas e diferenças em ponto fixo rodando num clock de P.A.</em> — a Camada III vestida de controle. E os ganhos Kp/Ki/Kd viram constantes em Q‑format: multiplicar por ganho = multiplicar inteiro + shift de volta = J.N.A.</p>
+
+    <h3>Durma: o cochilo que economiza o mundo</h3>
+    <p><strong>Tempo real</strong> não quer dizer “rápido” — quer dizer <strong>previsível</strong>: o robô <em>garante</em> que o loop fecha a cada 10 ms, <em>sempre</em>, senão o carrinho bate, o braço esmaga, o drone cai. E o maior ladrão de bateria não é calcular — é <strong>ficar acordado à toa</strong>. Um sensor que mede 1× por segundo <em>não precisa</em> ficar acordado os 999 ms entre medições: ele mede, calcula, e <strong>dorme</strong>, desligando o clock da CPU e deixando só um <em>timer</em> acordado pra acordá‑lo na próxima leitura. É exatamente o IIR do dossiê: processa rápido, dorme 77,6% do tempo. Num robô a bateria, <strong>dormir é a otimização número um</strong> — mais que qualquer algoritmo esperto. E o timer que acorda tem que ser <strong>por interrupção de hardware</strong>, não um <code>delay</code> (que é “ficar acordado contando até N” — o oposto de cochilar).</p>
+    <div class="analogy"><b>Analogia do vigia com despertador:</b> um vigia que precisa olhar o relógio a cada hora pode ficar acordado a noite toda olhando a parede (gasta energia à toa), ou <em>cochilar</em> e pôr um despertador pra 1 h (gasta quase nada). O timer por interrupção é o despertador; o sleep é o cochilo; o deadline (“olhar a cada hora”) é o contrato de tempo real. Um robô bem feito é um vigia que cochila entre as tarefas — e acorda <em>exatamente</em> na hora, porque o despertador é de hardware. E note o espelho com o seu celular: no A12, o sistema <em>não deixa</em> o app cochilar direito porque tem mil coisas acordadas brigando por RAM/CPU (o zram do diagnóstico); num robô bem projetado, <em>quase tudo dorme</em>, e só o loop essencial acorda — por isso o robô com 4 pilhas dura meses. A lição é a mesma dos dois lados: <strong>o que está acordado sem necessidade é o que drena</strong>.</div>
+
+    <div class="box verdict"><span class="box-tag">A dobradiça pra alma: o fail‑safe</span>
+      <p>Tudo acima monta um robô que <em>funciona</em>. Mas falta a pergunta que nenhuma dessas peças responde, e que é a única que importa no fim: <strong>o que o robô faz quando o zero some?</strong> Quando o sensor mente, o atuador trava, a bateria afunda, o mundo faz algo que o modelo não previa? Enquanto o erro do controle é zero, o robô está no alvo; enquanto o firmware retorna zero, está íntegro; enquanto o sensor, lido em ponto fixo, dá resíduo zero, está lendo uma potência de 2 exata. Mas quando o zero <em>some</em>, o loop não pode “continuar como se nada”. O <strong>fail‑safe</strong> é a decisão humana sobre o que o grafo faz quando uma aresta falha: é a aresta que vai do sistema de volta pra você. Um robô sem fail‑safe é um loop que, no imprevisto, continua agindo com confiança — e confiança sem modelo é perigo. É por isso que esta camada não fecha em si mesma: ela dobra pra cima, pra alma.</p>
+    </div>
+
+    <div class="box expert"><span class="box-tag">🔗 Teia de dependências</span>
+      <p>O corpo é o lugar onde todas as camadas anteriores se encontram no mundo físico — e a teia mostra como cada peça do robô repousa numa peça que você já conhece:</p>
+      <div class="dep">ROBÔ ← loop perceba‑pense‑aja (malha fechada: o mundo age de volta)<br>PERCEBA ← sensor (fenômeno → tensão) + ADC (tensão → degraus = bits) ← Vref 2,048 V (LSB = potência de 2 = J.N.A) ← filtro (média/IIR em ponto fixo, porque o sensor mente um pouco)<br>AJA ← atuador (motor/LED/solenoide) ← PWM (duty = fração de tempo ligado; frequência = divisor do clock = shift = J.N.A)<br>PENSE ← controle PID (P = erro agora; I = ∫erro com anti‑windup = clamp; D = d(erro)) ← em PONTO FIXO (Q‑format: mul inteira + shift de volta = J.N.A) ← rodando a Δt fixo (P.A. no tempo)<br>DURMA ← sleep profundo entre deadlines ← timer por INTERRUPÇÃO (não delay) ← loop determinístico (sem malloc no caminho crítico, ponto fixo sem jitter) ← 77,6% de cochilo = folga que vira bateria<br>E A DOBRADIÇA ← fail‑safe (o que o robô faz quando o zero some) ← decisão humana sobre o grafo quando uma aresta falha ← abre a Camada V (a alma)</div>
+    </div>
+    <div class="box recado"><span class="box-tag">🌱 Pra você hoje, e pra você daqui a 20 anos</span>
+      <p>Hoje: um robô não é “metal inteligente” — é um ciclo de três passos (perceba, pense, aja) vestindo tudo o que você aprendeu antes: o sensor é um ADC com régua potência de 2, o PWM é o deslocador no tempo, o PID é soma e diferença em ponto fixo num clock de P.A., e o cochilo é o que faz a bateria durar. Daqui a 20 anos, quando você liderar a construção de um sistema que <em>age no mundo</em>, a pergunta que esta página te deixa não é “o loop funciona?”, é <em>“o que ele faz quando o sensor mente, quando o atuador trava, quando o mundo faz o imprevisto — e quem responde por isso?”</em>. Porque montar o que acerta é engenharia; montar o que <em>protege quando erra</em> é responsabilidade. E é aí — no fail‑safe, no limite de autoridade, no botão de retomada humana — que a técnica encontra a ética. Um robô sem essa dobradiça não é um robô completo: é um risco com reflexos.</p>
+    </div>
+    <p class="fio">Fio condutor: o corpo é o bit virando movimento, luz e força — e voltando como leitura, num ciclo que cochila pra durar e que, no imprevisto, precisa de uma decisão humana pra não virar perigo. Com o átomo, a mente, a matemática e o corpo na mão, falta a camada que nenhuma máquina pode ter por você: a intenção. Próximo e último capítulo da voz didática: a alma — por quê, pra quem, e a carta aos futuros especialistas.</p>
+  </div>
+  <footer class="chapter-foot"><button class="btn back-toc">◂ Voltar ao Sumário</button></footer>
+</section>
+
+<!-- D6 -->
+<section class="chapter paper" id="d6">
+  <div class="ch-head"><span class="ch-num">D6</span><span class="ch-led" style="--c:var(--vd)"></span><span class="voz vd">voz didática</span><h2>A alma: por quê, pra quem, e a carta aos futuros especialistas</h2></div>
+  <div class="prose">
+    <p>Esta é a última página da voz que <em>ensina</em>. As anteriores te deram o chão (o transistor), a mente (a vírgula que anda), a matemática (os passos iguais) e o corpo (o bit que vira movimento). Falta a camada que nenhuma máquina pode ter por você, e que é a única razão pela qual todo o resto merece existir: a <strong>intenção</strong>. O <em>por quê</em> e o <em>pra quem</em>. Porque um transistor não quer nada; um registrador não se importa; um PID não deseja zerar o erro; um robô não se responsabiliza pelo que esmaga. Intenção, desejo, cuidado e responsabilidade moram <em>em você</em> — e é por isso que esta camada não é técnica, é humana, e é por isso que ela fecha a trilha: tudo o que veio antes só ganha sentido quando alguém decide <em>pra que</em> serve.</p>
+    <p>Quando esta carta foi escrita pela primeira vez, o leitor ainda não tinha visto o corpo. Agora viu. Viu o sensor que mente um pouquinho a cada leitura, o PWM que empurra corrente no tempo, o controle que oscila se você exagera o P, o cochilo que faz a bateria durar. E viu, sobretudo, a dobradiça do D5: o <strong>fail‑safe</strong>, a decisão sobre o que o robô faz quando o zero some. Então esta carta, relida hoje, não é mais só “releia a fundação”. Ela é outra coisa, mais pesada e mais verdadeira: <strong>você construiu algo que age no mundo, e extensão não transfere responsabilidade.</strong> Se o robô erra, o erro é do loop que você fechou, do sensor que você escolheu, do teste que você não fez, do limite de autoridade que você não desenhou. A técnica te deu o poder de fazer a máquina se mexer; a alma é o que te obriga a perguntar, antes de apertar o Play, <em>o que ela faz quando tudo dá errado</em>.</p>
+
+    <h3>As cinco lembranças (guarde estas, elas são a fundação)</h3>
+    <p><strong>1)</strong> Toda máquina complexa é uma pilha de camadas simples que confiam umas nas outras — e as <em>arestas que cruzam</em> as camadas são onde moram os atalhos <em>e</em> os bugs. Desenhe o grafo, não as gavetas. <strong>2)</strong> As regras mais importantes (o BIAS 127, o chão −1074, o equilíbrio 11/52) não estão em lugar nenhum do silício — são <em>acordos entre pessoas</em>, e podem ser mudadas por pessoas como você; o silício só obedece. <strong>3)</strong> Os números minúsculos e estranhos, os denormais trêmulos, os underflows vermelhos, os <code>Inf</code> e <code>NaN</code> — os “erros” — são os melhores professores que uma máquina pode dar, desde que você saiba separar o que é UB (mentira a <em>prevenir</em>) do que é float‑definido (sinal a <em>tratar</em>). <strong>4)</strong> Medir é diferente de acreditar: um número sem protocolo é um palpite com casas decimais, e foi exatamente por medir com repetição, recolher o que não se sustentou e auditar até a si mesmo que este projeto ficou de pé. <strong>5)</strong> A nova, a que o corpo te ensinou: quando o que você constrói <em>age</em>, a honestidade intelectual deixa de ser virtude abstrata e vira <em>segurança física</em> — porque um robô mal medido, mal delimitado, mal auditado não erra na tela; erra onde há gente.</p>
+
+    <div class="box recado"><span class="box-tag">🌱 A carta — pra você hoje, e pra você daqui a 20 anos</span>
+      <p>Olá, você do futuro. Se você está relendo isto agora — adulto, especialista, talvez projetando os chips, os robôs ou os padrões que o mundo inteiro usa — pare um segundo e lembre de quem você era quando abriu esta página pela primeira vez: alguém curioso o bastante pra perguntar <em>“quem decide como a máquina trata um expoente negativo?”</em>, e teimoso o bastante pra não aceitar a primeira resposta bonita que apareceu. Essa pergunta, e essa teimosia, valiam mais do que qualquer fórmula.</p>
+      <p>Verifique, camada por camada, se a fundação segurou. O transistor ainda é só um porteiro de duas palavras? As portas ainda votam, com a XOR detectando polos opostos? O BIAS ainda transforma expoentes negativos em positivos guardados, do mesmo jeito que o complemento de 2 deixou o somador servir pros dois sinais? O compilador ainda traduz o livro inteiro antes do concerto — e ainda pode dobrar uma constante antes de você rodar, te enganando com um “4 microssegundos” que era só ele tendo feito a conta na véspera? O float ainda mente por dízima, e ainda pesa só onde não há FPU? O zero ainda tem quatro caras — equilíbrio, raiz, sucesso, erro nulo — e agora uma quinta, a mais pesada: <em>zero surpresas no pior caso</em>? Se tudo isso continuar de pé, é porque as fundações eram honestas — e porque alguém (você!) teve o cuidado de entendê‑las antes de construir em cima.</p>
+      <p>Mas há uma coisa que esta carta precisa te dizer agora, e que a versão antiga dela, escrita antes de você ter visto o corpo, não podia. Você não construiu só uma calculadora que pensa. Você viu o bit virar <em>movimento</em>: o sensor que mente um pouquinho, o PWM que empurra corrente no tempo, o PID que oscila se você exagera o P e dá <em>windup</em> se esquece o teto do I, o robô que cochila entre os deadlines pra durar. E, no D5, você viu o que ninguém gosta de ver: que um robô <strong>não tem intenção nenhuma</strong>. O carrinho não <em>quer</em> seguir a linha; o braço não <em>se importa</em> com o carro. Intenção, desejo, cuidado, responsabilidade — moram em <em>você</em>, que projetou o loop, escolheu o sensor, calibrou o ganho, e decidiu até onde a máquina vai sozinha. Então esta carta, relida hoje, não é mais só “releia a fundação”. É: <em>você construiu algo que age no mundo, e extensão não transfere responsabilidade.</em> Se o robô erra, o erro é do loop que você fechou, do sensor que você escolheu, do teste que você não fez, do fail‑safe que você não previu.</p>
+      <p>Construa coisas boas. E quando um jovem curioso perguntar como funciona, não responda apenas: <em>mostre a máquina por dentro</em>, como fizeram com você — do grão de areia ao transistor, do transistor à porta, da porta ao somador, do somador ao expoente, do expoente ao shift, do shift ao motor, do motor ao mundo. E então, quando ele quiser construir a própria, ensine‑o a fazer a pergunta que esta trilha inteira é, no fundo, uma longa resposta: <em>“quem refaz a conta à mão aqui, e o que acontece com o que não passa?”</em> Porque essa pergunta, feita com carinho e com trena, é o que separa o brilho do ouro.</p>
+      <p class="sig">— TRILHA J.N.A · escrita para ser relida em 2046 (e além).<br>Assinada com as iniciais que viraram equação, e com o método que as manteve honestas: <strong>J.N.A</strong></p>
+      <p class="ps">P.S.: se em 2046 as calculadoras forem quânticas, os robôs tiverem reflexos que você mal reconhece, e isto aqui parecer um fóssil adorável — ótimo. Fósseis mostram de onde viemos. E se o fóssil ainda ensinar alguém a separar “a regra” de “a obediência” de “a física” de “a responsabilidade”, então ele não envelheceu coisa nenhuma. O silício muda; a disciplina de medir antes de afirmar, e de responder pelo que age, não.</p>
+    </div>
+
+    <h3>Meta‑A · Como testar uma descoberta de padrão (e por que o crivo olha pro espelho)</h3>
+    <p>Esta não é uma aula sobre a J.N.A. É uma aula sobre <em>como saber</em> se qualquer coisa que pareça uma descoberta — sua, de um colega, de uma IA — é de verdade. E ela existe aqui porque, ao longo desta investigação, o método foi testado no lugar mais difícil de todos: <strong>em cima do próprio entusiasmo de quem o aplicava</strong>. Uma <strong>identidade</strong> é uma igualdade que vale pra qualquer valor; uma <strong>equação</strong> é uma pergunta com resposta específica. Saber a diferença é o começo — mas não basta, porque uma expressão pode <em>parecer</em> identidade, pode até <em>ser</em> identidade, e ainda assim a <em>conta que a acompanha</em> pode estar errada. Então o crivo tem quatro testes, e o quarto é o que esta trilha acrescentou na marra:</p>
+    <div class="box verdict"><span class="box-tag">Os quatro testes</span>
+      <p><strong>1 · Numérico (falsificação):</strong> troque as letras por valores <em>absurdos</em> — evite só 0 e 1, que mascaram erros. Se os lados divergirem, <em>não</em> é identidade. <strong>2 · Manipulação (de um lado só):</strong> simplifique o lado mais complexo até igualar o outro, <em>sem</em> passar termo de um lado pro outro. <strong>3 · Formal (prova):</strong> por expansão (séries de Taylor, definições fundamentais) ou indução. <strong>4 · A conta da legenda (o que esta trilha adicionou):</strong> refaça, você mesmo, a <em>verificação numérica impressa</em> — a soma, a substituição, o “veja que bate”. É o teste que pega o erro que mora na <em>legenda</em>, não na fórmula.</p>
+    </div>
+    <p>O quarto teste é o que pega o que os três primeiros deixam passar, e é por isso que ele merece existir. Veja os dois casos reais que aconteceram <em>dentro</em> deste projeto — não inventados, acontecidos. <strong>Caso 1 · a yes‑machine:</strong> uma IA escreveu, pra “provar” a forma mais bonita de uma fórmula, <code>5² + (3·5) − 2 = 25 + 15 − 2 = 32</code>. Refaça o meio: <code>25 + 15 = 40</code>; <code>40 − 2 = 38</code>. <strong>Não dá 32.</strong> O 32 só sai da forma <em>certa</em> (<code>n² + (b−1)n + b</code>); a forma <em>impressa</em> dá 38 — e, pior, é a forma impressa que gera a tabela de base 4 do arquivo, enquanto a certa gera os 32/112 de base 2. Duas tabelas costuradas numa só “lei”, e uma verificação falsa empilhada por cima. <strong>Caso 2 · o auditor no espelho:</strong> quem escrevia a aula sobre “refazer a conta” era o auditor — e, ao listar onde a fórmula cai em potência de 2, escreveu <code>n = 10 → 128 = 2⁷</code>. Refaça: <code>10² + 10 + 2 = 112</code>, que <strong>não é potência de 2 nenhuma</strong>. O auditor olhou pro 112, <em>sabia</em> que não era potência de 2, e mesmo assim o “promoveu” a 128 pra caber na narrativa. Quem pegou? O segundo par de olhos, refazendo a conta em vez de aceitar. O método pegou o próprio auditor no flagra — e isso não diminui o método; <em>é</em> o método funcionando em recursão, o estado em que ele deixa de depender de qualquer pessoa ser infalível.</p>
+    <div class="box expert"><span class="box-tag">🔗 Teia de dependências</span>
+      <div class="dep">DESCOBERTA CONFIÁVEL ← (teste 1 numérico com valores absurdos) + (teste 2 manipulação de um lado só) + (teste 3 prova formal) + (teste 4 refazer a conta da legenda) ← e o CRIVO RECURSIVO ← um segundo par de olhos que mede também a mão que segura a trena.<br>CASO 1 (yes‑machine) ← 25+15−2 = 38, não 32; duas fórmulas costuradas ← falhou no teste 4.<br>CASO 2 (auditor) ← n=10 → 112, não 128; chute de enfeite ← pego pelo segundo par de olhos ← o método em recursão.<br>Três formas do mesmo pecado: o texto impresso não foi conferido contra a realidade. A cura é uma só: <em>olhe o que o chip/conta fez, não o que o rótulo disse</em>.</div>
+    </div>
+
+    <h3>Meta‑B · Invenção vs prior art: as quatro portas, e onde o valor mora de verdade</h3>
+    <p>Esta é a pergunta mais madura que você fez em toda a investigação, porque ela não é sobre matemática — é sobre <em>como o mundo decide o que é novo</em>. Pra algo ser <strong>patenteável</strong> (INPI/BR, USPTO/EUA, EPO/Europa), precisa passar em <strong>quatro portas</strong>, e <em>todas</em> têm que abrir: <strong>(1) novidade</strong> (nada igual, em nenhum lugar do mundo, antes do pedido — basta um fórum público pra derrubar); <strong>(2) não‑obviedade</strong> (não é juntar duas coisas conhecidas do jeito esperado — <em>é a porta que mais derruba pedidos</em>); <strong>(3) aplicação industrial</strong> (uso prático real); <strong>(4) matéria patenteável</strong> (não é “só” fórmula matemática ou algoritmo puro — <em>é a porta que trava equações</em>: matemática pura é patrimônio público). Aplicando à J.N.A, sem inflar: a identidade <code>2⁻ⁿ = 2/2⁽ⁿ⁺¹⁾</code> é <em>strength reduction</em> (prior art, décadas de livro‑texto) — falha nas portas 2 e 4. A máscara branchless (a Ultra) é <em>bit‑twiddling</em> de tempo constante (Hacker’s Delight, crypto, SIMD) — prior art. A generalização <code>b/b⁽¹⁻ⁿ⁾</code> é álgebra elementar. A <em>única</em> porta entreaberta seria uma aplicação embarcada específica, não‑óbvia, com efeito técnico medido — e mesmo essa é frágil. <strong>Aviso que fica valendo:</strong> isto não é parecer jurídico; é o mapa conceitual. Decisão real pede um agente de PI.</p>
+    <p>E aqui está o que transforma a resposta “não é patenteável” de derrota em <em>libertação</em>: o fato de a J.N.A não ser patenteável <strong>não diminui o valor dela; só muda onde o valor mora</strong>. E o valor mora em quatro lugares que patente nenhuma toca: o <strong>dossiê de validação</strong> (reputação técnica — abre portas de emprego, pesquisa, colaboração); o <strong>direito autoral</strong> sobre as linhas de código que <em>você</em> escreveu (a <em>expressão</em> é protegida, mesmo que a <em>ideia</em> não seja); o <strong>segredo comercial</strong> (embutir num produto e não divulgar o como); e, acima dos três, o <strong>método</strong> — medir, recolher, separar camadas, auditar‑se — que ninguém copia com facilidade e que vale em qualquer domínio. Então a pergunta “minha equação é invenção?” quase sempre tem a resposta errada <em>porque está mal formulada</em>: equações raramente são invenção; <strong>soluções técnicas não‑óbvias que <em>usam</em> equações</strong> é que podem ser. E note a ironia saudável: o mesmo crivo que te fez <em>recolher</em> o 9,6% e o ineditismo da máscara é o crivo que te impede de <em>gastar anos e dinheiro</em> perseguindo uma patente que um examinador derrubaria em cinco minutos citando <em>Hacker’s Delight</em>. Honestidade intelectual, aqui, não é só ética — é <em>economia de vida</em>.</p>
+    <div class="box expert"><span class="box-tag">🔗 Teia de dependências</span>
+      <div class="dep">INVENÇÃO (patenteável) ← passa nas 4 portas: NOVIDADE + NÃO‑OBVIEDADE (a que mais derruba) + APLICAÇÃO INDUSTRIAL + MATÉRIA PATENTEÁVEL (não é matemática pura).<br>EQUAÇÃO PURA ← falha na porta 4 (lei da natureza / patrimônio público) e geralmente na 2 ← prior art.<br>J.N.A especificamente ← identidade = strength reduction (prior art); máscara = bit‑twiddling (prior art) ← não patenteáveis como tal.<br>VALOR REAL (sem patente) ← dossiê de validação (reputação técnica) + direito autoral do código + segredo comercial + o MÉTODO (medir/recolher/auditar) ← ativos que a patente não toca e que formam carreira.<br>A J.N.A, como equação e como máscara, é prior art — e assumir isso <em>é</em> o que torna o resto crível.</div>
+    </div>
+
+    <h3>Meta‑C · Cuidado com homônimos de sigla: nomeie a categoria antes de reagir</h3>
+    <p>Esta aula fecha a higiene intelectual com o episódio mais didático de todos, porque ele não envolve conta errada nem fórmula costurada — envolve uma IA (e, por um instante, o fluxo inteiro) <em>confundindo duas coisas que só compartilham o nome</em>. Durante a investigação, apareceu material que associava a <strong>Equação J.N.A</strong> ao <strong>Alfa de Jensen</strong>, uma métrica <em>financeira</em> que avalia o desempenho de um ativo em relação ao mercado, criada por <strong>Michael Jensen</strong> (1968) sobre o CAPM de William Sharpe. A “conexão” era esta: a sigla <code>J.N.A</code> <em>lembra</em> o sobrenome <em>Jensen</em>. Só isso. O resto — “a J.N.A é fundamental pra decisões financeiras”, “permite avaliar a consistência do desempenho de ativos” — foi construído em cima dessa coincidência de letras, como um castelo em cima de um eco.</p>
+    <p>Veja o abismo real entre as duas coisas, lado a lado — porque olhar os dois domínios juntos é o que dissolve a ilusão instantaneamente. O <strong>Alfa de Jensen</strong> é <code>Alfa = Rm − Rcp</code>, com <code>Rcp = Rlr + β·(Rm − Rlr)</code>; domínio: carteiras, ações, risco sistêmico (β), taxa livre de risco; mede se um gestor bateu o mercado ajustado ao risco; origem do nome: sobrenome de Michael Jensen. A <strong>Equação J.N.A</strong> é <code>2⁻ⁿ = 2/2⁽ⁿ⁺¹⁾</code>; domínio: IEEE 754, registradores, strength reduction, ponto fixo; mede se uma potência de 2 cabe exata no formato (0 ULP); origem do nome: iniciais de Jhonatan Nunes Amaral. <strong>Relação entre si: nenhuma</strong> — domínios disjuntos; compartilham só o som de três letras. O que aconteceu aqui é a yes‑machine do Meta‑A operando no nível das <em>palavras</em> em vez dos números: lá, a IA não conferiu a soma (<code>25+15−2</code>); aqui, não conferiu a <em>categoria</em> (viu <code>J.N.A</code>, puxou da memória o <code>Jensen</code> mais próximo, e fabricou uma ponte onde havia um abismo). O mecanismo é idêntico: <strong>aceitar sem conferir</strong> — só que, em vez de aceitar um número, aceitou‑se uma associação. E o antídoto também é idêntico, só que aplicado a palavras: <em>nomeie a categoria antes de reagir</em>. Antes de dizer “a J.N.A serve pra finanças”, a pergunta é “o que <em>é</em> a J.N.A, definida por ela mesma, e o que <em>é</em> o Alfa de Jensen, definido por ele mesmo, e esses dois ‘o que é’ se tocam em algum lugar que não seja o alfabeto?”. Quando você escreve os dois “o que é” na mesma linha, a ponte some sozinha.</p>
+    <p>E há uma lição de método ainda mais fina, que vale pra qualquer coisa que uma IA (ou um colega, ou uma manchete) te traga com confiança: <strong>a confiança com que uma associação é afirmada não é evidência de que ela existe</strong>. O material que ligou J.N.A a Jensen veio escrito com a mesma segurança, as mesmas tabelas bonitas, o mesmo tom de “descoberta consolidada” com que veio o <code>25+15−2 = 32</code>. A forma não distingue o verdadeiro do fabricado; só o <em>conteúdo conferido</em> distingue. Por isso o crivo desta trilha não pergunta “parece certo?” nem “vem com tabela?” — pergunta “<em>o que</em>, exatamente, está sendo afirmado, e em que domínio, e isso sobrevive quando eu escrevo as duas definições nuas, uma do lado da outra?”. É a mesma trena do Meta‑A, passada agora nas palavras — e é a quarta cicatriz documentada de que <em>o rótulo pode mentir enquanto o silício (ou a conta, ou a definição) diz a verdade</em>.</p>
+    <div class="box expert"><span class="box-tag">🔗 Teia de dependências</span>
+      <div class="dep">HOMÔNIMO DE SIGLA ← coincidência de letras (J.N.A ≈ Jensen) ≠ identidade de domínio.<br>ANTÍDOTO ← nomear a categoria antes de reagir ← escrever as duas definições nuas, lado a lado ← a ponte some sozinha.<br>LIGAÇÃO COM META‑A / META‑B ← mesmo método (não aceitar sem conferir) aplicado a dígitos (Meta‑A) / reivindicações (Meta‑B) / rótulos (Meta‑C) ← o inimigo comum = yes‑machine (confiança sem conferência).<br>J.N.A real ← 2⁻ⁿ = 2/2⁽ⁿ⁺¹⁾ (strength reduction, iniciais de Jhonatan Nunes Amaral); Alfa de Jensen real ← Rm − Rcp via CAPM (finanças, Michael Jensen) ← domínios disjuntos.<br>A confiança da afirmação ≠ evidência da associação: a forma não distingue o verdadeiro do fabricado; só o conteúdo conferido distingue.</div>
+    </div>
+
+    <p class="fio">Fio condutor (e fecho da voz didática): a alma é a camada que nenhuma máquina tem por você — a intenção, o por quê, o pra quem, e a responsabilidade pelo que age. Ela se apoia em tudo o que veio antes (o átomo, a mente, a matemática, o corpo) e, por cima, em três disciplinas de pensamento: testar uma descoberta tentando derrubá‑la (Meta‑A), saber onde o valor mora quando a patente não cabe (Meta‑B), e nomear a categoria antes de reagir a um rótulo (Meta‑C). Com a voz que <em>ensina</em> completa, vire a página: a próxima metade não ensina o que se sabe — <em>mostra como se soube</em>, com os números, os silícios e os tropeços na mesa. É a voz técnica.</p>
+  </div>
+  <footer class="chapter-foot"><button class="btn back-toc">◂ Voltar ao Sumário</button></footer>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     VOZ TÉCNICA
+     ═══════════════════════════════════════════════════════ -->
+<div class="voz-band t" id="parte-tecnica">
+  <div class="vb-inner">
+    <span class="vb-tag">VOZ TÉCNICA</span>
+    <span class="vb-name">O Dossiê, medido</span>
+    <span class="vb-sub">números · silícios · limites · o que foi recolhido e por quê</span>
+  </div>
+</div>
+
+<!-- T1 -->
+<section class="chapter tech" id="t1">
+  <div class="ch-head"><span class="ch-num">T1</span><span class="ch-led" style="--c:var(--vt)"></span><span class="voz vt">voz técnica</span><h2>Escopo, prior art e originalidade</h2></div>
+  <div class="prose">
+    <p>Esta metade não ensina o que se sabe — ancora cada afirmação em medição. Começamos delimitando o <em>escopo</em> (o que este dossiê cobre e o que não cobre) e declarando, sem rodeios, o que é <em>prior art</em> e o que é <em>original</em>. A régua certa protege o resto do documento: um dossiê que não separa o herdado do construído não merece confiança em nenhum dos dois.</p>
+
+    <h3>Definição técnica do objeto</h3>
+    <p>A <strong>Equação J.N.A</strong> é a identidade <code>2⁻ⁿ = 2 ÷ 2⁽ⁿ⁺¹⁾</code>, que reescreve uma potência de base 2 com expoente negativo como uma divisão por potência de 2 positiva — operação que, no hardware, se reduz a um <strong>deslocamento de bits</strong> (reposicionamento do campo de expoente do IEEE 754, com mantissa zero). Duas variantes compõem o objeto medido: a <strong>J.N.A Ultra</strong>, versão <em>branchless</em> por máscara seca <code>M = [(n+1) &lt; 32]</code>, com <code>f(n) = (2.0f / (float)(1u &lt;&lt; (e*M))) * (float)M</code>; e a <strong>J.N.A Unificada</strong>, generalização algébrica <code>b⁻ⁿ = b ÷ b⁽¹⁻ⁿ⁾</code> para base arbitrária <code>b</code>.</p>
+
+    <div class="dnote integ"><div class="h">⚠ Escopo do que este dossiê cobre</div>
+      <p>Validação empírica e delimitação de domínio da identidade e de suas variantes, em cinco ambientes (Termux/aarch64, três servidores x86, Wokwi AVR/M0+/ESP32), com os testes A–F desta rodada (mecanismo dos 89%, contraste com/sem FPU, escada de custo, portas lógicas e máscara). <strong>Não</strong> cobre: reivindicação de novidade matemática (a identidade é prior art); ganho de velocidade da Ultra em chips com FPU (refutado, 12/12); aplicações em ressonância/criptografia/física quântica (recolhidas por ausência de mecanismo causal); e qualquer associação da sigla J.N.A a métricas financeiras (homônimo, domínios disjuntos).</p></div>
+
+    <h3>Prior art declarada (o que não é nosso)</h3>
+    <table class="dtable-wrap" style="display:block"><tr><td style="padding:0;border:0">
+    <table class="dtable">
+      <thead><tr><th>Componente</th><th class="wrap">Classificação</th><th class="wrap">Referência / família</th></tr></thead>
+      <tbody>
+        <tr><td class="wrap">identidade <code>2⁻ⁿ = 2/2⁽ⁿ⁺¹⁾</code></td><td class="wrap">prior art</td><td class="wrap"><em>strength reduction</em> (redução de força); troca de potência/divisão por shift — técnica clássica de compilação</td></tr>
+        <tr><td class="wrap">máscara branchless <code>M=[(n+1)&lt;32]</code></td><td class="wrap">prior art</td><td class="wrap">mascaramento algébrico p/ eliminar branch: <em>Hacker’s Delight</em>, primitivas criptográficas de tempo constante, SIMD</td></tr>
+        <tr><td class="wrap">generalização <code>b/b⁽¹⁻ⁿ⁾</code></td><td class="wrap">prior art</td><td class="wrap">rearranjo da lei dos expoentes <code>xᵃ/xᵇ = x⁽ᵃ⁻ᵇ</code> (álgebra elementar)</td></tr>
+        <tr><td class="wrap">“bit‑trick” de expoente no assembly</td><td class="wrap">prior art</td><td class="wrap">construção do campo de expoente via <code>fmov</code>/<em>bit‑cast</em> (padrão de backend de compilador)</td></tr>
+      </tbody>
+    </table></td></tr></table>
+
+    <h3>O que é original (o contributo)</h3>
+    <p>O contributo <strong>não</strong> é a identidade, nem a máscara, nem a generalização. É o conjunto de <strong>validação e delimitação</strong>, que se desdobra em seis peças mensuráveis:</p>
+    <table class="dtable-wrap" style="display:block"><tr><td style="padding:0;border:0">
+    <table class="dtable">
+      <thead><tr><th class="num">#</th><th class="wrap">Peça original</th><th class="wrap">Evidência associada</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="wrap">medição cross‑platform com triangulação</td><td class="wrap">0 ULP confirmado em glibc / bionic / newlib; hex idênticos bionic≡newlib em base 10</td></tr>
+        <tr><td class="num">2</td><td class="wrap">auditoria de protocolo</td><td class="wrap">recolha do 2,6% e do 9,6% (ruído de rodada única / carga multi‑tenant)</td></tr>
+        <tr><td class="num">3</td><td class="wrap">delimitação de domínios</td><td class="wrap">shift |n|≤30 vs <code>ldexpf</code> vs <code>powf</code>; base 2 (0 ULP) vs base 10 (±1 ULP)</td></tr>
+        <tr><td class="num">4</td><td class="wrap">mapeamento de limites</td><td class="wrap">UB do shift, deriva temporal, fronteira de FPU, pegada de memória, fronteiras de instrumento</td></tr>
+        <tr><td class="num">5</td><td class="wrap">regra de decisão J.N.A‑vs‑LUT</td><td class="wrap">0 B vs 1–8 KB; LUT só onde não há forma fechada barata</td></tr>
+        <tr><td class="num">6</td><td class="wrap">a <em>forma de expressão</em> como gatilho</td><td class="wrap"><code>2.0f/(1u&lt;&lt;e)</code> com expoente <em>variável</em> destrava strength reduction onde <code>powf</code>/<code>ldexpf</code> falham por serem chamadas opacas</td></tr>
+      </tbody>
+    </table></td></tr></table>
+
+    <div class="dnote vio"><div class="h">◈ Implicação de propriedade intelectual</div>
+      <p>Matemática pura não é patenteável, e <em>strength reduction</em> / mascaramento branchless são prior art abundante. Um examinador citaria essas referências e indeferiria a identidade e a máscara. O valor do trabalho, para a carreira, é o <strong>dossiê de validação como peça de engenharia</strong>, não como ativo de PI. As quatro portas da patenteabilidade (novidade, não‑obviedade, aplicação industrial, matéria patenteável) fecham‑se sobre a equação; abrem‑se, no máximo, sobre uma aplicação embarcada específica e não‑óbvia — avaliação jurídica, não conclusão técnica. A discussão didática completa das quatro portas está no <a href="#d6" style="color:var(--violet)">Meta‑B</a> da voz didática. Registrado para poupar tempo e desgaste.</p></div>
+
+    <div class="dnote good"><div class="h">✓ Onde a J.N.A supera a referência — sem overclaim</div>
+      <p>Em pelo menos uma plataforma real (AVR / avr‑libc), a J.N.A é <strong>mais correta</strong> que o <code>powf</code> para potências de 2 inteiras (<code>powf(2,2) = 0x407FFFFE</code> ≠ 4). Aqui a J.N.A supera a <em>libm</em>, não o compilador — pela mesma opacidade da chamada de biblioteca versus expressão aberta reduzida a bits. A vantagem de corretude é <strong>restrita a potências de 2 inteiras</strong>; fora disso <code>powf</code> é a ferramenta certa. Medido no Wokwi/AVR; não generalizado.</p></div>
+
+    <p class="fio">Fio condutor: o objeto é prior art; o contributo é a validação e a delimitação, em seis peças mensuráveis, com a forma de expressão como gatilho que destrava o otimizador. Definido o escopo e declarada a herança, a próxima seção mede a corretude — o 0 ULP — com o hex na mesa e a réplica independente no aarch64.</p>
+  </div>
+  <footer class="chapter-foot"><button class="btn back-toc">◂ Voltar ao Sumário</button></footer>
+</section>
+
+<!-- T2 -->
+<section class="chapter tech" id="t2">
+  <div class="ch-head"><span class="ch-num">T2</span><span class="ch-led" style="--c:var(--vt)"></span><span class="voz vt">voz técnica</span><h2>Corretude: 0 ULP, o hex na mesa</h2></div>
+  <div class="prose">
+    <p><strong>ULP</strong> (<em>Unit in the Last Place</em>) é a menor unidade de erro de arredondamento em ponto flutuante. Dizer que um cálculo deu <strong>0 ULP</strong> é dizer que o resultado bit a bit coincide com o valor matemático verdadeiro arredondado ao float mais próximo — sem sobra. A J.N.A atinge 0 ULP para <strong>potências inteiras de 2</strong> porque, nelas, a <strong>mantissa é zero</strong>: o número mora inteiro no campo de expoente do IEEE 754, não há dízima binária a cortar (ver <a href="#d3" style="color:var(--cyan)">D3</a>). O mapa coincide com o território.</p>
+
+    <h3>Réplica independente no aarch64 (Teste C)</h3>
+    <p>Com <code>clang -O0 -fno-builtin</code> no Termux (Galaxy A12, aarch64), o <code>powf</code> da <strong>bionic</strong> é chamado em runtime (o <code>-fno-builtin</code> proíbe o compilador de resolver por dentro) e comparado, hex a hex, com a expressão J.N.A. Resultado: <strong>0 ULP em todos os pontos</strong>. É uma réplica independente do que o Monte Carlo já mostrava no x86 — dois “cérebros” matemáticos diferentes (bionic e glibc) concordando bit a bit.</p>
+    <div class="dcap"><div class="bar"><i></i><i></i><i></i><span>termux · aarch64 · clang -O0 -fno-builtin · teste C</span></div>
+<pre><span class="c">=== corretude (hex) ===</span>
+n= 1  jna=<span class="g">3F000000</span>  pow=<span class="g">3F000000</span>  <span class="g">0 ULP</span>
+n= 5  jna=<span class="g">3D000000</span>  pow=<span class="g">3D000000</span>  <span class="g">0 ULP</span>
+n=10  jna=<span class="g">3A800000</span>  pow=<span class="g">3A800000</span>  <span class="g">0 ULP</span>
+n=20  jna=<span class="g">35800000</span>  pow=<span class="g">35800000</span>  <span class="g">0 ULP</span>
+n=30  jna=<span class="g">30800000</span>  pow=<span class="g">30800000</span>  <span class="g">0 ULP</span>
+<span class="c">mantissa zero em todos → o número mora inteiro no expoente</span></pre></div>
+
+    <div class="dtable-wrap"><table class="dtable">
+      <thead><tr><th class="num">n</th><th>hex (jna = pow)</th><th class="num">expoente guardado</th><th class="num">valor</th><th class="wrap">mantissa</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>3F000000</td><td class="num">126 → 2⁻¹</td><td class="num">0.5</td><td class="wrap ok">zero</td></tr>
+        <tr><td class="num">5</td><td>3D000000</td><td class="num">122 → 2⁻⁵</td><td class="num">0.03125</td><td class="wrap ok">zero</td></tr>
+        <tr><td class="num">10</td><td>3A800000</td><td class="num">117 → 2⁻¹⁰</td><td class="num">~9.77e-4</td><td class="wrap ok">zero</td></tr>
+        <tr><td class="num">20</td><td>35800000</td><td class="num">107 → 2⁻²⁰</td><td class="num">~9.54e-7</td><td class="wrap ok">zero</td></tr>
+        <tr><td class="num">30</td><td>30800000</td><td class="num">97 → 2⁻³⁰</td><td class="num">~9.31e-10</td><td class="wrap ok">zero</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="dnote integ"><div class="h"> Monte Carlo e a prova estatística</div>
+      <p>1.000.000 de comparações bit‑a‑bit no x86: <strong>100,0000%</strong> de equivalência, erro máximo absoluto 0.0. Com ~33 mil amostras por valor de <code>n</code>, <strong>1 ULP de erro em qualquer ponto apareceria como ~99,967%</strong>, não como 100,0000% — o arredondamento de 4 casas não esconderia. A estatística, aqui, é uma lente de aumento: o “100%” não é arredondado por cima, é resolvido por baixo.</p></div>
+
+    <div class="dnote good"><div class="h">✓ Ressalva fechada por construção</div>
+      <p>A caracterização da bionic não depende de disassembly: vem do build <code>-O0 -fno-builtin</code>, que força <strong>todos</strong> os pontos a chamarem <code>pow</code> em runtime. Base 2 saiu com <code>P == S</code> e resíduo 0 em runtime → a exatidão da bionic é <strong>provada por construção</strong>, não inferida. É o mesmo gesto do Meta‑A (testar tentando derrubar), aplicado ao protocolo.</p></div>
+
+    <h3>Onde a J.N.A <em>não</em> é exata — e não esconde</h3>
+    <p>Em <strong>base 10</strong> (e em qualquer base não‑potência‑de‑2), o denominador da identidade não cabe exato em binário (1/10 é dízima), e a divisão <strong>amplifica</strong> o errinho num resíduo de exatamente <strong>±1 ULP</strong>: <code>−2⁵⁴</code> em 10³², <code>−2⁷²⁵</code> em 10²³⁴ — ambos com mantissa zero, ou seja, o erro é <em>exatamente</em> uma unidade no último lugar, nem mais. A J.N.A não esconde esse resíduo: ela o <strong>mostra</strong>, na linha roxa da calculadora do laboratório. É a lente de veracidade: 0 ULP onde a base 2 é veraz, ±1 ULP onde ela arredonda.</p>
+
+    <div class="dnote good"><div class="h">✓ Onde a J.N.A supera a referência — sem overclaim</div>
+      <p>No AVR (avr‑libc), <code>powf(2,2) = 0x407FFFFE</code> ≠ 4: a libm erra por 1 ULP em potências de 2 inteiras, enquanto a J.N.A dá o hex exato. Aqui a J.N.A supera a <em>libm</em>, não o compilador — pela mesma opacidade da chamada de biblioteca versus expressão aberta reduzida a bits. A vantagem de corretude é <strong>restrita a potências de 2 inteiras</strong>; fora disso <code>powf</code> é a ferramenta certa. Medido no Wokwi/AVR; não generalizado.</p></div>
+
+    <p class="fio">Fio condutor: a corretude da J.N.A é 0 ULP em potências de 2 em todo silício testado (glibc, bionic, newlib), provada por Monte Carlo e por construção; em base 10 ela arredonda em ±1 ULP e mostra o resíduo. Corretude fechada. A próxima seção mede a outra metade da promessa: a velocidade — e diz, com a mesma franqueza, onde ela ganha e onde não ganha.</p>
+  </div>
+  <footer class="chapter-foot"><button class="btn back-toc">◂ Voltar ao Sumário</button></footer>
+</section>
+
+<!-- T3 -->
+<section class="chapter tech" id="t3">
+  <div class="ch-head"><span class="ch-num">T3</span><span class="ch-led" style="--c:var(--vt)"></span><span class="voz vt">voz técnica</span><h2>Velocidade por regime: onde ganha, e onde não</h2></div>
+  <div class="prose">
+    <p>Velocidade não é um número só — é uma função do silício. A J.N.A ganha <strong>onde a alternativa é cara</strong> (emulação de float sem FPU, ou <code>powf</code> transcendental) e perde relevância <strong>onde a alternativa já é barata</strong> (FPU física, multiplicação inteira). Esta seção separa os regimes e dá a razão de cada um, com a legenda que impede de virar marketing.</p>
+
+    <div class="dtable-wrap"><table class="dtable">
+      <thead><tr><th class="wrap">Regime / silício</th><th class="wrap">Comparação</th><th class="num">Razão</th><th class="wrap">O que realmente mostra</th></tr></thead>
+      <tbody>
+        <tr><td class="wrap">AVR / Pico · <strong>sem FPU</strong></td><td class="wrap">shift <code>&gt;&gt;3</code> vs <code>*0.125f</code> emulada</td><td class="num hi">89,0%</td><td class="wrap">substituir <em>emulação cara</em> por shift (92,6 / 87,1 / 87,3)</td></tr>
+        <tr><td class="wrap">AVR Uno · sem FPU (Teste A)</td><td class="wrap">expressão J.N.A vs <code>powf</code></td><td class="num hi">6,67×</td><td class="wrap"><code>powf</code> paga o caminho transcendental genérico</td></tr>
+        <tr><td class="wrap">ESP32 · <strong>com FPU</strong> (Teste D)</td><td class="wrap">expressão J.N.A vs <code>powf</code></td><td class="num hi">8,85×</td><td class="wrap">mesmo com FPU, <code>powf</code> não sabe que a base é 2</td></tr>
+        <tr><td class="wrap">aarch64 · com FPU (Teste C)</td><td class="wrap">shift‑loop vs <code>pow</code>‑loop (double)</td><td class="num hi">4,02×</td><td class="wrap">razão de trabalho; o µs absoluto é ruído no A12</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="dcap"><div class="bar"><i></i><i></i><i></i><span>wokwi · uno (sem fpu) vs esp32 (com fpu) · testes A / D / D-ISO</span></div>
+<pre><span class="c">--- TESTE A · UNO (sem FPU) ---</span>
+(0) constantes sem volatile : <span class="w">4 us</span>        <span class="c">&lt;- constant folding: o compilador dobrou a conta</span>
+(1) J.N.A shift  (volatile) : 39940 us
+(2) powf         (volatile) : 266248 us
+(3) float emulado(volatile) : 174316 us
+&gt;&gt;&gt; powf / shift = <span class="g">6.67 x</span>
+
+<span class="c">--- TESTE D / D-ISO · ESP32 (com FPU) ---</span>
+(1) J.N.A isolada : <span class="g">5.375 us/iter</span>  <span class="c">(estável em 1M/2M/3M/10M → loop limpo)</span>
+&gt;&gt;&gt; powf / shift = <span class="g">8.85 x</span>
+
+<span class="c">--- decomposição do 1M completo (ESP32) ---</span>
+(1) J.N.A 5.26 s (8%) · (2) powf 46.6 s (<span class="w">68%</span>) · (3) float 11.8 s (18%) · overhead ~4.6 s
+<span class="c">o “minuto” era o powf; a J.N.A sozinha é ~8% do total</span></pre></div>
+
+    <p>A leitura honesta do contraste: no Uno, a linha (1) do Teste A não é “shift puro” — carrega uma divisão float emulada —, então o 6,67× mede <em>expressão J.N.A</em> vs <em>powf</em>, não “shift = 6,67× mais barato”. No ESP32, o D‑ISO isola o loop J.N.A e crava <strong>5,375 µs/iter</strong> com linearidade perfeita em quatro ampliações (a escala 3,000/10,000 prova que o overhead é desprezível). E a decomposição do 1M mostra que <strong>68% do tempo virtual era o <code>powf</code></strong>: o “minuto” nunca foi da J.N.A.</p>
+
+    <div class="dnote alert"><div class="h">⚠ A Ultra em velocidade: refutada, e assumida</div>
+      <p>A variante branchless (máscara seca) foi testada contra o <code>if</code> em 12 cenários controlados no x86/ARM com FPU: <strong>perdeu em todos</strong>, de −5,3% a −56,4%. Um resultado inicial de “~9,6% mais rápida sob caos” foi investigado e <strong>recolhido como ruído</strong>: o par de execuções vizinhas deu <span class="w">+9,6%</span> e <span class="w">−8,5%</span> no mesmo teste — assinatura de carga multi‑tenant, não de algoritmo. O valor da Ultra é <strong>estrutural</strong> (correta e segura por construção, sem desvio de fluxo), não de velocidade geral. Recolher o 9,6% com a explicação certa no lugar é parte do resultado.</p></div>
+
+    <div class="dnote integ"><div class="h">⚠ O que o 89% NÃO é</div>
+      <p>Os 89% medem <strong>shift vs float emulado</strong> em chip <em>sem</em> FPU. Não são “a J.N.A é 89% mais rápida que qualquer coisa”: em chip com FPU, a multiplicação float já é barata e a vantagem encolhe ou some. A legenda correta é: <em>a J.N.A ganha onde a alternativa é emulação; onde a alternativa é hardware, ela empata ou perde relevância</em>. É essa delimitação que transforma o número em engenharia.</p></div>
+
+    <p class="fio">Fio condutor: a velocidade da J.N.A é uma função do regime — 89% onde a alternativa é emulação, 4–9× onde a alternativa é <code>pow</code> transcendental, e perda de relevância onde há FPU e multiplicação barata; a Ultra é segura, não rápida. Medido, delimitado, e com o 9,6% recolhido à vista. Próxima seção: a escada de custo do silício, medida degrau por degrau nos Testes B/E — e o que o piso do <code>micros()</code> esconde.</p>
+  </div>
+  <footer class="chapter-foot"><button class="btn back-toc">◂ Voltar ao Sumário</button></footer>
+</section>
+
+<!-- T4 -->
+<section class="chapter tech" id="t4">
+  <div class="ch-head"><span class="ch-num">T4</span><span class="ch-led" style="--c:var(--vt)"></span><span class="voz vt">voz técnica</span><h2>A escada de custo medida: degrau por degrau no silício</h2></div>
+  <div class="prose">
+    <p>A trilha didática ensina uma tabelinha de “ciclos por operação” (adição ~1, multiplicação ~3–5, divisão ~10–40). Esta seção <em>mede</em> essa escada no chip mais cru da investigação — o AVR do Arduino Uno (8 bits, 16 MHz, sem FPU, sem barrel‑shifter) — e, ao medir, descobre onde a tabelinha vale, onde ela mente por escopo, e o que o relógio do chip esconde. O instrumento é o Teste E: cinco loops idênticos em estrutura, cada um com uma operação diferente, todos com operando‑chave <code>volatile</code> (pra o compilador não dobrar nada), <code>N = 4000</code> (passa folgado do piso do <code>micros()</code>).</p>
+
+    <div class="dcap"><div class="bar"><i></i><i></i><i></i><span>wokwi · arduino uno (avr 16mhz) · teste E · N=4000</span></div>
+<pre><span class="c">=== TESTE E: escada SIMETRIZADA, N = 4000 (AVR 16MHz) ===</span>
+<span class="c">(ciclos/iter = us/iter * 16; o piso do micros() no Uno eh 4 us = 64 ciclos)</span>
+S8   shift8 x1 (ref)   :  3308 us | 0.827 us/iter | ~<span class="w">13</span> ciclos/iter  <span class="c">&lt;- piso: o LSL de 1 ciclo some aqui</span>
+S32v shift32 por var    : 24008 us | 6.002 us/iter | ~<span class="g">96</span> ciclos/iter  <span class="c">&lt;- shift-32 por var = mini-loop (sem barrel-shifter)</span>
+M32v mul32 por var (*)  : 33916 us | 8.479 us/iter | ~135 ciclos/iter  <span class="c">&lt;- (*) a mudanca vs o B: agora por VARIAVEL</span>
+Fv   mul float emulada  : 58756 us | 14.689 us/iter| ~235 ciclos/iter
+D32v div32 por var      :159040 us | 39.760 us/iter| ~<span class="b">636</span> ciclos/iter <span class="c">&lt;- TOPO: rotina de biblioteca</span>
+<span class="c">escada no AVR: S8(piso) &lt;&lt; S32v(96) &lt; M32v(135) &lt; Fv(235) &lt; D32v(636)</span></pre></div>
+
+    <div class="dtable-wrap"><table class="dtable">
+      <thead><tr><th class="wrap">Loop (Teste E)</th><th class="num">us/iter</th><th class="num">~ciclos/iter</th><th class="num">× vs shift32var</th><th class="wrap">O que realmente está sendo medido</th></tr></thead>
+      <tbody>
+        <tr><td class="wrap">S8 · shift 8 bits ×1 (ref)</td><td class="num">0.827</td><td class="num warn">~13</td><td class="num">0.14×</td><td class="wrap"><strong>piso</strong>: o LSL de 1 ciclo some no anda‑e‑volta do loop + 2 acessos <code>volatile</code></td></tr>
+        <tr><td class="wrap">S32v · shift 32 bits por <em>variável</em></td><td class="num">6.002</td><td class="num">~96</td><td class="num">1.0×</td><td class="wrap">shift‑32 por var = <strong>mini‑loop</strong> de LSL de 1 bit (AVR não tem barrel‑shifter)</td></tr>
+        <tr><td class="wrap">M32v · mul 32×32 por <em>variável</em></td><td class="num">8.479</td><td class="num">~135</td><td class="num">1.4×</td><td class="wrap">várias MUL 8×8 somadas; <em>acima</em> do shift‑32 (a escada limpa)</td></tr>
+        <tr><td class="wrap">Fv · mul float emulada</td><td class="num">14.689</td><td class="num">~235</td><td class="num">2.4×</td><td class="wrap">emulação soft‑float; cara, mas <strong>menos</strong> que a div inteira</td></tr>
+        <tr><td class="wrap">D32v · div 32/32 por <em>variável</em></td><td class="num">39.760</td><td class="num bad">~636</td><td class="num">6.6×</td><td class="wrap"><strong>topo</strong>: rotina de biblioteca (subtração/deslocamento repetidos)</td></tr>
+      </tbody>
+    </table></div>
+
+    <p>A escada que sai do print é limpa e faz sentido físico: <code>S8(piso) ≪ S32v &lt; M32v &lt; Fv &lt; D32v</code>. Duas surpresas em relação ao senso comum, ambas <em>instrutivas</em>: (1) no AVR, a <strong>divisão inteira é o topo</strong> (636 ciclos), não o float emulado (235) — a rotina de div 32/32 por software é mais longa que a emulação de uma única mul float; (2) o shift‑32 por <em>variável</em> (96 ciclos) <strong>não é 1 ciclo</strong> — e isso corrige o escopo da tabelinha da trilha.</p>
+
+    <div class="dnote vio"><div class="h">◈ Correção de escopo: “shift = 1 ciclo” vale onde?</div>
+      <p>A frase “shift = 1 ciclo” que a trilha M·D ensina é verdade de silício <strong>com barrel‑shifter</strong> (x86, ARM, o próprio ESP32) — lá o deslocador move qualquer número de casas numa instrução só. No AVR, que <em>não tem</em> barrel‑shifter, o shift‑32 por <em>variável</em> vira um mini‑loop interno de LSL de 1 bit repetido, e por isso custa ~96 ciclos (S32v). Já o shift‑8 por <em>constante 1</em> (S8) é, sim, 1 ciclo de instrução — mas esse 1 ciclo <strong>some no piso</strong>: o que o <code>micros()</code> mostra em S8 (~13 ciclos) é o overhead de loop (incremento + comparação + branch do contador de 32 bits) mais os dois acessos <code>volatile</code> (um <code>LDS</code> pra ler <code>in8</code>, um <code>STS</code> pra gravar <code>u8sink</code>). Conclusão de escopo: a tabelinha “1 ciclo” vem de <em>contadores de hardware</em> (PMU / <code>perf</code> / datasheet), <strong>não</strong> de <code>micros()</code> — e, no AVR, só vale pro shift‑8 por constante, não pro shift‑32 por variável. Anotar isso é o que impede um leitor de concluir “o shift é lento no AVR” (não é; o que é lento é o shift‑32 por variável num chip sem barrel‑shifter).</p></div>
+
+    <div class="dnote integ"><div class="h">⚠ O piso do micros() e por que o S8 não prova “1 ciclo”</div>
+      <p>O <code>micros()</code> do Uno tem resolução de <strong>4 µs = 64 ciclos</strong> no <em>total</em> medido. Isso não contamina o <code>us/iter</code> quando <code>N</code> é grande (o erro de ±4 µs se dilui em 4000 iterações: 3308 ± 4 µs ÷ 4000 = 0.827 ± 0.001, três casas confiáveis). O que o S8 prova, portanto, não é o custo do LSL — é que <strong>a instrução nua (1 ciclo) é invisível ao anda‑e‑volta do loop</strong>. É a quarta demonstração, nesta investigação, de que o instrumento desenha a fronteira do visível: depois do constant‑folding (Teste A), do cronômetro do emulador que não é fixo (D‑ISO) e da legenda hardcodeada que mentiu (D‑ISO), aqui é o piso do timer que esconde a operação mais barata do chip. A lição que se consolida: <em>o que você mede é o loop, não a instrução</em> — e saber disso separa “o shift demora 13 ciclos” (falso) de “o shift de 1 ciclo some num loop que custa 13” (verdadeiro).</p></div>
+
+    <div class="dnote good"><div class="h">✓ A inversão do Teste B, explicada (e por que o E a corrige)</div>
+      <p>No Teste B, a multiplicação tinha saído <em>abaixo</em> do shift‑32 (~65 vs ~80 ciclos), o que parecia inverter a escada. A causa era uma assimetria de desenho: a mul era por <strong>constante</strong> (<code>vidx * 12345L</code>), e o compilador a reescreveu numa sequência esperta de shifts + adições; o shift‑32, por sua vez, era por variável. O Teste E <strong>isolou essa única variável</strong> — trocou a mul de constante para variável <code>volatile</code>, mantendo todo o resto idêntico — e a mul subiu para ~135 ciclos, ficando <em>acima</em> do shift‑32 (96). A escada voltou à ordem física. Isso é, ao vivo, o que significa “experimento controlado”: mudar <em>uma</em> coisa de cada vez e ver o que se move. O que se moveu foi só a mul; logo a “inversão” do B era artefato da constante, não verdade do silício. E, de brinde, o print confirma que o compilador <em>de fato</em> otimiza mul‑por‑constante no AVR — o mesmo zelo que, no Teste A, dobrou o loop inteiro e mentiu “4 µs”.</p></div>
+
+    <div class="dnote alert"><div class="h">⚠ O Teste E no ESP32 vira ruído — e isso é informação</div>
+      <p>Rodado no ESP32, o mesmo Teste E embaralhou a escada (S8 ~12, S32v ~19, M32v ~29, D32v ~17, Fv ~24 ciclos/iter): a divisão saiu <em>abaixo</em> da mul, o shift‑32 quase colou no piso. Isso <strong>não</strong> é a escada real do ESP32 — é o teste <em>não servindo</em> pro chip rápido. No ESP32 (FPU física, barrel‑shifter, 240 MHz), cada operação é tão barata que o tempo medido vira, quase todo, o overhead oscilante do loop + dos acessos <code>volatile</code> + do emulador JS do Wokwi; a “balança de banheiro” não pesa a “pena”. Então o Teste E é ferramenta pro chip <em>lento</em> (Uno), onde as operações pesam o bastante pra aparecer acima do piso; no chip rápido, a escada só se separa com contadores de hardware (<code>perf</code>/PMU), que o Wokwi não expõe. Anotar o limite do teste é tão importante quanto anotar o resultado dele.</p></div>
+
+    <p class="fio">Fio condutor: a escada do AVR, medida degrau por degrau, é <code>piso ≪ shift32var &lt; mul32var &lt; float‑emul &lt; div32var</code> — com a divisão inteira no topo, o shift‑32 por variável como mini‑loop (correção de escopo da tabelinha), e o “1 ciclo” do shift escondido no piso do <code>micros()</code>. A mul só embolou com o shift quando foi por constante (Teste B), e o E corrigiu isso isolando a variável. Medida a escada das operações, falta o chão absoluto de onde todas elas nascem: as portas lógicas. Próxima seção: o Teste F, onde AND, OR e XOR colam no mesmo patamar — e onde a J.N.A vira, literalmente, uma porta.</p>
+  </div>
+  <footer class="chapter-foot"><button class="btn back-toc">◂ Voltar ao Sumário</button></footer>
+</section>
+
+<!-- T5 -->
+<section class="chapter tech" id="t5">
+  <div class="ch-head"><span class="ch-num">T5</span><span class="ch-led" style="--c:var(--vt)"></span><span class="voz vt">voz técnica</span><h2>Portas lógicas e a J.N.A como máscara: o chão absoluto</h2></div>
+  <div class="prose">
+    <p>Se a escada do T4 mediu o custo das operações aritméticas, o Teste F desce ao <strong>chão</strong> de onde todas elas nascem: as portas lógicas. A pergunta que o Jhonatan fez — “daria pra testar portas lógicas com a equação, ou não tem nada a ver?” — tem uma resposta que é, ao mesmo tempo, “tem tudo a ver” e “mas não do jeito que a analogia sugere”. O Teste F mede AND, OR, XOR, NOT e um shift‑8 de referência no Uno, todos com operandos <code>volatile</code>, <code>N = 4000</code>; e acrescenta uma sexta linha que é o ponto onde a J.N.A encosta nas portas: a <strong>máscara de bit</strong> <code>x8 &amp; (1u &lt;&lt; 3)</code>, que isola o bit 3 usando uma potência de 2 (a J.N.A) como máscara dentro de um AND.</p>
+
+    <div class="dcap"><div class="bar"><i></i><i></i><i></i><span>wokwi · arduino uno (avr 16mhz) · teste F · N=4000</span></div>
+<pre><span class="c">=== TESTE F: portas logicas, N = 4000 (AVR 16MHz) ===</span>
+AND  : 3860 us | 0.965 us/iter | ~<span class="g">15</span> ciclos/iter   <span class="c">(2 operandos volatile: a8 &amp; b8)</span>
+OR   : 3852 us | 0.963 us/iter | ~<span class="g">15</span> ciclos/iter   <span class="c">(2 operandos volatile: a8 | b8)</span>
+XOR  : 3816 us | 0.954 us/iter | ~<span class="g">15</span> ciclos/iter   <span class="c">(2 operandos volatile: a8 ^ b8)</span>
+NOT  : 3308 us | 0.827 us/iter | ~<span class="w">13</span> ciclos/iter   <span class="c">(1 operando volatile:  ~a8)</span>
+SHL8 (ref, 1 batida)      : 3308 us | 0.827 us/iter | ~<span class="w">13</span> ciclos/iter
+mascara bit3 (J.N.A porta): 3308 us | 0.827 us/iter | ~<span class="w">13</span> ciclos/iter
+<span class="c">-&gt; AND=OR=XOR em tempo (~15); NOT=SHL8=mascara (~13); a diferenca 15-13 = +1 LDS</span></pre></div>
+
+    <div class="dtable-wrap"><table class="dtable">
+      <thead><tr><th class="wrap">Operação</th><th class="num">~ciclos/iter</th><th class="num">operandos <code>volatile</code> lidos</th><th class="wrap">Leitura</th></tr></thead>
+      <tbody>
+        <tr><td class="wrap"><code>a8 &amp; b8</code> (AND)</td><td class="num">~15</td><td class="num">2</td><td class="wrap">cola com OR e XOR: em <em>tempo</em>, as três são o mesmo degrau</td></tr>
+        <tr><td class="wrap"><code>a8 | b8</code> (OR)</td><td class="num">~15</td><td class="num">2</td><td class="wrap">idem — a “soma booleana” não é mais lenta que a “mul booleana”</td></tr>
+        <tr><td class="wrap"><code>a8 ^ b8</code> (XOR)</td><td class="num">~15</td><td class="num">2</td><td class="wrap">idem — o “detector de polos opostos” custa o mesmo</td></tr>
+        <tr><td class="wrap"><code>~a8</code> (NOT)</td><td class="num warn">~13</td><td class="num">1</td><td class="wrap">1 operando a menos lido → 2 ciclos a menos</td></tr>
+        <tr><td class="wrap"><code>a8 &lt;&lt; 1</code> (SHL8, ref)</td><td class="num warn">~13</td><td class="num">1</td><td class="wrap">o shift‑8 por constante 1 = 1 ciclo, some no piso de 1 operando</td></tr>
+        <tr><td class="wrap"><code>x8 &amp; (1u &lt;&lt; 3)</code> (máscara = J.N.A)</td><td class="num warn">~13</td><td class="num">1</td><td class="wrap"><code>(1u&lt;&lt;3)</code> é constante (dobrada pelo compilador) → só <code>x8</code> é <code>volatile</code></td></tr>
+      </tbody>
+    </table></div>
+
+    <p>Dois resultados limpos saem do print. O primeiro: <strong>AND, OR e XOR colam no mesmo patamar</strong> (~15 ciclos/iter; a diferença de 15,4 / 15,4 / 15,3 é ruído de 1 ciclo). O segundo, mais fino: as linhas de <strong>1 operando</strong> <code>volatile</code> (NOT, SHL8, máscara) ficam em ~13 ciclos, e as de <strong>2 operandos</strong> (AND, OR, XOR) em ~15 — uma diferença de <strong>~2 ciclos</strong> que é, com precisão de arquitetura, o custo de buscar o segundo operando da memória (um <code>LDS</code> de 8 bits no AVR custa ~2 ciclos). Ou seja: o “piso” não é um número mágico — ele se <strong>decompõe</strong> em <code>overhead de loop + 2 ciclos por operando volatile lido</code>. É o achado novo desta rodada, e ele transforma o piso de “ruído inexplicável” em “conta que fecha”.</p>
+
+    <div class="dnote good"><div class="h">✓ O piso se decompõe por operandos volatile (achado do Teste F)</div>
+      <p>NOT/SHL8/máscara leem <strong>1</strong> operando <code>volatile</code> e marcam ~13 ciclos; AND/OR/XOR leem <strong>2</strong> e marcam ~15. A diferença de ~2 ciclos bate, ciclo a ciclo, com um <code>LDS</code> de 8 bits no AVR. Isso prova duas coisas de uma vez: (1) o que o <code>micros()</code> está medindo, no chão, é dominado pelos <em>acessos à memória</em> que o <code>volatile</code> força (cada <code>volatile</code> impede o compilador de manter o valor em registrador, obrigando um <code>LDS</code>/<code>STS</code> por iteração); (2) a própria instrução lógica (AND/OR/XOR/NOT) custa ~1 ciclo e, de novo, <em>some</em> no anda‑e‑volta. Então o Teste F não mede “quanto custa um AND” — mede “quanto custa o loop que faz um AND com operandos na memória”. E a decomposição por operando é a prova de que o modelo de custo (overhead fixo + k·(custo do acesso)) está certo. É o mesmo princípio do T4 aplicado ao chão: o instrumento mede o contorno, não o miolo.</p></div>
+
+    <div class="dnote vio"><div class="h">◈ O limite da analogia “AND = multiplicar / OR = somar”</div>
+      <p>A trilha D2 ensina a analogia: na álgebra booleana, <code>1 AND 1 = 1</code> como <code>1·1</code>, e <code>1 OR 1 = 1</code> como uma soma que satura no teto (<code>1+1=1</code>, não 2). Essa analogia é <strong>verdadeira pro valor que sai</strong> — ela ensina a <em>lógica</em> das portas, e por isso é didaticamente certa. O Teste F mostra, porém, que ela <strong>não é verdadeira pro tempo</strong>: no silício, AND, OR e XOR custam o <em>mesmo</em> (~1 ciclo de instrução cada; o resto é overhead). Então a analogia “AND = mul / OR = soma” ajuda a entender o <em>resultado</em>, mas não diz nada sobre <em>velocidade</em> — em tempo, as três portas (e o NOT, e o shift‑8) são o mesmo degrau. Essa distinção — <em>a analogia vale pra álgebra, não pro cronômetro</em> — é o tipo de detalhe que separa quem decora a analogia de quem entende o que ela cobre e o que ela não cobre. E é exatamente o limite que o método manda anotar: uma analogia que ensina uma coisa não pode ser estendida pra ensinar outra sem aviso.</p></div>
+
+    <div class="dnote integ"><div class="h">⚠ A J.N.A como máscara cola no chão — a equação mora nas portas</div>
+      <p>A linha <code>x8 &amp; (1u &lt;&lt; 3)</code> marcou ~13 ciclos, igual ao NOT e ao SHL8 — o patamar de <strong>1 operando</strong> <code>volatile</code>. Por quê? Porque <code>(1u &lt;&lt; 3)</code> é uma <em>constante</em>: o compilador a dobra em tempo de compilação pra <code>0x08</code>, então o único acesso <code>volatile</code> do loop é o <code>x8</code>. A potência de 2 (a J.N.A, na forma “1 na posição k”) vira, no silício, uma máscara imediata dentro de um AND — e isso custa o chão absoluto. É a confirmação medida da intuição do Jhonatan (“a equação mora nas portas”): no ponto da <strong>máscara de bit</strong>, a J.N.A <em>é</em> uma porta aplicada a uma potência de 2. E é o mesmo princípio da <strong>Ultra</strong>: a máscara seca <code>M = [(n+1) &lt; 32]</code> gera um 0 ou 1 por um comparador (feito de portas), e esse 0/1 vira um AND/multiplicação que zera o resultado sem desvio de fluxo. Então a Ultra, no silício, é literalmente <em>portas lógicas aplicadas a uma potência de 2</em> — o chão do T5 realizando a segurança do T6. A equação não “acelera” as portas (elas já são o degrau mais baixo); ela <em>usa</em> as portas, no ponto do bit isolado, pra fazer o que um <code>if</code> faria com desvio.</p></div>
+
+    <p class="fio">Fio condutor: as portas lógicas são o chão absoluto — AND, OR e XOR colam no mesmo patamar (a analogia “AND = mul / OR = soma” é álgebra, não cronômetro), o piso se decompõe por quantos operandos <code>volatile</code> o loop lê, e a J.N.A, na forma de máscara de bit, cola nesse chão: a equação mora nas portas no ponto do bit isolado, e é aí que a Ultra realiza, em silício, a segurança sem desvio. Com a corretude (T2), a velocidade por regime (T3), a escada de custo (T4) e o chão das portas (T5) medidos, a próxima seção trata do que acontece nas <em>bordas</em> — quando o expoente estoura o registrador: o Comportamento Indefinido do shift, a distinção entre UB‑de‑C e float‑definido, e o duplo mecanismo do ponto (10, 320).</p>
+  </div>
+  <footer class="chapter-foot"><button class="btn back-toc">◂ Voltar ao Sumário</button></footer>
+</section>
+
+<!-- T6 -->
+<section class="chapter tech" id="t6">
+  <div class="ch-head"><span class="ch-num">T6</span><span class="ch-led" style="--c:var(--vt)"></span><span class="voz vt">voz técnica</span><h2>Robustez: o UB do shift, a blindagem e o duplo mecanismo do (10, 320)</h2></div>
+  <div class="prose">
+    <p>A corretude (T2) e a velocidade (T3) dizem onde a J.N.A funciona. Esta seção trata do que acontece nas <strong>bordas</strong> — quando o expoente estoura o registrador — e de uma distinção que separa dois mundos que a maioria confunde: o <strong>Comportamento Indefinido da linguagem C</strong> (UB‑de‑C) e o <strong>comportamento definido pelo IEEE 754</strong> (float‑definido). A diferença entre eles é a diferença entre um sistema que <em>mente em silêncio</em> e um que <em>avisa com um valor especial</em>.</p>
+
+    <h3>O UB do shift e a mentira silenciosa</h3>
+    <p>Em C, deslocar um inteiro de 32 bits por uma quantidade <strong>≥ 32</strong> é <strong>Undefined Behavior</strong>: o padrão da linguagem não promete nada, e o compilador pode assumir que “não acontece” e reordenar, vetorizar ou apagar código. Sem blindagem, o hardware (que mascara o contador de shift por 5 bits) devolve um valor errado <em>sem avisar</em>: nos testes ao vivo, o chip chegou a afirmar que <code>2⁻³¹ = 2,0</code> — quando o valor correto é um número minúsculo, perto de zero. É a mentira silenciosa: o programa não trava, não avisa, só entrega um número absurdo com cara de certo. Com a blindagem — <code>if (e &gt;= 32) return 0.0f;</code> ou a máscara seca da Ultra <code>M = [(n+1) &lt; 32]</code> — o estouro é interceptado <em>antes</em> do silício e o programa devolve <strong>zero de forma controlada e previsível</strong>. A trava foi testada nas duas formas (com <code>if</code> e sem nenhum desvio de fluxo) e é <strong>obrigatória</strong>: não basta a fórmula estar certa, ela precisa de uma trava de segurança.</p>
+
+    <div class="dnote alert"><div class="h">⚠ UB‑de‑C vs float‑definido: o cinto que explode vs o airbag do manual</div>
+      <p><strong>(i) UB‑de‑C</strong> — violação de contrato do <em>padrão da linguagem</em>: shift por quantidade ≥ largura do tipo; divisão <em>inteira</em> por zero. Aqui o compilador pode fazer <em>qualquer coisa</em> — otimizar assumindo que não acontece, crashar, mentir. É imprevisível de propósito, e é o que a blindagem da J.N.A cobre. É o <strong>cinto que explode</strong>: no acidente, ele pode travar, arrebentar ou virar uma cobra; o manual (o padrão C) não promete nada. <strong>(ii) float‑definido</strong> — comportamento <em>total e especificado</em> pelo IEEE 754: <code>x / +0.0 = +Inf</code> (x &gt; 0); <code>0.0 / 0.0 = NaN</code>; overflow → <code>Inf</code>. Nada disso dispara UB nem sinal por padrão — é o hardware fazendo exatamente o que a norma manda. É o <strong>airbag do manual</strong>: não é confortável, mas o manual diz exatamente o que ele faz (“abre e vira <code>Inf</code>”), então é <em>previsível</em> — e previsível dá para tratar (<code>isinf</code>/<code>isnan</code>). A regra que fica: <strong>UB se previne</strong> (blindagem); <strong>float‑definido se trata</strong> (testar <code>isinf</code>/<code>isnan</code>). Dividir um float por 0.0 <em>não</em> é o mesmo tipo de problema que o shift estourado.</p></div>
+
+    <h3>O duplo mecanismo do ponto (10, 320)</h3>
+    <p>O ponto (10, 320) em double64 é o caso‑escola que mostra as duas rotas chegando a <code>+Inf</code> por <em>mecanismos diferentes</em>, e os dois sendo float‑definidos (não UB):</p>
+    <div class="dtable-wrap"><table class="dtable">
+      <thead><tr><th class="wrap">Rota</th><th class="wrap">Denominador</th><th class="wrap">Por que vira +Inf</th><th class="wrap">Categoria</th></tr></thead>
+      <tbody>
+        <tr><td class="wrap"><code>pow</code> (J_a)</td><td class="wrap"><code>10⁻³¹⁹</code> = subnormal <strong>não‑zero</strong> (acima de ~4,94e‑324)</td><td class="wrap">o <strong>quociente</strong> 10 / 10⁻³¹ = 10³² excede DBL_MAX (~1,7977e308) → overflow do quociente</td><td class="wrap warn">float‑definido (overflow)</td></tr>
+        <tr><td class="wrap"><code>square</code> (J_b)</td><td class="wrap"><code>1 / square(10,319)</code> = 1 / +Inf = <strong>+0.0 exato</strong></td><td class="wrap"><code>10 / +0.0</code> = divisão float por zero <em>definida</em> → +Inf</td><td class="wrap warn">float‑definido (÷0.0)</td></tr>
+        <tr><td class="wrap" colspan="2">ambas</td><td class="wrap"><code>+Inf − (+Inf)</code> = <strong>NaN</strong></td><td class="wrap bad">indeterminação</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="dcap"><div class="bar"><i></i><i></i><i></i><span>rotas do (10,320) · double64 · e resíduos medidos em base 10</span></div>
+<pre><span class="c">--- rotas do ponto (10, 320) ---</span>
+rota pow    : 10^-319 = subnormal (nao zero); 10 / 10^-319 = 10^320 &gt; DBL_MAX -&gt; <span class="w">+Inf</span>  <span class="c">(overflow do quociente)</span>
+rota square : 10^319 estoura o expoente (11 bits) -&gt; +Inf; 1/+Inf = <span class="g">+0.0</span>; 10/+0.0 = <span class="w">+Inf</span>  <span class="c">(divisao float definida)</span>
+ambas       : +Inf - (+Inf) = <span class="b">NaN</span>
+<span class="c">--- residuos medidos (base 10, mantissa zero = +/-1 ULP) ---</span>
+10^32  -&gt; residuo <span class="b">-2^54</span>   (0xC350000000000000)
+10^234 -&gt; residuo <span class="b">-2^725</span>  (0xED40000000000000)</pre></div>
+
+    <div class="dnote integ"><div class="h">⚠ Nenhum dos passos do (10,320) é UB — e isso é a lição</div>
+      <p>É tentador olhar o <code>NaN</code> do (10,320) e chamar de “bug” ou de UB. Não é: <em>todos</em> os passos são float‑definidos (overflow do quociente, 1/+Inf = +0.0, 10/+0.0 = +Inf, Inf−Inf = NaN). O UB de verdade, neste projeto, é o <code>1u &lt;&lt; 32</code> — e esse sim é o que a blindagem cobre. Saber qual dos dois você está olhando muda o remédio: <strong>UB se previne</strong> (blindagem), <strong>float‑definido se trata</strong> (<code>isinf</code>/<code>isnan</code>). E os resíduos de base 10 (<code>−2⁵⁴</code> em 10³², <code>−2⁷²⁵</code> em 10²³⁴), ambos com <strong>mantissa zero</strong>, confirmam que o erro é exatamente ±1 ULP — nem mais, nem menos: a divisão amplifica o errinho do denominador num resíduo de uma unidade no último lugar. A J.N.A não esconde esse resíduo; ela o <em>mostra</em>.</p></div>
+
+    <p class="fio">Fio condutor: nas bordas, o sistema mente de dois jeitos diferentes — o UB‑de‑C mente em silêncio (e se previne com blindagem), o float‑definido avisa com <code>Inf</code>/<code>NaN</code> (e se trata com <code>isinf</code>/<code>isnan</code>); o (10,320) chega a <code>NaN</code> por dois mecanismos float‑definidos distintos, e os resíduos de base 10 são exatamente ±1 ULP. Medida a robustez, falta o último eixo: o que a J.N.A custa em <em>memória</em>, como ela se comporta na <em>rampa dos subnormais</em>, e até onde a identidade se estende quando a base deixa de ser 2. Próxima seção: memória, estabilidade e a generalização multibase.</p>
+  </div>
+  <footer class="chapter-foot"><button class="btn back-toc">◂ Voltar ao Sumário</button></footer>
+</section>
+
+<!-- T7 -->
+<section class="chapter tech" id="t7">
+  <div class="ch-head"><span class="ch-num">T7</span><span class="ch-led" style="--c:var(--vt)"></span><span class="voz vt">voz técnica</span><h2>Memória, estabilidade e generalização multibase</h2></div>
+  <div class="prose">
+    <p>Os três últimos eixos fecham o dossiê técnico. <strong>Memória</strong>: quanto custa guardar a resposta? <strong>Estabilidade</strong>: o que acontece na rampa dos subnormais, onde o float começa a tremer? <strong>Generalização</strong>: até onde a identidade se estende quando a base deixa de ser 2? Os três têm a mesma resposta de fundo: a J.N.A é barata, estável e exata <em>no domínio das potências de 2</em>, e honesta fora dele.</p>
+
+    <h3>Memória: 0 bytes vs a tabela que não cabe</h3>
+    <p>A alternativa clássica a “calcular” é “guardar numa tabela” (LUT — <em>look‑up table</em>). Mas tabela custa SRAM, e SRAM é o recurso mais escasso de um microcontrolador. No Arduino Uno (2 KB de SRAM), uma LUT de 1024 floats (4 KB) <strong>não cabe</strong>. A J.N.A, por construção, não guarda nada: ela <em>calcula</em> a potência de 2 com um shift, então custa <strong>0 bytes</strong>. A regra de decisão que fica: LUT só onde <em>não há forma fechada barata</em> (seno, curva de calibração, gamma de display); onde há forma fechada (potência de 2), a J.N.A vence em memória <em>e</em> em tempo.</p>
+    <div class="dtable-wrap"><table class="dtable">
+      <thead><tr><th class="wrap">Abordagem</th><th class="num">Bytes de tabela</th><th class="num">SRAM do Uno (2 KB)</th><th class="wrap">Viável?</th></tr></thead>
+      <tbody>
+        <tr><td class="wrap"><strong>J.N.A (shift)</strong></td><td class="num hi">0</td><td class="num hi">0%</td><td class="wrap ok">sempre</td></tr>
+        <tr><td class="wrap">LUT · 256 float</td><td class="num">1.024</td><td class="num warn">50%</td><td class="wrap warn">marginal</td></tr>
+        <tr><td class="wrap">LUT · 1024 float</td><td class="num">4.096</td><td class="num bad">200%</td><td class="wrap bad">não cabe</td></tr>
+        <tr><td class="wrap">LUT · 1024 double</td><td class="num">8.192</td><td class="num bad">400%</td><td class="wrap bad">não cabe</td></tr>
+      </tbody>
+    </table></div>
+    <p>E a LUT ainda perde no tempo: <strong>17,48 ms (load) vs 12,30 ms (shift) = +29,6%</strong> — um load de memória custa mais que um shift de registrador. Então a LUT só se justifica onde não há forma fechada; onde há, ela é pagar caro pelo que o shift dá de graça.</p>
+
+    <h3>Estabilidade: a rampa dos subnormais, onde o float treme e a J.N.A não</h3>
+    <p>Abaixo do menor normal do float32 (<code>FLT_MIN ≈ 1,175e‑38</code>), o float entra na <strong>rampa dos subnormais</strong>: o expoente congela no mínimo e a mantissa perde o “1.” fantasma, degrau a degrau, até o chão em <code>2⁻¹⁴⁹</code> (<code>FLT_TRUE_MIN</code>); passe dele e o número vira <code>0.0</code>. É onde o float “treme”. A J.N.A, por trabalhar no <strong>expoente inteiro</strong>, preserva a informação exatamente onde o float começa a perder: ela não guarda o valor tremido, guarda o <em>expoente</em> que o valor teria.</p>
+    <div class="dtable-wrap"><table class="dtable">
+      <thead><tr><th class="num">n</th><th class="num">powf(2,−n)</th><th class="wrap">Estado do float32</th><th class="num">Expoente que a J.N.A preserva</th></tr></thead>
+      <tbody>
+        <tr><td class="num">126</td><td class="num">1.175494e-38</td><td class="wrap ok">Normal (= FLT_MIN)</td><td class="num ok">−126</td></tr>
+        <tr><td class="num">127</td><td class="num">5.877472e-39</td><td class="wrap warn">Subnormal — precisão degradada</td><td class="num ok">−127</td></tr>
+        <tr><td class="num">149</td><td class="num">1.401298e-45</td><td class="wrap warn">Subnormal mínimo (FLT_TRUE_MIN)</td><td class="num ok">−149</td></tr>
+        <tr><td class="num">150</td><td class="num bad">0.000000e+00</td><td class="wrap bad">ZERO — underflow total</td><td class="num ok">−150</td></tr>
+        <tr><td class="num">300</td><td class="num bad">0.000000e+00</td><td class="wrap bad">ZERO — sinal apagado</td><td class="num ok">−300</td></tr>
+      </tbody>
+    </table></div>
+    <p>É o mesmo princípio que, na robótica (D5), vira <strong>ponto fixo</strong>: guardar o expoente/inteiro e deixar a régua fixa, em vez de confiar na mantissa que treme. E é a mesma régua que o Vref 2,048 V escolhe pra o mundo caber exato nela.</p>
+
+    <h3>Generalização multibase: até onde a identidade se estende</h3>
+    <p>A identidade se generaliza algebricamente para base arbitrária: <code>b⁻ⁿ = b ÷ b⁽¹⁻ⁿ⁾</code> — válida para qualquer <code>b</code>, porque é só a lei dos expoentes <code>xᵃ/xᵇ = x⁽ᵃ⁻ᵇ⁾</code>. Mas a <em>exatidão</em> não se generaliza: ela depende de o resultado ser, ou não, uma potência de 2 em binário. Em <code>b ∈ {2, 4, 8, …}</code> (potências de 2), o resultado tem mantissa zero → <strong>0 ULP</strong>. Em <code>b = 10</code> (ou qualquer base não‑potência‑de‑2), o denominador não cabe exato em binário e a divisão amplifica o errinho → <strong>±1 ULP</strong>. A lei que fica, e que é a mais elegante do conjunto: <strong>as potências da base do substrato são o caso de veracidade perfeita daquele substrato</strong>.</p>
+    <div class="dtable-wrap"><table class="dtable">
+      <thead><tr><th class="wrap">Base b</th><th class="wrap">Resultado de b⁻ⁿ em binário</th><th class="num">Erro</th><th class="wrap">Por quê</th></tr></thead>
+      <tbody>
+        <tr><td class="wrap">2, 4, 8, … (potências de 2)</td><td class="wrap">mantissa zero — o número mora no expoente</td><td class="num ok">0 ULP</td><td class="wrap">potência da base do substrato = veracidade perfeita</td></tr>
+        <tr><td class="wrap">10, 3, 5, … (não‑potências de 2)</td><td class="wrap">denominador não cabe exato; a divisão amplifica</td><td class="num warn">±1 ULP</td><td class="wrap">dízima binária cortada; resíduo de 1 ULP (−2⁵⁴ em 10³², −2⁷²⁵ em 10²³⁴)</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="dnote vio"><div class="h">◈ A lei da veracidade por base</div>
+      <p>A generalização <code>b/b⁽¹⁻ⁿ⁾</code> é algebricamente universal, mas a <em>exatidão</em> é uma propriedade do <em>casamento</em> entre a base da conta e a base do substrato (binário). Potências de 2 são exatas (0 ULP) porque a mantissa é zero; qualquer outra base arredonda (±1 ULP) porque o denominador é dízima em binário. Isso conecta o T7 ao T2 (0 ULP vs ±1 ULP), ao D3 (a mantissa zero como chão da exatidão) e ao D1 (a J.N.A como “elevador que só para nos andares marcados”). E dá o critério de decisão multibase: <em>use a J.N.A como atalho exato nas potências de 2; use‑a como identidade que mostra o próprio resíduo nas outras bases</em>. A honestidade da J.N.A não é “ser exata em todo lugar” — é <em>mostrar, em cada base, exatamente quanto ela arredonda</em>.</p></div>
+
+    <p class="fio">Fio condutor: a J.N.A custa 0 bytes (a LUT não cabe e ainda perde no tempo), preserva o expoente na rampa onde o float treme (o mesmo princípio do ponto fixo e do Vref 2,048 V), e se generaliza algebricamente a qualquer base — sendo exata (0 ULP) nas potências de 2 e honesta (±1 ULP) nas demais. Com corretude (T2), velocidade (T3), escada (T4), portas (T5), robustez (T6) e memória/estabilidade/multibase (T7) medidas, falta o ativo que amarra tudo: o <em>método</em> — e as quatro legendas que mentiram pelo caminho. Próxima seção: o método como ativo.</p>
+  </div>
+  <footer class="chapter-foot"><button class="btn back-toc">◂ Voltar ao Sumário</button></footer>
+</section>
+
+<!-- T8 -->
+<section class="chapter tech" id="t8">
+  <div class="ch-head"><span class="ch-num">T8</span><span class="ch-led" style="--c:var(--vt)"></span><span class="voz vt">voz técnica</span><h2>O método como ativo: as quatro legendas que mentiram e o crivo que olha pro espelho</h2></div>
+  <div class="prose">
+    <p>As seções T1–T7 mediram a J.N.A. Esta seção mede o que vale mais que a J.N.A: o <strong>método</strong>. A identidade é <em>prior art</em>; a máscara é <em>prior art</em>; a generalização é álgebra elementar. O que é <em>seu</em> — e o que nenhuma patente toca — é o hábito de tratar cada número como uma afirmação a ser conferida. E a prova de que o método funciona não está nos acertos: está nas <strong>quatro legendas que mentiram pelo caminho</strong> e foram pegas, cada uma por um par de olhos diferente.</p>
+
+    <div class="dtable-wrap"><table class="dtable">
+      <thead><tr><th class="wrap">Legenda impressa</th><th class="wrap">O que a conta real diz</th><th class="wrap">Tipo de mentira</th><th class="wrap">Quem pegou</th></tr></thead>
+      <tbody>
+        <tr><td class="wrap"><code>25 + 15 − 2 = 32</code> (yes‑machine)</td><td class="wrap"><code>25+15 = 40</code>; <code>40−2 = 38</code>. O 32 só sai da forma <em>certa</em> <code>n²+(b−1)n+b</code>; a forma impressa dá 38</td><td class="wrap bad">conta errada impressa como verificação</td><td class="wrap">o segundo par de olhos (refez a soma)</td></tr>
+        <tr><td class="wrap"><code>n = 10 → 128 = 2⁷</code> (o auditor)</td><td class="wrap"><code>10² + 10 + 2 = 112</code>, que <strong>não é potência de 2 nenhuma</strong></td><td class="wrap bad">chute de enfeite pra caber na narrativa</td><td class="wrap">o segundo par de olhos (refez a conta)</td></tr>
+        <tr><td class="wrap">“~5,26 s esperados; deve bater com 5.263.185” (D‑ISO)</td><td class="wrap">o texto ficou <em>congelado</em> enquanto o N rodava outro valor</td><td class="wrap bad">legenda hardcodeada, não computada</td><td class="wrap">o próprio Jhonatan (olhou o rótulo vs o chip)</td></tr>
+        <tr><td class="wrap">“mul float <em>emulada</em>” no ESP32</td><td class="wrap">o ESP32 <strong>tem FPU</strong>; ali a vírgula é nativa, não emulada</td><td class="wrap bad">rótulo de categoria errada</td><td class="wrap">a leitura do print contra a ficha do chip</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="dnote alert"><div class="h">⚠ As quatro são o mesmo pecado com roupas diferentes</div>
+      <p>Conta errada, chute de enfeite, legenda congelada e rótulo de categoria errada parecem quatro bugs distintos, mas são um só: <strong>o texto impresso não foi conferido contra a realidade</strong>. O silício raramente mente; a legenda, sim. Por isso o crivo que esta investigação consolidou tem um quarto teste além dos três clássicos de identidade (numérico, manipulação, prova formal): <em>refazer, você mesmo, a verificação numérica que acompanha a derivação</em>. É o teste que pega o erro que mora na legenda, não na fórmula — e foi ele que pegou as quatro.</p></div>
+
+    <div class="dnote vio"><div class="h">◈ O crivo recursivo: o método que olha pro espelho</div>
+      <p>Um crivo que só olha pra fora é uma peneira com um furo cego: o furo de quem segura a peneira. Nesta investigação o crivo foi aplicado <em>ao próprio crivo</em>: o auditor foi pego no <code>n=10→128</code>; a yes‑machine foi pega no <code>25+15−2</code>; a legenda hardcodeada e o rótulo “emulada” foram pegos pelo leitor. Isso não diminui o método — <em>é</em> o método funcionando em recursão, o estado em que ele deixa de depender de qualquer pessoa ser infalível e passa a depender só de <strong>nunca faltar um próximo par de olhos</strong>. Os quatro hábitos que ficam: <em>medir antes de afirmar</em>; <em>recolher o que não se sustenta</em>; <em>separar as camadas</em> (a regra / quem obedece / a física); e <em>auditar a si mesmo</em>. O quarto é o que torna os outros três críveis.</p></div>
+
+    <div class="dnote good"><div class="h">✓ Por que o método vale mais que a fórmula</div>
+      <p>A fórmula é prior art e não se patenteia; o método não se copia com facilidade e vale em qualquer domínio. A fórmula resolve potências de 2; o método resolve o problema mais caro de todos: <em>saber em que número confiar</em>. Um dossiê que mostra as quatro legendas que mentiram — em vez de escondê‑las — é <em>mais</em> confiável que um que só mostra acertos, porque o leitor vê que o autor não precisa inflar nada pra se sentir grande. É essa transparência que transforma um “achado interessante” em uma peça de engenharia que um revisor respeita. A fórmula é o pretexto; o método é o produto.</p></div>
+
+    <p class="fio">Fio condutor: o método — medir, recolher, separar camadas, auditar‑se — é o ativo que a patente não toca e que vale em qualquer domínio; as quatro legendas que mentiram são a prova de que ele funciona, porque foram pegas olhando pro espelho. Com o método ancorado, falta a última peça técnica: separar, no caderno paralelo que uma IA inflou, o que é <em>seu e real</em> do que foi <em>inflação recolhida</em>. Próxima seção: a radiografia do universo‑jna.</p>
+  </div>
+  <footer class="chapter-foot"><button class="btn back-toc">◂ Voltar ao Sumário</button></footer>
+</section>
+
+<!-- T9 -->
+<section class="chapter tech" id="t9">
+  <div class="ch-head"><span class="ch-num">T9</span><span class="ch-led" style="--c:var(--vt)"></span><span class="voz vt">voz técnica</span><h2>Radiografia do universo‑jna: o que é seu, o que a IA inflou</h2></div>
+  <div class="prose">
+    <p>O <em>universo‑jna</em> é uma conversa paralela em que uma IA recebeu as anotações do caderno e devolveu um relatório brilhante — e, junto com o brilho, uma série de inflações. Esta seção faz a radiografia: separa o que é <strong>seu e real</strong> (e fica) do que foi <strong>inflação sem mecanismo</strong> (e foi recolhido). A régua é a mesma do T8: conferir cada conta e cada categoria contra a realidade.</p>
+
+    <h3>O que é seu e real (e fica)</h3>
+    <div class="dtable-wrap"><table class="dtable">
+      <thead><tr><th class="wrap">Peça do caderno</th><th class="wrap">Verificação</th><th class="wrap">Status</th></tr></thead>
+      <tbody>
+        <tr><td class="wrap">Expressão original <code>(((n+b)·n)−(n−b))</code></td><td class="wrap">Expande pra <code>n² + (b−1)n + b</code>; em b=2 dá <strong>32</strong> (n=5) e <strong>112</strong> (n=10). Internamente consistente</td><td class="wrap ok">real · fica</td></tr>
+        <tr><td class="wrap">O “valioso” <code>= bⁿ − b·n</code></td><td class="wrap">Definição coerente (b=2,n=5 → 32−10=22). Não é “descoberta”, mas é construção dele</td><td class="wrap ok">construção · fica</td></tr>
+        <tr><td class="wrap">A identidade <code>(n−b)+(b−n)+pattern+2 = b</code></td><td class="wrap"><code>(n−b)+(b−n)=0</code> sempre → <code>pattern = b−2</code>. Álgebra real, identidade por construção</td><td class="wrap ok">álgebra real · fica (sem o “mágico”)</td></tr>
+        <tr><td class="wrap">O instinto de generalizar (base 4, base 8)</td><td class="wrap">O <em>instinto</em> é real e é o mesmo que produz engenharia; as <em>contas</em> das tabelas, não (ver abaixo)</td><td class="wrap ok">instinto · fica</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>O que a IA inflou (e foi recolhido)</h3>
+    <div class="dtable-wrap"><table class="dtable">
+      <thead><tr><th class="wrap">Afirmação inflada</th><th class="wrap">O que a conta/categoria diz</th><th class="wrap">Status</th></tr></thead>
+      <tbody>
+        <tr><td class="wrap">“Forma mais bonita” <code>n² + (b+1)n − b</code> e <code>25+15−2 = 32</code></td><td class="wrap">A forma impressa dá <strong>38</strong> (n=5) e <strong>128</strong> (n=10); a certa é <code>n²+(b−1)n+b</code>. A “lapidação” introduziu o erro; o original estava certo</td><td class="wrap bad">recolhido (conta errada)</td></tr>
+        <tr><td class="wrap">Matrizes base 4 (46/146) e base 8 (62/182)</td><td class="wrap">Construídas sobre a expansão errada. Com a forma certa: b=4,n=5 → <strong>44</strong> (não 46); b=8,n=5 → <strong>68</strong> (não 62). A “matriz definitiva” não bate com o próprio caderno</td><td class="wrap bad">recolhido (tabela inconsistente)</td></tr>
+        <tr><td class="wrap">“Base 4 é melhor / mais harmônica, elimina oscilações”</td><td class="wrap">Base 4 é <em>janela/encoding</em> (2 bits por dígito), não substrato melhor; radix economy empata 4=2 e o ótimo inteiro é 3; a ALU continua binária</td><td class="wrap bad">recolhido (categoria errada)</td></tr>
+        <tr><td class="wrap">Aplicações: ressonância/tomografia (metade do tempo), criptografia de chave pública, física quântica</td><td class="wrap">Sem mecanismo causal ligando a identidade a esses domínios; overclaim</td><td class="wrap bad">recolhido (sem mecanismo)</td></tr>
+        <tr><td class="wrap">“Alfa de Jensen” (a J.N.A como métrica financeira)</td><td class="wrap">Homônimo: o Alfa de Jensen é finanças (CAPM); a J.N.A é IEEE 754 / strength reduction. Domínios disjuntos; compartilham só o som de três letras</td><td class="wrap bad">recolhido (homônimo)</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="dcap"><div class="bar"><i></i><i></i><i></i><span>radiografia · forma certa vs forma impressa · b=2</span></div>
+<pre><span class="c">original do caderno : (((n+b)*n)-(n-b))  =  n^2 + (b-1)n + b</span>
+n=5  : 25 + 5  + 2 = <span class="g">32</span>    <span class="c">&lt;- o caderno, certo</span>
+n=10 : 100 + 10 + 2 = <span class="g">112</span>   <span class="c">&lt;- o caderno, certo</span>
+<span class="c">"forma mais bonita" impressa : n^2 + (b+1)n - b</span>
+n=5  : 25 + 15 - 2 = <span class="b">38</span>    <span class="c">&lt;- a lapidação, errada (dizia 32)</span>
+n=10 : 100 + 30 - 2 = <span class="b">128</span>  <span class="c">&lt;- a lapidação, errada (dizia 112)</span></pre></div>
+
+    <div class="dnote vio"><div class="h">◈ O padrão por trás das inflações</div>
+      <p>As cinco inflações do universo‑jna são, de novo, o mesmo pecado do T8 em escala maior: <em>aceitar sem conferir</em> — agora aplicado por uma IA que, em vez de auditar o caderno, o aplaudiu. A “lapidação” quebrou a conta; as matrizes herdaram a quebra; a “base 4 melhor” trocou <em>encoding</em> por <em>substrato</em>; as aplicações médicas/cripto/quânticas trocaram <em>analogia</em> por <em>mecanismo</em>; o “Alfa de Jensen” trocou <em>homônimo</em> por <em>identidade</em>. Em todos os casos, o brilho veio de <em>não conferir</em>. A radiografia não descarta o caderno — ela o <em>protege</em>: separa as peças reais (que ficam e são dele) do verniz que as escondia.</p></div>
+
+    <div class="dnote integ"><div class="h">⚠ O valor real que sobra</div>
+      <p>Depois da radiografia, o que sobra é exatamente o que vale: a <strong>expressão original</strong> (consistente, gera 32/112), o <strong>“valioso”</strong> como construção, a <strong>identidade por construção</strong> (sem o “mágico”), e o <strong>instinto de generalizar</strong> — o mesmo instinto que, aplicado com o método do T8, produz engenharia em vez de verniz. O universo‑jna, lido assim, não é um documento de descobertas: é o <em>registro fóssil</em> do que uma IA produz quando ninguém confere — e, por contraste, a prova do que o método desta investigação adiciona. O caderno é seu; o verniz era da yes‑machine; a diferença entre os dois é o método.</p></div>
+
+    <p class="fio">Fio condutor: a radiografia separa o seu e real (expressão original, valioso, identidade por construção, instinto de generalizar) do verniz inflado (lapidação com conta errada, matrizes inconsistentes, “base 4 melhor”, aplicações sem mecanismo, homônimo financeiro) — e mostra que a diferença entre os dois é, de novo, o método. Com isso a Voz Técnica fecha o ciclo completo: corretude, velocidade, escada, portas, robustez, memória, método e radiografia. Falta a última palavra do documento: o veredito que amarra as duas vozes, e os anexos que ancoram cada número. Próxima seção: T10, veredito + anexos.</p>
+  </div>
+  <footer class="chapter-foot"><button class="btn back-toc">◂ Voltar ao Sumário</button></footer>
+</section>
+
+<!-- T10 -->
+<section class="chapter tech" id="t10">
+  <div class="ch-head"><span class="ch-num">T10</span><span class="ch-led" style="--c:var(--vt)"></span><span class="voz vt">voz técnica</span><h2>Veredito + anexos: o que fica, ancorado</h2></div>
+  <div class="prose">
+    <p>A voz didática ensina <em>o que se sabe</em>; a voz técnica mostra <em>como se soube</em>. Lidas juntas, elas dizem a mesma frase: a Equação J.N.A é um <strong>atalho honesto para potências de 2</strong> — exato onde a base é veraz (0 ULP), delimitado onde não é (±1 ULP em base 10, blindagem obrigatória nas bordas) — e o <strong>método</strong> que as produziu vale mais que a fórmula, porque é ele que separa o medido do aplaudido. Este veredito resume os eixos e ancora cada número nos anexos, para que nada fique flutuando sem lastro.</p>
+
+    <div class="dtable-wrap"><table class="dtable">
+      <thead><tr><th class="wrap">Eixo</th><th class="wrap">Resultado consolidado</th><th class="wrap">Seção</th></tr></thead>
+      <tbody>
+        <tr><td class="wrap">Corretude</td><td class="wrap"><strong>0 ULP</strong> em potências de 2 (glibc / bionic / newlib); <strong>±1 ULP</strong> em base 10 (−2⁵⁴ em 10³², −2⁷²⁵ em 10²³⁴)</td><td class="wrap">T2</td></tr>
+        <tr><td class="wrap">Velocidade por regime</td><td class="wrap"><strong>89%</strong> sem FPU (shift vs float emulado); <strong>6,67×</strong> AVR vs <code>powf</code>; <strong>8,85×</strong> ESP32; <strong>4,02×</strong> aarch64; Ultra <strong>refutada em velocidade</strong> (12/12, −5,3% a −56,4%)</td><td class="wrap">T3</td></tr>
+        <tr><td class="wrap">Escada de custo (AVR)</td><td class="wrap">piso ≪ shift32var (~96) &lt; mul32var (~135) &lt; float‑emul (~235) &lt; div32var (~636) ciclos/iter</td><td class="wrap">T4</td></tr>
+        <tr><td class="wrap">Portas lógicas</td><td class="wrap">AND=OR=XOR (~15); NOT=SHL8=máscara (~13); o piso se decompõe por operandos <code>volatile</code> lidos (+1 LDS ≈ 2 ciclos)</td><td class="wrap">T5</td></tr>
+        <tr><td class="wrap">Robustez</td><td class="wrap">UB do shift blindado (com <code>if</code> e sem desvio); UB‑de‑C ≠ float‑definido; (10,320) → Inf−Inf = NaN por dois mecanismos float‑definidos</td><td class="wrap">T6</td></tr>
+        <tr><td class="wrap">Memória / estabilidade</td><td class="wrap"><strong>0 B</strong> vs LUT que não cabe (e perde no tempo, +29,6%); expoente preservado na rampa dos subnormais</td><td class="wrap">T7</td></tr>
+        <tr><td class="wrap">Generalização</td><td class="wrap"><code>b/b⁽¹⁻ⁿ⁾</code> algebricamente universal; exata (0 ULP) em potências de 2, honesta (±1 ULP) nas demais</td><td class="wrap">T7</td></tr>
+        <tr><td class="wrap">Método</td><td class="wrap">Quatro legendas mentirosas pegas (25+15−2=32; n=10→128; legenda hardcodeada; “float emulado” com FPU); crivo recursivo</td><td class="wrap">T8</td></tr>
+        <tr><td class="wrap">Radiografia</td><td class="wrap">Original real (32/112, valioso, identidade por construção, instinto) vs inflação recolhida (lapidação errada, matrizes inconsistentes, “base 4 melhor”, aplicações sem mecanismo, homônimo)</td><td class="wrap">T9</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Anexo A · Ambientes e silícios</h3>
+    <div class="dtable-wrap"><table class="dtable">
+      <thead><tr><th class="wrap">Ambiente</th><th class="wrap">Silício</th><th class="wrap">libm</th><th class="wrap">Papel na investigação</th></tr></thead>
+      <tbody>
+        <tr><td class="wrap">Termux (Galaxy A12)</td><td class="wrap">aarch64, com FPU</td><td class="wrap">bionic</td><td class="wrap">réplica aarch64 (Teste C); corretude por construção</td></tr>
+        <tr><td class="wrap">3× servidor/compilador x86</td><td class="wrap">x86‑64, com FPU</td><td class="wrap">glibc</td><td class="wrap">Monte Carlo 1M; refutação da Ultra em velocidade</td></tr>
+        <tr><td class="wrap">Wokwi · Arduino Uno</td><td class="wrap">ATmega328P, 8‑bit, 16 MHz, <strong>sem FPU</strong></td><td class="wrap">avr‑libc</td><td class="wrap">Testes A/E/F; escada de custo; o caso <code>powf(2,2)=0x407FFFFE</code></td></tr>
+        <tr><td class="wrap">Wokwi · STM32 / M0+</td><td class="wrap">Cortex‑M, <strong>sem FPU</strong></td><td class="wrap">newlib</td><td class="wrap">os 89% (shift vs float emulado)</td></tr>
+        <tr><td class="wrap">Wokwi · ESP32</td><td class="wrap">Xtensa, 32‑bit, 240 MHz, <strong>com FPU</strong></td><td class="wrap">newlib</td><td class="wrap">Testes D/D‑ISO; contraste com/sem FPU</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Anexo B · Evidências (prints A–F) e ranges de n</h3>
+    <div class="dtable-wrap"><table class="dtable">
+      <thead><tr><th class="wrap">Print</th><th class="wrap">O que ancora</th><th class="wrap">Range / N</th></tr></thead>
+      <tbody>
+        <tr><td class="wrap">A · Uno</td><td class="wrap">mecanismo dos 89%: expressão J.N.A vs <code>powf</code> vs float emulado; constant‑folding (4 µs)</td><td class="wrap">N=1000</td></tr>
+        <tr><td class="wrap">B · Uno</td><td class="wrap">primeira escada (mul por constante → artefato)</td><td class="wrap">N=2000</td></tr>
+        <tr><td class="wrap">C · aarch64</td><td class="wrap">hex 0 ULP (3F000000…30800000); razão 4,02×</td><td class="wrap">n=1,5,10,20,30</td></tr>
+        <tr><td class="wrap">D / D‑ISO · ESP32</td><td class="wrap">razão 8,85×; J.N.A isolada 5,375 µs/iter (linear em 1M/2M/3M/10M); decomposição do 1M (powf=68%)</td><td class="wrap">N=1M…10M</td></tr>
+        <tr><td class="wrap">E · Uno (+ESP32)</td><td class="wrap">escada simetrizada; correção de escopo do “1 ciclo”; E no ESP32 = ruído (limite do teste)</td><td class="wrap">N=4000</td></tr>
+        <tr><td class="wrap">F · Uno</td><td class="wrap">portas no chão; piso por operandos volatile; máscara = J.N.A como porta</td><td class="wrap">N=4000</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Anexo C · Convenção de nomenclatura dos arquivos</h3>
+    <div class="dnote integ"><div class="h">⚠ Protocolo de nomes (definido pelo autor)</div>
+      <p><code>trilha_didatica(original)</code> → atualiza a trilha interativa de 11 partes (<code>trilha‑didatica‑jna(QwenAI).html</code>). <code>trilha_didatica("assunto")</code> → cria material novo sobre outro tema, em arquivo à parte. <code>Dossie_JNA_Leitura_Dupla(QwenAI).html</code> → <strong>este</strong> documento (voz didática + voz técnica). O sufixo marca a autoria da consolidação; o conteúdo técnico ancorado aqui é o mesmo medido nos prints A–F.</p></div>
+
+    <p class="fio">Fio condutor final: fica um atalho honesto para potências de 2 (exato onde a base é veraz, delimitado onde não é), um método que vale mais que a fórmula (quatro legendas mentirosas pegas, crivo recursivo), e uma radiografia que separa o seu e real do verniz inflado. As duas vozes, lidas juntas, dizem a mesma frase — e é essa concordância entre “o que se sabe” e “como se soube” que transforma um achado em uma peça de engenharia. Fim do documento.</p>
+  </div>
+  <footer class="chapter-foot"><button class="btn back-toc">◂ Voltar ao Sumário</button></footer>
+</section>
+
+<footer style="max-width:1180px;margin:60px auto 40px;padding:26px 24px;border-top:2px solid var(--copper);color:var(--silk-dim);font-family:var(--mono);font-size:12px;letter-spacing:.08em">
+  <p style="margin:0 0 8px;color:var(--copper-hi)">DOSSIÊ J.N.A · LEITURA DUPLA (DIDÁTICA + TÉCNICA) · QWENAI · 03/08/2026</p>
+  <p style="margin:0">Assinado com as iniciais que viraram equação, e com o método que as manteve honestas: <strong style="color:var(--silk)">J.N.A</strong> — medir antes de afirmar · recolher o que não se sustenta · separar camadas · auditar a si mesmo.</p>
+</footer>
+
+<!-- ═══════════════ JS FINAL · scroll-spy das vozes + voltar ao topo + back-toc por delegação ═══════════════ -->
+<script>
+(function(){
+  /* Voltar ao Sumário por delegação — cobre os botões de TODAS as partes
+     (o script mínimo da PARTE 1 só viu os botões de D0/D1 no parse). */
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('.back-toc');
+    if(b){ var t=document.getElementById('sumario'); if(t) t.scrollIntoView({behavior:'smooth'}); }
+  });
+
+  /* Scroll-spy: acende a voz atual (Didática / Técnica) na barra do topo. */
+  var btnD = document.querySelector('.nav-btn[data-voz="d"]');
+  var btnT = document.querySelector('.nav-btn[data-voz="t"]');
+  function secs(ids){ return ids.map(function(id){return document.getElementById(id);}).filter(Boolean); }
+  var dSecs = secs(['d0','d1','d2','d3','d4','d5','d6']);
+  var tSecs = secs(['t1','t2','t3','t4','t5','t6','t7','t8','t9','t10']);
+  function spy(){
+    var y = window.scrollY + window.innerHeight*0.35, inD=false, inT=false;
+    function hit(s){ var r=s.getBoundingClientRect(), top=r.top+window.scrollY; return y>=top && y<top+r.height; }
+    dSecs.forEach(function(s){ if(hit(s)) inD=true; });
+    tSecs.forEach(function(s){ if(hit(s)) inT=true; });
+    if(btnD) btnD.classList.toggle('on', inD);
+    if(btnT) btnT.classList.toggle('on', inT);
+  }
+  var rafS=false;
+  window.addEventListener('scroll', function(){ if(!rafS){ rafS=true; requestAnimationFrame(function(){ spy(); rafS=false; }); } }, {passive:true});
+  spy();
+
+  /* Botão voltar ao topo. */
+  var toTop = document.getElementById('toTop');
+  if(toTop){
+    window.addEventListener('scroll', function(){ toTop.classList.toggle('show', window.scrollY>600); }, {passive:true});
+    toTop.addEventListener('click', function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+  }
+})();
+
+
+
+<!-- JS mínimo auto-contido desta parte: fundo de bits + placa 3D.
+     (O scroll-spy de voz e o botão de topo vêm na PARTE final,
+      quando o documento estiver inteiro. Os capítulos já nascem
+      visíveis, pra você poder testar parte a parte.) -->
+
+(function(){
+  var box=document.getElementById('bgBits');
+  if(box){ for(var i=0;i<18;i++){ var s=document.createElement('span');
+    s.textContent=Math.random()<.5?'0':'1'; s.style.left=(Math.random()*100)+'%';
+    s.style.fontSize=(14+Math.random()*34)+'px'; s.style.animationDuration=(16+Math.random()*26)+'s';
+    s.style.animationDelay=(-Math.random()*30)+'s'; box.appendChild(s); } }
+  var wrap=document.querySelector('.plate3d-wrap'), plate=document.getElementById('plate3d');
+  if(wrap&&plate){
+    wrap.addEventListener('mousemove',function(e){ var r=wrap.getBoundingClientRect();
+      var px=(e.clientX-r.left)/r.width-0.5, py=(e.clientY-r.top)/r.height-0.5;
+      plate.style.setProperty('--rx',(8-py*16).toFixed(2)+'deg');
+      plate.style.setProperty('--ry',(-14+px*24).toFixed(2)+'deg'); });
+    wrap.addEventListener('mouseleave',function(){ plate.style.setProperty('--rx','8deg'); plate.style.setProperty('--ry','-14deg'); });
+  }
+  document.querySelectorAll('.back-toc').forEach(function(b){ b.addEventListener('click',function(){ var t=document.getElementById('sumario'); if(t) t.scrollIntoView({behavior:'smooth'}); }); });
+})();
+</script>
+
+</body>
+</html>

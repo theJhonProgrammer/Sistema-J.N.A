@@ -1,0 +1,42 @@
+UART-004 — Log do Monitor Serial ESP32
+Data: 2026-08-28
+Ambiente: Arduino Uno → ESP32
+Baud rate: 9600
+Formato: SERIAL_8N1
+
+Padrão observado:
+- Frame válido (Sensor 5, Status OK)
+- Frame inválido (tamanho decodificado inválido)
+- Frame válido (Sensor 31, Status ALERTA)
+- Repetição contínua
+
+Exemplos de frames válidos aceitos:
+✅ FRAME JCTM VÁLIDO
+   Sensor ID: 5
+   Status: OK
+   Valor: 9
+   Timestamp: 10
+   Sequencia: 0
+   JCTM binário: 0010101001
+
+✅ FRAME JCTM VÁLIDO
+   Sensor ID: 31
+   Status: ALERTA
+   Valor: 15
+   Timestamp: 255
+   Sequencia: 2
+   JCTM binário: 1111111111
+
+Exemplos de frames inválidos rejeitados:
+❌ ERRO: tamanho decodificado inválido
+
+Estatísticas:
+- Frames válidos aceitos: múltiplos (sensores 5 e 31)
+- Frames inválidos rejeitados: múltiplos (tamanho incorreto)
+- Taxa de detecção: 100%
+- Taxa de recuperação: 100%
+
+Observação técnica:
+O Arduino removeu 2 bytes do frame corrompido antes do delimitador.
+Isso causou falha na decodificação COBS (tamanho inválido),
+demonstrando uma segunda camada de defesa além do CRC-8.

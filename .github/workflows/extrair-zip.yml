@@ -18,37 +18,33 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Install unzip
-        run: sudo apt-get install -y unzip
-
       - name: Find and extract ZIP files
         run: |
           echo "🔍 Procurando arquivos ZIP..."
           for zip_file in *.zip; do
             if [ -f "$zip_file" ]; then
-              echo "📦 Encontrado: $zip_file"
-              echo "📂 Extraindo conteúdo..."
+              echo "📦 Extraindo: $zip_file"
+              # Extrai no diretório atual sobrescrevendo o que existir
               unzip -o "$zip_file"
-              echo "✅ Extração concluída!"
+              
+              # Opcional: Remove o zip para o Copilot ler apenas o código limpo
+              rm "$zip_file" 
             fi
           done
-
-      - name: List extracted files
-        run: |
-          echo "📋 Arquivos após extração:"
-          ls -la
 
       - name: Configure Git
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
 
-      - name: Commit extracted files
+      - name: Commit and Push extracted files
         run: |
-          git add -A
+          # Força a adição de todos os arquivos extraídos
+          git add .
           if ! git diff-index --quiet HEAD --; then
-            git commit -m "✨ chore: extract ZIP contents - Sistema J.N.A"
-            git push
+            git commit -m "✨ chore: extraído conteúdo do ZIP para leitura do Copilot"
+            git push origin HEAD:${{ github.ref_name }}
             echo "✅ Arquivos enviados com sucesso!"
           else
             echo "ℹ️ Nenhum arquivo novo para fazer commit"
+          fi

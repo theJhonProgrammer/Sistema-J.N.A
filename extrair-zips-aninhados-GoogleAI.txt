@@ -1,0 +1,29 @@
+      - name: Find and extract ZIP files (Recursive)
+        run: |
+          echo "🔍 Iniciando extração recursiva de arquivos ZIP..."
+          
+          # Loop infinito que só para quando não encontrar mais nenhum arquivo .zip
+          while true; do
+            # Procura por qualquer arquivo .zip no repositório (incluindo subpastas)
+            zip_files=$(find . -name "*.zip")
+            
+            # Se a lista de arquivos estiver vazia, encerra o loop
+            if [ -z "$zip_files" ]; then
+              echo "✅ Todos os arquivos ZIP (incluindo os aninhados) foram extraídos!"
+              break
+            fi
+            
+            # Processa cada arquivo ZIP encontrado nesta rodada
+            for zip_file in $zip_files; do
+              if [ -f "$zip_file" ]; then
+                echo "📦 Extraindo arquivo: $zip_file"
+                
+                # Extrai o conteúdo no mesmo diretório onde o ZIP está localizado
+                target_dir=$(dirname "$zip_file")
+                unzip -o "$zip_file" -d "$target_dir"
+                
+                # Apaga o arquivo ZIP original para evitar loops infinitos
+                rm "$zip_file"
+              fi
+            done
+          done

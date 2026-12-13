@@ -1,0 +1,67 @@
+python=3.12.3 (/usr/bin/python3)
+a=log10(2) Decimal prec=90: 0.301029995663981195213738894724493026768189881462108541310427461127108189274424509486927251
+A=floor(a*2^200) bits=199
+
+[pequenos W=1..31, D exato via str(2^W-1)]
+  W=1..31 k=9,19 mismatches=0 (D=1 para W=1,2,3: 2^W-1=1,3,7)
+
+[todos W=32..2^20, k=9] n=1048545 mismatches=0
+  menor distancia de W*a/k a um inteiro: 4242502862801146433980744687720077096597726793290102984/14462442398330912479877658831070463422699826944045135517712384 ~= 2.933e-07  (erro da aproximacao < 2^-179 ~= 1.305e-54)
+
+[todos W=32..2^20, k=19] n=1048545 mismatches=0
+  menor distancia de W*a/k a um inteiro: 20239194879594813386897842005878357421537265336659395387/30531822840920815235297279754482089447921856881873063870726144 ~= 6.629e-07  (erro da aproximacao < 2^-179 ~= 1.305e-54)
+
+[exato, inteiros grandes: 10^(k*m) <= 2^W < 10^(k*(m+1)); 10^(D-1) <= 2^W-1 < 10^D]
+  W=32 D=10 D_exato_ok=True | k=9 big=1 exato_ok=True | k=19 big=0 exato_ok=True
+  W=64 D=20 D_exato_ok=True | k=9 big=2 exato_ok=True | k=19 big=1 exato_ok=True
+  W=128 D=39 D_exato_ok=True | k=9 big=4 exato_ok=True | k=19 big=2 exato_ok=True
+  W=256 D=78 D_exato_ok=True | k=9 big=8 exato_ok=True | k=19 big=4 exato_ok=True
+  W=512 D=155 D_exato_ok=True | k=9 big=17 exato_ok=True | k=19 big=8 exato_ok=True
+  W=1024 D=309 D_exato_ok=True | k=9 big=34 exato_ok=True | k=19 big=16 exato_ok=True
+  W=2048 D=617 D_exato_ok=True | k=9 big=68 exato_ok=True | k=19 big=32 exato_ok=True
+  W=4096 D=1234 D_exato_ok=True | k=9 big=137 exato_ok=True | k=19 big=64 exato_ok=True
+  W=8192 D=2467 D_exato_ok=True | k=9 big=274 exato_ok=True | k=19 big=129 exato_ok=True
+  W=16384 D=4933 D_exato_ok=True | k=9 big=548 exato_ok=True | k=19 big=259 exato_ok=True
+  W=32768 D=9865 D_exato_ok=True | k=9 big=1096 exato_ok=True | k=19 big=519 exato_ok=True
+  W=65536 D=19729 D_exato_ok=True | k=9 big=2192 exato_ok=True | k=19 big=1038 exato_ok=True
+  W=131072 D=39457 D_exato_ok=True | k=9 big=4384 exato_ok=True | k=19 big=2076 exato_ok=True
+  W=262144 D=78914 D_exato_ok=True | k=9 big=8768 exato_ok=True | k=19 big=4153 exato_ok=True
+  W=524288 D=157827 D_exato_ok=True | k=9 big=17536 exato_ok=True | k=19 big=8306 exato_ok=True
+  W=1048576 D=315653 D_exato_ok=True | k=9 big=35072 exato_ok=True | k=19 big=16613 exato_ok=True
+
+[sequencia k=9 W=32..262144] obtida=[1, 2, 4, 8, 17, 34, 68, 137, 274, 548, 1096, 2192, 4384, 8768]
+  esperada=[1, 2, 4, 8, 17, 34, 68, 137, 274, 548, 1096, 2192, 4384, 8768] igual=True
+[ponto fixo k=9 P=64] C=617002587613706348 W=32..2^20 mismatches=0 primeiro=None
+[ponto fixo k=9 P=128] C=11381688826526595972223567694455914744 W=32..2^20 mismatches=0 primeiro=None
+[ponto fixo k=19 P=64] C=292264383606492480 W=32..2^20 mismatches=0 primeiro=None
+[ponto fixo k=19 P=128] C=5391326286249440197369058381584380668 W=32..2^20 mismatches=0 primeiro=None
+[bresenham k=9 P=64] eps_0..15=[0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1] eps=1 em j=[3, 6, 15] confere_big_k=True
+[bresenham k=9 P=128] eps_0..15=[0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1] eps=1 em j=[3, 6, 15] confere_big_k=True
+[bresenham k=19 P=64] eps_0..15=[1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 1, 0] eps=1 em j=[0, 7, 8, 9, 12, 14] confere_big_k=True
+[bresenham k=19 P=128] eps_0..15=[1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 1, 0] eps=1 em j=[0, 7, 8, 9, 12, 14] confere_big_k=True
+
+[c=32*log10(2)/9=1.07032887347193313853773829235375298406467513408749703577040875067416245075350936706463023]
+  f={c}=0.07032887347193313853773829235375298406467513408749703577040875067416245075350936706463023
+  bits b1..b24 de f     : 000100100000000100010010  uns em [4, 7, 16, 20, 23]
+  bits b1..b24 de 1/14  : 000100100100100100100100  uns em [4, 7, 10, 13, 16, 19, 22]
+  diferem nos bits: [10, 13, 19, 20, 22, 23]
+  1/14 - f = 0.0010996979566382900336902790748184445067534373410743928010198207544089778179192043639411986
+
+[erro da regra periodica: big_aprox(j)=floor(2^j*(1+1/14)) vs big_9(32*2^j)]
+  j=0 W=32 big_true=1 big_1/14=1 erro=+0
+  j=1 W=64 big_true=2 big_1/14=2 erro=+0
+  j=2 W=128 big_true=4 big_1/14=4 erro=+0
+  j=3 W=256 big_true=8 big_1/14=8 erro=+0
+  j=4 W=512 big_true=17 big_1/14=17 erro=+0
+  j=5 W=1024 big_true=34 big_1/14=34 erro=+0
+  j=6 W=2048 big_true=68 big_1/14=68 erro=+0
+  j=7 W=4096 big_true=137 big_1/14=137 erro=+0
+  j=8 W=8192 big_true=274 big_1/14=274 erro=+0
+  j=9 W=16384 big_true=548 big_1/14=548 erro=+0
+  j=10 W=32768 big_true=1096 big_1/14=1097 erro=+1
+  j=11 W=65536 big_true=2192 big_1/14=2194 erro=+2
+  j=12 W=131072 big_true=4384 big_1/14=4388 erro=+4
+  j=13 W=262144 big_true=8768 big_1/14=8777 erro=+9
+  j=14 W=524288 big_true=17536 big_1/14=17554 erro=+18
+  j=15 W=1048576 big_true=35072 big_1/14=35108 erro=+36
+  j=16 W=2097152 big_true=70145 big_1/14=70217 erro=+72

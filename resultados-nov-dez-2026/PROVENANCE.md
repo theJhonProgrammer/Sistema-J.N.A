@@ -1,0 +1,20 @@
+a0a9bc792c556e0487978af72d4c4f6890d2817c3862c215b8127bb911f0cd5b  resultados-nov-dez-2026/LEDGER.md
+7d67cf3cd694a843b30968d1f7c46eec4efaebb3cb59294c1f10797a79ec75b2  resultados-nov-dez-2026/PROVENANCE.md
+b35f052a9d7ff965bf6261840ccc7e1ee822072a0e5f33c2852e9865b1bd88e3  resultados-nov-dez-2026/README.md
+d9159aad66c0074440136ed9ce3370114d4698d36a9b08e020423ccfa7726cca  resultados-nov-dez-2026/RETRACTIONS.md
+3585c9af4e3c370bc28ab9ca5aa1cbf61e3d20bbaadd2e1f89697d1febdd6656  resultados-nov-dez-2026/logs/col_csa4.yosys.log
+f93a0f425664c2d390e214ce6dabb10d721b300e21f73ce18c30584cf23dbbaa  resultados-nov-dez-2026/logs/col_ripple4.yosys.log
+bcb51f82f20aa5a8bc2087d5b7bc10f89a8708637bdca7f7cd70d55a440c8fb6  resultados-nov-dez-2026/logs/dd_seq_W32.yosys.log
+b74bd0ef894943c6c95a0885e71d405925582e46429ce9e45e88a9cdedc3c99b  resultados-nov-dez-2026/logs/hyb_K3_W32.yosys.log
+001f51c69ddf6398a189565c7d44d0f6266322bf860ace956ce75b665ab30629  resultados-nov-dez-2026/logs/m1_bigdiv.txt
+a69746b854200f68185cea4db8a78f0475a8ed34538398398787972885a3c4b7  resultados-nov-dez-2026/logs/m3b_activity.txt
+efa5ad621eda90a8c09a8db623e00c0b0bba003fca67ad8017f182663c3f0dfd  resultados-nov-dez-2026/logs/m4_bitorder.txt
+2f993e516dfea0c4790332cb6289a5c82402b633b3613bf8471eb047ad8322c8  resultados-nov-dez-2026/logs/m5_n7_p1.txt
+e21e0ac17aa72f9b80a7babbfdfc965a042617959abb1fde011d65dcb5b1d33f  resultados-nov-dez-2026/scripts/csa4x4.v
+78b9af0a81a07f3307a2fa551c7d2620bd734e1162e9ea6f36cc8612eebdd191  resultados-nov-dez-2026/scripts/dd_seq.v
+d225661bc3ce7431d40072cf4e8054c9937cddb57f667522862c4c2eee65b4ea  resultados-nov-dez-2026/scripts/m1_bigdiv.py
+931b18e91be17808acaa48dd003313255d8bbc063848c565ebc0ed92f20a0a37  resultados-nov-dez-2026/scripts/m3b_activity.py
+4e0b20fc38d84412e78e84dd1ab660d00f947292cc756451a0e7e4bb239c60c6  resultados-nov-dez-2026/scripts/m4_bitorder.py
+04842ce32a55699c862d62a50f1d7aa7eabbe0c0257e90ad7ef60488a91b9605  resultados-nov-dez-2026/scripts/m5_n7_p1.py
+
+Ferramentas: Yosys 0.33, Icarus Verilog 12.0, Verilator 5.020, Python 3.12.3.

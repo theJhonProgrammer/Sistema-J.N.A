@@ -1,0 +1,73 @@
+python=3.12.3
+
+[N7] e1(n)=2n+1, k=0..20
+  k=0 e1^k(1)=1 (=2^1-1) e1^k(2)=2 (=3*2^0-1)
+  k=1 e1^k(1)=3 (=2^2-1) e1^k(2)=5 (=3*2^1-1)
+  k=2 e1^k(1)=7 (=2^3-1) e1^k(2)=11 (=3*2^2-1)
+  k=3 e1^k(1)=15 (=2^4-1) e1^k(2)=23 (=3*2^3-1)
+  k=4 e1^k(1)=31 (=2^5-1) e1^k(2)=47 (=3*2^4-1)
+  k=5 e1^k(1)=63 (=2^6-1) e1^k(2)=95 (=3*2^5-1)
+  k=6 e1^k(1)=127 (=2^7-1) e1^k(2)=191 (=3*2^6-1)
+  k=7 e1^k(1)=255 (=2^8-1) e1^k(2)=383 (=3*2^7-1)
+  k=8 e1^k(1)=511 (=2^9-1) e1^k(2)=767 (=3*2^8-1)
+  k=9 e1^k(1)=1023 (=2^10-1) e1^k(2)=1535 (=3*2^9-1)
+  k=10 e1^k(1)=2047 (=2^11-1) e1^k(2)=3071 (=3*2^10-1)
+  k=11 e1^k(1)=4095 (=2^12-1) e1^k(2)=6143 (=3*2^11-1)
+  k=12 e1^k(1)=8191 (=2^13-1) e1^k(2)=12287 (=3*2^12-1)
+  k=13 e1^k(1)=16383 (=2^14-1) e1^k(2)=24575 (=3*2^13-1)
+  k=14 e1^k(1)=32767 (=2^15-1) e1^k(2)=49151 (=3*2^14-1)
+  k=15 e1^k(1)=65535 (=2^16-1) e1^k(2)=98303 (=3*2^15-1)
+  k=16 e1^k(1)=131071 (=2^17-1) e1^k(2)=196607 (=3*2^16-1)
+  k=17 e1^k(1)=262143 (=2^18-1) e1^k(2)=393215 (=3*2^17-1)
+  k=18 e1^k(1)=524287 (=2^19-1) e1^k(2)=786431 (=3*2^18-1)
+  k=19 e1^k(1)=1048575 (=2^20-1) e1^k(2)=1572863 (=3*2^19-1)
+  k=20 e1^k(1)=2097151 (=2^21-1) e1^k(2)=3145727 (=3*2^20-1)
+[N7] e1^k(1)=2^(k+1)-1: True; e1^k(2)=3*2^k-1: True
+[N7] solucoes de 3*2^k=2^m com 0<=k,m<200: []
+
+[P1] k=1, E=0..10000
+  k=1 C=(3E+1) mod 2^k [afim mod 2^k]: injetiva=True pai_k(V_k)=E:True salto em [1,3]:True (min=1 max=3) salto=2^k+C(E)-C(E-1):True
+  k=1 C=paridade(E) [f afim]: injetiva=True pai_k(V_k)=E:True salto em [1,3]:True (min=1 max=3) salto=2^k+C(E)-C(E-1):True
+  k=1 C=(x0 & x1) [f nao-afim]: injetiva=True pai_k(V_k)=E:True salto em [1,3]:True (min=1 max=3) salto=2^k+C(E)-C(E-1):True
+  k=1 C=E mod 2^k: injetiva=True pai_k(V_k)=E:True salto em [1,3]:True (min=1 max=3) salto=2^k+C(E)-C(E-1):True
+  k=1 C=E^2 mod 2^k [nao-afim]: injetiva=True pai_k(V_k)=E:True salto em [1,3]:True (min=1 max=3) salto=2^k+C(E)-C(E-1):True
+  k=1 C=Gray(E) mod 2^k: injetiva=True pai_k(V_k)=E:True salto em [1,3]:True (min=1 max=3) salto=2^k+C(E)-C(E-1):True
+  k=1 C=aleatorio deterministico seed=20261213: injetiva=True pai_k(V_k)=E:True salto em [1,3]:True (min=1 max=3) salto=2^k+C(E)-C(E-1):True
+  k=1 C=alternado 0/2^k-1 [extremos]: injetiva=True pai_k(V_k)=E:True salto em [1,3]:True (min=1 max=3) salto=2^k+C(E)-C(E-1):True
+
+[P1] k=2, E=0..10000
+  k=2 C=(3E+1) mod 2^k [afim mod 2^k]: injetiva=True pai_k(V_k)=E:True salto em [1,7]:True (min=3 max=7) salto=2^k+C(E)-C(E-1):True
+  k=2 C=paridade(E) [f afim]: injetiva=True pai_k(V_k)=E:True salto em [1,7]:True (min=3 max=5) salto=2^k+C(E)-C(E-1):True
+  k=2 C=(x0 & x1) [f nao-afim]: injetiva=True pai_k(V_k)=E:True salto em [1,7]:True (min=3 max=5) salto=2^k+C(E)-C(E-1):True
+  k=2 C=E mod 2^k: injetiva=True pai_k(V_k)=E:True salto em [1,7]:True (min=1 max=5) salto=2^k+C(E)-C(E-1):True
+  k=2 C=E^2 mod 2^k [nao-afim]: injetiva=True pai_k(V_k)=E:True salto em [1,7]:True (min=3 max=5) salto=2^k+C(E)-C(E-1):True
+  k=2 C=Gray(E) mod 2^k: injetiva=True pai_k(V_k)=E:True salto em [1,7]:True (min=2 max=6) salto=2^k+C(E)-C(E-1):True
+  k=2 C=aleatorio deterministico seed=20261213: injetiva=True pai_k(V_k)=E:True salto em [1,7]:True (min=1 max=7) salto=2^k+C(E)-C(E-1):True
+  k=2 C=alternado 0/2^k-1 [extremos]: injetiva=True pai_k(V_k)=E:True salto em [1,7]:True (min=1 max=7) salto=2^k+C(E)-C(E-1):True
+
+[P1] k=6, E=0..10000
+  k=6 C=(3E+1) mod 2^k [afim mod 2^k]: injetiva=True pai_k(V_k)=E:True salto em [1,127]:True (min=3 max=67) salto=2^k+C(E)-C(E-1):True
+  k=6 C=paridade(E) [f afim]: injetiva=True pai_k(V_k)=E:True salto em [1,127]:True (min=63 max=65) salto=2^k+C(E)-C(E-1):True
+  k=6 C=(x0 & x1) [f nao-afim]: injetiva=True pai_k(V_k)=E:True salto em [1,127]:True (min=63 max=65) salto=2^k+C(E)-C(E-1):True
+  k=6 C=E mod 2^k: injetiva=True pai_k(V_k)=E:True salto em [1,127]:True (min=1 max=65) salto=2^k+C(E)-C(E-1):True
+  k=6 C=E^2 mod 2^k [nao-afim]: injetiva=True pai_k(V_k)=E:True salto em [1,127]:True (min=15 max=113) salto=2^k+C(E)-C(E-1):True
+  k=6 C=Gray(E) mod 2^k: injetiva=True pai_k(V_k)=E:True salto em [1,127]:True (min=32 max=96) salto=2^k+C(E)-C(E-1):True
+  k=6 C=aleatorio deterministico seed=20261213: injetiva=True pai_k(V_k)=E:True salto em [1,127]:True (min=1 max=126) salto=2^k+C(E)-C(E-1):True
+  k=6 C=alternado 0/2^k-1 [extremos]: injetiva=True pai_k(V_k)=E:True salto em [1,127]:True (min=1 max=127) salto=2^k+C(E)-C(E-1):True
+
+[gauge] reconstrucao de C(E)-C(0) a partir dos saltos
+  k=1 C=base p/ gauge: injetiva=True pai_k(V_k)=E:True salto em [1,3]:True (min=2 max=2) salto=2^k+C(E)-C(E-1):True
+  k=1: C(E)-C(0) reconstruido dos saltos confere=True (C(0)=0)
+  k=1 delta=+1: C(0) 0->1, saltos identicos=True, V deslocado de 1 em todo E=True
+  k=1 delta=-1: nao cabe em [0,2) para este C (gauge algebrico, faixa limita)
+  k=2 C=base p/ gauge: injetiva=True pai_k(V_k)=E:True salto em [1,7]:True (min=3 max=5) salto=2^k+C(E)-C(E-1):True
+  k=2: C(E)-C(0) reconstruido dos saltos confere=True (C(0)=1)
+  k=2 delta=+1: C(0) 1->2, saltos identicos=True, V deslocado de 1 em todo E=True
+  k=2 delta=-1: C(0) 1->0, saltos identicos=True, V deslocado de -1 em todo E=True
+  k=6 C=base p/ gauge: injetiva=True pai_k(V_k)=E:True salto em [1,127]:True (min=33 max=95) salto=2^k+C(E)-C(E-1):True
+  k=6: C(E)-C(0) reconstruido dos saltos confere=True (C(0)=29)
+  k=6 delta=+1: C(0) 29->30, saltos identicos=True, V deslocado de 1 em todo E=True
+  k=6 delta=-1: C(0) 29->28, saltos identicos=True, V deslocado de -1 em todo E=True
+
+[Pack6] sem sequencia indexada definida (M0, outro agente):
+  teste generico k=6 acima esta pronto; NENHUM teste rotulado Pack6 foi feito.

@@ -1,0 +1,65 @@
+python=3.12.3 numpy=1.26.4
+
+[n=4] funcoes afins=32 de 65536 (esperado 2^(n+1)=32)
+[n=4] 65536 funcoes x 24 permutacoes de variaveis: vereditos que mudam=0
+
+[n=8] amostra deterministica seed=20261213: 2514 tabelas (512 afins + 2000 aleatorias + 2 estruturadas)
+[n=8] afins na amostra=512 (esperado 512)
+[n=8] 12 permutacoes de variaveis (identidade, reversao, rotacoes, 8 aleatorias seed): vereditos que mudam=0
+
+[bug unpackbits: packbits big -> unpackbits little (reverte bits dentro de cada byte)]
+  n=4: afins=32, afim->nao-afim apos corrupcao=0
+  n=5: afins=64, afim->nao-afim apos corrupcao=0
+  n=6: afins=128, afim->nao-afim apos corrupcao=0
+  n=8: afins=512, afim->nao-afim apos corrupcao=0
+
+[n=4, todas as funcoes] afins antes=32 depois=32 afim->nao=0 nao->afim=0
+  (bijecao nas tabelas => total preservado sobre TODAS as funcoes;
+   numa amostra nao-fechada o saldo pode subir ou descer)
+  NOTA: reverter dentro do byte, com tabela multipla de 8, E permutacao
+  de variaveis (x0<->x2, x1 e bits altos fixos): por isso 0 flips acima.
+  Logo ESSA forma, sozinha, NAO explica 1651->2796.
+
+[corrupcao: pad/truncate unpackbits (so morde se 2^n nao multiplo de 8)]
+  n=2: afins=8 afim->nao-afim=0
+  n=3: afins=16 afim->nao-afim=0
+  n=4: afins=32 afim->nao-afim=0
+  n=6: afins=128 afim->nao-afim=0
+  n=4 todas: afins antes=32 depois=32 afim->nao=0 nao->afim=0
+
+[corrupcao: expand/truncate unpackbits (0/1 -> 8 bits -> trunca)]
+  n=2: afins=8 afim->nao-afim=0
+  n=3: afins=16 afim->nao-afim=8  ex: 11110000 -> 00000001
+  n=4: afins=32 afim->nao-afim=24  ex: 1111111100000000 -> 0000000100000001
+  n=6: afins=128 afim->nao-afim=120  ex: 1111111111111111111111111111111100000000000000000000000000000000 -> 0000000100000001000000010000000100000001000000010000000100000001
+  n=4 todas: afins antes=32 depois=16384 afim->nao=24 nao->afim=16376
+
+[corrupcao: roll1 off-by-one g(E)=f(E-1)]
+  n=2: afins=8 afim->nao-afim=0
+  n=3: afins=16 afim->nao-afim=8  ex: 11110000 -> 01111000
+  n=4: afins=32 afim->nao-afim=24  ex: 1111111100000000 -> 0111111110000000
+  n=6: afins=128 afim->nao-afim=120  ex: 1111111111111111111111111111111100000000000000000000000000000000 -> 0111111111111111111111111111111110000000000000000000000000000000
+  n=4 todas: afins antes=32 depois=32 afim->nao=24 nao->afim=24
+
+[corrupcao: ordem Gray g(E)=f(gray(E))]
+  n=2: afins=8 afim->nao-afim=0
+  n=3: afins=16 afim->nao-afim=0
+  n=4: afins=32 afim->nao-afim=0
+  n=6: afins=128 afim->nao-afim=0
+  n=4 todas: afins antes=32 depois=32 afim->nao=0 nao->afim=0
+
+[corrupcao: fatia x_{n-1}=0 testada como n-1 variaveis]
+  n=3: afins=16 afim->nao-afim na fatia=0 (esperado 0: restricao)
+  n=4: afins=32 afim->nao-afim na fatia=0 (esperado 0: restricao)
+  n=6: afins=128 afim->nao-afim na fatia=0 (esperado 0: restricao)
+  n=4 todas: afins=32 fatia-afim=4096 foldOR-afim=7696
+  (many-to-one: contagem pode subir; magnitude depende da amostra/suportes)
+
+[contraste n=8] transposicao reshape 16x16 (= trocar grupos de variaveis): vereditos que mudam=0
+
+[ordem de enumeracao, n=4, monitor cego posicao=E]
+  funcoes afins x transposicoes de posicao: 3840 pares, veredito vira em 1920
+    exemplo: f=1111111100000000 trocar posicoes 0<->8 -> g=0111111110000000 nao-afim
+    exemplo: f=1111111100000000 trocar posicoes 0<->9 -> g=0111111101000000 nao-afim
+    exemplo: f=1111111100000000 trocar posicoes 0<->10 -> g=0111111100100000 nao-afim
+  com rotulos E acompanhando as linhas: veredito identico por construcao (mesma funcao).

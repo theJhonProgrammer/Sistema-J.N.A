@@ -17,3 +17,10 @@ Cobertura honesta: todo assunto do repo foi lido em pelo menos uma fonte
 primária; duplicações (jna-comm v1_0, relatórios repetidos) contadas uma vez.
 Nada foi executado; nenhum número do repo foi reverificado nesta leitura —
 medições citadas como nossas são do ledger nov/dez 2026 já publicado.
+
+Rodada 2026-12-14 20:11 (pedido de Jhonatan): criados 10-erros-e-correcoes.md
+(34 itens: 14 erro confirmado, 10 contradicao interna, 10 sem prova;
+gravidade 6 bloqueia hardware, 22 engana leitor, 6 cosmetico) e
+11-sumario-de-pastas-e-arquivos.md (150 arquivos, soma por pasta conferida,
+19 ★ ler primeiro, 9 copias duplicadas byte-identicas, 27 nao lidos
+integralmente marcados). Indice atualizado. Sem push nesta rodada.

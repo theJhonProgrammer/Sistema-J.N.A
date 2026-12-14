@@ -21,6 +21,9 @@ repo sem dado bruto é citado como relatado, não como verificado.
 6. `06-auditorias-e-metodo-da-casa.md` — como as IAs auditaram, erros recorrentes
 7. `07-unificacao.md` — como as peças se conectam; sistema ou coleção?
 8. `08-prior-art-e-limites.md` — conhecido × parametrização × genuinamente dele × errado
+9. `09-progresso-e-rascunho.md` — inventário e cobertura da leitura (rascunho versionado)
+10. `10-erros-e-correcoes.md` — 34 erros/contradições/sem-prova com correção e gravidade
+11. `11-sumario-de-pastas-e-arquivos.md` — mapa de navegação dos 150 arquivos por pasta
 
 ## Veredito em uma frase
 Não há teorema novo demonstrado; há um programa de pesquisa próprio, coerente

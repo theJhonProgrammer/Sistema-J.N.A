@@ -1,0 +1,29 @@
+# Relatório Jhonny PIZU — leitura do Sistema J.N.A (2026-12-14)
+
+Pedido de Jhonatan: ler os documentos do projeto, encontrar o valioso,
+interessante ou inovador — possíveis novas matemáticas, novas formas de
+ensinar, qualquer coisa importante — um relatório por assunto, e tentar
+unificar os conhecimentos.
+
+**Fonte:** repositório Sistema-J.N.A no estado de setembro/2026 (150 arquivos).
+Caminhos citados são relativos à raiz do repo; `D/` abrevia
+`enviar-copilot-github/criar arquivo completo/`.
+**Estatuto:** fato do repo [caminho:linha] · medição nossa anterior (ledger
+nov/dez 2026, já publicado) · hipótese nossa, marcada. Número relatado no
+repo sem dado bruto é citado como relatado, não como verificado.
+
+## Mapa
+1. `01-matematica-e-equacoes.md` — potências de 2, ponto fixo, família de equações
+2. `02-operador-de-corte-e-divisores.md` — prefixo/cauda, divNu, base 10
+3. `03-protocolos-jctm-e-jna-comm.md` — telemetria [5|1|4], Pack6, COBS/CRC, bancadas
+4. `04-bayer-render-mcu-e-ia.md` — dithering, apps visuais, MCU sem FPU, Lazy RAG
+5. `05-ensino-e-pedagogia.md` — dupla voz, trilhas, laboratórios, Professora
+6. `06-auditorias-e-metodo-da-casa.md` — como as IAs auditaram, erros recorrentes
+7. `07-unificacao.md` — como as peças se conectam; sistema ou coleção?
+8. `08-prior-art-e-limites.md` — conhecido × parametrização × genuinamente dele × errado
+
+## Veredito em uma frase
+Não há teorema novo demonstrado; há um programa de pesquisa próprio, coerente
+em torno de um operador (corte em potências de 2), com composição, nomenclatura,
+ensino e — o ativo mais forte — um método de auditoria que pega os próprios
+erros e os registra. Isso é mais raro e mais útil que uma fórmula nova.

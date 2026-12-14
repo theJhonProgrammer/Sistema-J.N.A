@@ -24,3 +24,5 @@ gravidade 6 bloqueia hardware, 22 engana leitor, 6 cosmetico) e
 11-sumario-de-pastas-e-arquivos.md (150 arquivos, soma por pasta conferida,
 19 ★ ler primeiro, 9 copias duplicadas byte-identicas, 27 nao lidos
 integralmente marcados). Indice atualizado. Sem push nesta rodada.
+
+- Permissao de escrita GitHub: Jhonatan autorizou em 2026-12-14 20:30 pushes da missao ate concluir (2026-12-15 15h); depois volta aprovacao clique a clique. Concessao automatica so pode ser dada por ele no cartao de aprovacao do sistema.

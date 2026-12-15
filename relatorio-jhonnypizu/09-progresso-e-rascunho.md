@@ -151,3 +151,9 @@ divNu por divisor: 255=210 e 1023=200 ganham const 216, 127=244
 perde (veredito do pacote corrigido); raw+CRC 400 B vs Pack6 648 e
 JCTM 474; ultoa+pad 416 B > DD 378 B. Ciclos aguardam simavr
 (aprovacao). Push nesta rodada.
+
+Rodada extra 2026-12-15 04:32 (2a auditoria Qwen): criado
+26-resposta2-auditoria-qwen-mestre.md. ADC-int deadband medido:
+final 1016, erro 7 codigos/34,2 mV (3 com arredondamento). Q8.8 erro
+final 15,62 mV; estado Q4.12 termina 4,9990 V erro 0,98 mV. Pack6
+break-even de fio tabelado. M-CICLOS aguarda aprovacao simavr. Push.

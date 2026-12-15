@@ -26,6 +26,7 @@ repo sem dado bruto é citado como relatado, não como verificado.
 11. `11-sumario-de-pastas-e-arquivos.md` — mapa de navegação dos 150 arquivos por pasta
 12. `12-plano-correcao-hardware.md` — os 6 itens que bloqueiam hardware: ordem, correção e critério de aceite
 13. `13-propagacao-de-correcoes.md` — o defeito-mãe (correção que não chega ao documento de entrada) virado checklist por documento
+14. `14-arquitetura-hibrida-uno-jna.md` — Uno generalista + métodos J.N.A especialistas em 3 fases (biblioteca → coprocessador FPGA → microcontrolador próprio), com critério de aceite medido por fase
 
 ## Veredito em uma frase
 Não há teorema novo demonstrado; há um programa de pesquisa próprio, coerente

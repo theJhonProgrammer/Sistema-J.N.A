@@ -49,3 +49,14 @@ o carimbo as linhas 13-14 e 32. Indice atualizado com o item 13.
 Push da pasta nesta rodada. Falta: frentes seguintes ate 15h
 (ex.: numeros de divulgacao B8/C1/C2/C5 como pacote, ou trilha de
 leitura do mini robo); relatorio final as 15h.
+
+Rodada extra 2026-12-15 03:24 (pedido de Jhonatan na conversa): criado
+14-arquitetura-hibrida-uno-jna.md — Uno generalista (ATmega328P 16 MHz,
+32 KB flash, 2 KB SRAM) + metodos J.N.A especialistas em 3 fases:
+(1) biblioteca no Uno (Qm, divNu, Pack6/COBS/CRC, JCTM, DD sequencial)
+com aceite medido em flash/SRAM/ciclos/exatidao; (2) coprocessador FPGA
+(display BCD 94 LUTs W32, monitor de afinidade como BIST, empacotador,
+PIZU 0 LUTs) com regras do relatorio 12 (divisor 5V->3,3V, teto COBS);
+(3) microcontrolador proprio 8 bits na mesma regua, escada a partir do
+somador. Proposta, nada executado nem medido em hardware nesta rodada.
+Indice atualizado com o item 14. Push da pasta nesta rodada.

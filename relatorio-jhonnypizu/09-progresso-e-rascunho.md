@@ -143,3 +143,11 @@ como dizia o relatorio 10; break-even de banda do formato v1.0 em
 28 caracteres (conta nossa). Indice item 24. Push da pasta.
 Falta: proximas frentes ate 15h (ex.: trilha de leitura do mini
 robo) e relatorio final as 15h.
+
+Rodada extra 2026-12-15 04:18 (auditoria Qwen-Mestre repassada):
+criado 25-resposta-auditoria-qwen-mestre.md. Medido na hora: alfa
+Q8.8 26/256 declarado, degrau erro max 0,0300 V; ADC inteiro 188 B;
+divNu por divisor: 255=210 e 1023=200 ganham const 216, 127=244
+perde (veredito do pacote corrigido); raw+CRC 400 B vs Pack6 648 e
+JCTM 474; ultoa+pad 416 B > DD 378 B. Ciclos aguardam simavr
+(aprovacao). Push nesta rodada.

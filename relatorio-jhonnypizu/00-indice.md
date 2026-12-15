@@ -25,6 +25,7 @@ repo sem dado bruto é citado como relatado, não como verificado.
 10. `10-erros-e-correcoes.md` — 34 erros/contradições/sem-prova com correção e gravidade
 11. `11-sumario-de-pastas-e-arquivos.md` — mapa de navegação dos 150 arquivos por pasta
 12. `12-plano-correcao-hardware.md` — os 6 itens que bloqueiam hardware: ordem, correção e critério de aceite
+13. `13-propagacao-de-correcoes.md` — o defeito-mãe (correção que não chega ao documento de entrada) virado checklist por documento
 
 ## Veredito em uma frase
 Não há teorema novo demonstrado; há um programa de pesquisa próprio, coerente

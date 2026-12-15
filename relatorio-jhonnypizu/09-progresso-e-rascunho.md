@@ -37,3 +37,15 @@ especificacao_v1.0.md:148-160; bancada-07-v1.1.md:22-27,44-45,51).
 Achado: B5 mascara A11 — corrigir um sem o outro so troca o teto.
 Nada executado, nenhum codigo do repo alterado; plano e proposta.
 Indice atualizado com o item 12. Push da pasta nesta rodada.
+
+Rodada 2026-12-15 00:53: criado 13-propagacao-de-correcoes.md —
+defeito-mae do relatorio 10 (correcao existe em documento secundario,
+nao chega ao de entrada) virado checklist por documento, linhas
+primarias reconferidas via GitHub nesta rodada
+(nomenclatura-jna.md:13-15,32,42; 03-relatorio-abrangente:22,24-25;
+Mini_Dossie_JNA_Facil.md:28,52-55,91). Achado: a tabela de
+nomenclatura ja sabe carimbar retratacao (linha 42) — falta aplicar
+o carimbo as linhas 13-14 e 32. Indice atualizado com o item 13.
+Push da pasta nesta rodada. Falta: frentes seguintes ate 15h
+(ex.: numeros de divulgacao B8/C1/C2/C5 como pacote, ou trilha de
+leitura do mini robo); relatorio final as 15h.

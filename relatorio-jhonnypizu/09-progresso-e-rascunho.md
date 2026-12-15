@@ -60,3 +60,12 @@ PIZU 0 LUTs) com regras do relatorio 12 (divisor 5V->3,3V, teto COBS);
 (3) microcontrolador proprio 8 bits na mesma regua, escada a partir do
 somador. Proposta, nada executado nem medido em hardware nesta rodada.
 Indice atualizado com o item 14. Push da pasta nesta rodada.
+
+Rodada extra 2026-12-15 03:28 (Jhonatan: "Fase 1"): executada a peca 1 —
+biblioteca Q16.16 sem float em fase1-qm/jna_qm.h + bancada test_qm.c.
+Medido no host (gcc 13.3.0): ADC 0..1023 exaustivo erro max 0,500 LSB;
+mul/div 200 mil pares deterministicos erro max 0,500 LSB; bordas de
+saturacao/div-zero/clamp OK; text host 460 bytes (nao e numero AVR).
+Falta flash/SRAM/ciclos no ATmega328P: exige gcc-avr (repo oficial
+Ubuntu), instalacao aguardando aprovacao explicita. Indice item 15.
+Push da pasta nesta rodada.

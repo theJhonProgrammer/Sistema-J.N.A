@@ -77,3 +77,10 @@ float 1200 B flash/6 B SRAM; Q16.16 1130/6 (puxa rotinas 64 bits, quase
 empata); Q8.8 560/4 (menos da metade do float). Adicionado Q8.8 a
 jna_qm.h e bench_q8.c; regra: menor Qm que cobre o sinal. Falta ciclos
 por iteracao (simulador/placa). Push da pasta nesta rodada.
+
+Rodada extra 2026-12-15 03:34 (Jhonatan: "Continue"): Fase 1 peca 2
+divNu em fase1-divnu/ (div255/127/1023 forma fechada). Exaustivo
+65536x3, 0 falhas. AVR -Os: divnu 344 B flash, divisao por constante do
+compilador 268 B, divisor variavel 298+6. Veredito: pelo criterio flash
+divNu NAO entra (compilador ja faz multiplicacao magica); valor possivel
+em ciclos/determinismo/hardware fica sem afirmacao ate medir. Push.

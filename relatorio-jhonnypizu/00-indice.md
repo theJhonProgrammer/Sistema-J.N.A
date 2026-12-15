@@ -33,6 +33,7 @@ repo sem dado bruto é citado como relatado, não como verificado.
 18. `fase1-jctm/` — Fase 1 peça 4: JCTM [5|1|4] + CRC-8/MAXIM + COBS; 1024 combinações e 32768/32768 flips de 1 bit detectados; entra como confiabilidade de telemetria
 19. `fase1-double-dabble/` — Fase 1 peça 5: binário→decimal sem sprintf (378 B × 1756 B); `19-fase1-resumo.md` fecha a Fase 1 com tabela e lições
 20. `fase2-coprocessador/` — Fase 2 peça 1: periférico de display decimal em Verilog (double dabble 32 ciclos + barramento), 212 conversões simuladas OK, síntese ice40 150 LUTs/112 FF (interface custa +56/+32 sobre o núcleo isolado)
+21. `fase2-autoteste/` — Fase 2 peça 2: monitor de afinidade como autoteste (N=10, varredura 1024 ciclos, 4 blocos com veredito certo), síntese ice40 86 LUTs/25 FF com andaime
 
 ## Veredito em uma frase
 Não há teorema novo demonstrado; há um programa de pesquisa próprio, coerente

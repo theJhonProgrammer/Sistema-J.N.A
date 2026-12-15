@@ -112,3 +112,10 @@ fase2-coprocessador/: double dabble sequencial 32 bits com barramento
 Icarus: 212 conversoes 0 falhas. Sintese Yosys synth_ice40:
 150 SB_LUT4, 112 FF, 23 CARRY (nucleo isolado era 94/80; interface
 +56/+32). Sem placa/timing/fisico. Push nesta rodada.
+
+Rodada extra 2026-12-15 03:44 (Jhonatan delegou a ordem): Fase 2
+peca 2 autoteste em fase2-autoteste/: monitor Missao 1 sem alteracao +
+contador de varredura N=10 + 4 blocos de estudo. Simulacao: paridade
+bad=0, XNOR bad=0 b=1, AND-XOR bad=1, maioria bad=1, 1024 ciclos cada.
+Sintese ice40: 86 LUTs, 25 FF, 19 CARRY com andaime (monitor sozinho
+60/12). Limite: tempo 2^N, estado N+2. Push nesta rodada.

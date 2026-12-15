@@ -94,3 +94,15 @@ bancada. Nenhum número de ciclo é afirmado sem medição.
 dividir; ADC 1023 → 0 V). Corrigido em `jna_qm.h`. Flash corrigido do
 Q8.8: **604 B** (não 560 B); ciclos corrigidos em `m-q412/RESULTADO.md`
 (~714/iteração, não ~332). Q16.16 e float inalterados.
+
+## Regressão Q8.8 pós-correção do cast (2026-12-15, auditoria de encerramento)
+
+`test_q8_adc.c`, host, ADC 0..1023 exaustivo contra `adc*5.0/1023.0`:
+
+```text
+adc 0..1023 erro_max=0.001951 V (1.951 mV) em adc=205 limite=0.001953 V falhas=0
+clamp -5 -> 0 (esperado 0)
+clamp 2000 -> 1280 ; 1023 -> 1280 (5.000 V)
+```
+
+Erro máximo dentro de 0,5 LSB Q8.8. A versão quebrada daria ADC 1023 -> 0 bruto (0,0 V): a regressão falharia nela.

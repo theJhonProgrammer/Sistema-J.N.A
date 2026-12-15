@@ -6,7 +6,7 @@ entrar só ganhando num eixo medido sem quebrar os outros.
 
 | peça | exatidão | flash no alvo × referência | veredito |
 |---|---|---|---|
-| Qm (Q8.8) | ADC exaustivo, erro ≤ 0,5 LSB | 604 B × 1200 B float (560 B superado: bug de cast, ver `m-q412/`) | **entra** — metade do float |
+| Qm (Q8.8) | ADC exaustivo pós-correção (`fase1-qm/test_q8_adc.c`, erro máx. 1,951 mV ≤ 0,5 LSB) | 604 B × 1200 B float (560 B superado: bug de cast, ver `m-q412/`) | **entra** — metade do float |
 | Qm (Q16.16) | idem | 1130 B × 1200 B float | quase empata (rotinas 64 bits) |
 | divNu | 65536×3 exaustivo, 0 falhas | 344 B × 268 B divisão const. (pacote) | por divisor: 255/1023 ganham em flash, todos ganham em ciclos (rel. 25, `m-ciclos/`) |
 | Pack6+CRC+COBS | bancada completa | 648 B × 190 B texto cru | entra como confiabilidade |

@@ -39,7 +39,7 @@ raw_crc_frame 2183369
 | carga | ciclos/iteração |
 |---|---:|
 | ADC inteiro (alfa 1/8) | ~20 |
-| Q8.8 filtro | ~332 |
+| Q8.8 filtro | ~714 (corrigido; ~332 era o bug de cast — ver correção no fim) |
 | float filtro | ~1254 |
 | div255 divNu × const | **~14 × ~203** |
 | div127 divNu × const | **~38 × ~203** |
@@ -56,7 +56,8 @@ raw_crc_frame 2183369
    div255/div1023 ganham flash marginal **e** ciclos: entram.
    div127 perde flash (244 × 216 B) mas ganha 5× em ciclos: entra
    onde ciclo importa, declarado o preço em flash.
-2. **Q8.8 ganha do float também em ciclos** (332 × 1254, 3,8×).
+2. **Q8.8 ganha do float também em ciclos** (~714 × ~1254, 1,76×;
+   o 332 × 1254, 3,8× original era artefato do bug de cast).
    ADC inteiro é o mais rápido (~20) com alfa/deadband declarados.
 3. **Double dabble em software perde em ciclos também** para
    ultoa/ultoa+pad (11014 × 3212/3392) nesta implementação com

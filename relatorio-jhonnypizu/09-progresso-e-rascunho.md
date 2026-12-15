@@ -191,3 +191,28 @@ instrumento. Q4.12 = +8 B/+85 ciclos sobre Q8.8 pelo erro 15,62 ->
 Push da pasta nesta rodada. Falta: relatorio final as 15h (push final,
 remover cron, fechar goal); M-PROTOCOLO segue aguardando aprovacao
 para editar originais.
+
+Rodada 2026-12-15 12:53: criado 28-propagacao-interna.md — o
+defeito-mae do relatorio 13 aplicado a propria pasta: indice (itens
+15/16/27), 19-fase1-resumo, 23 (historico), 25, 27-trilha Etapa 1 e
+tabela/veredito de m-ciclos exibiam numeros superados sem carimbo
+(Q8.8 560 B/~332 ciclos/3,8x; divNu "nao entra"; Q4.12 "nao medido").
+Carimbos datados nos pontos de leitura com numero historico visivel e
+ponteiro p/ m-q412/rel.25/m-ciclos; regra: correcao so esta publicada
+quando o documento de entrada carrega o carimbo. Nenhum numero novo
+medido; avr-gcc/simavr ausentes apos troca de VM (conferido); nenhum
+original do repo tocado. Indice item 30. Push da pasta nesta rodada.
+Falta: relatorio final as 15h (push final, remover cron, fechar goal);
+M-PROTOCOLO segue aguardando aprovacao p/ editar originais.
+Nota 12:53: push tentado 3x, servico reiniciou nas 3; head GitHub conferido e inalterado (7ac9762352f0f7e4d127c83e0fd37d7ecb02717f). Arquivos locais prontos (68 no manifest paths.z); rodada final das 15h deve repetir o push da pasta inteira antes do relatorio final.
+
+Rodada final 2026-12-15 (apos 15h, encerramento): criado
+29-relatorio-final.md — sintese do entregue (leitura/mapa, veredito sem
+teorema novo, Fases 1-2 medidas por peca, correcoes sob auditoria,
+trilha do mini robo), limites declarados (ciclos simulados, sem
+hardware fisico, numeros do repo relatados nao verificados) e
+pendencias fora da missao (M-PROTOCOLO aguardando aprovacao p/ editar
+originais; M-INTERFACE/M-BIST; Fase 3/placa real). Nenhum numero novo
+medido. Indice item 31. Push final da pasta inteira nesta rodada
+(inclui a rodada das 12:53, cujo push tinha falhado); depois, remover
+o cron relatorio-jna-3h e fechar o goal como concluido.

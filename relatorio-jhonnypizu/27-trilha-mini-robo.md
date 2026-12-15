@@ -28,19 +28,22 @@ antes de gastar flash, ciclo ou fio.
 
 ## Etapa 1 — Sensor sem float: Q8.8 para ler, estado mais largo para filtrar
 
-- **Medição:** Q8.8 = 560 B de flash contra 1200 B do float no
-  ATmega328P, erro ≤ 0,5 LSB [19-fase1-resumo.md:9]; em ciclos
-  simulados, ~332 contra ~1254 do float [m-ciclos/RESULTADO.md:42-43].
+- **Medição (corrigida 2026-12-15, ver `28-propagacao-interna.md`):**
+  Q8.8 = 604 B de flash contra 1200 B do float no ATmega328P, erro
+  ≤ 0,5 LSB; em ciclos simulados, ~714 contra ~1254 do float
+  (1,76×; os 560 B / ~332 / 3,8× originais eram artefato do bug de
+  cast corrigido em `m-q412/RESULTADO.md`).
 - **Fronteira declarada:** filtro com estado Q8.8 para a 15,62 mV do
-  alvo; estado Q4.12 termina a 0,98 mV, dentro de 1 LSB do ADC — mas
-  flash/ciclos do Q4.12 no alvo **não foram medidos**
+  alvo; estado Q4.12 termina a 0,98 mV, dentro de 1 LSB do ADC, e o
+  custo no alvo foi medido depois desta trilha: 612 B de flash,
+  ~799 ciclos simulados (`m-q412/RESULTADO.md`)
   [26-resposta2-auditoria-qwen-mestre.md:19-26]. ADC inteiro é o mais
   rápido (~20 ciclos simulados) com deadband de até 7 códigos
   [26-resposta2-auditoria-qwen-mestre.md:9-15; m-ciclos/RESULTADO.md:41].
 - **Aceite:** escolher pelo orçamento de erro declarado (deadband
   aceitável ou não), não pelo menor número de ciclos sozinho.
-- **Não fazer:** promover Q4.12 a "solução" antes de medir flash e
-  ciclos no alvo; hoje ele é medição de erro, não de custo.
+- **Não fazer:** promover Q4.12 a "solução" sem o orçamento de erro
+  declarado; custo medido (612 B, ~799 ciclos) não dispensa o aceite.
 
 ## Etapa 2 — Divisão por constante do sensor: divNu entra por ciclos
 

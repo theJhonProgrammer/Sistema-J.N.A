@@ -27,8 +27,8 @@ repo sem dado bruto é citado como relatado, não como verificado.
 12. `12-plano-correcao-hardware.md` — os 6 itens que bloqueiam hardware: ordem, correção e critério de aceite
 13. `13-propagacao-de-correcoes.md` — o defeito-mãe (correção que não chega ao documento de entrada) virado checklist por documento
 14. `14-arquitetura-hibrida-uno-jna.md` — Uno generalista + métodos J.N.A especialistas em 3 fases (biblioteca → coprocessador FPGA → microcontrolador próprio), com critério de aceite medido por fase
-15. `fase1-qm/` — Fase 1 peça 1: Qm sem float; no ATmega328P, Q8.8 = 560 B de flash contra 1200 B do float (Q16.16 quase empata, rotinas de 64 bits)
-16. `fase1-divnu/` — Fase 1 peça 2: div255/127/1023 exaustivo OK, mas perde em flash para a divisão por constante do compilador (344 × 268 B); não entra pelo critério flash
+15. `fase1-qm/` — Fase 1 peça 1: Qm sem float; no ATmega328P, Q8.8 = 604 B de flash contra 1200 B do float (560 B era o número com bug de cast, corrigido no item 29; Q16.16 quase empata, rotinas de 64 bits)
+16. `fase1-divnu/` — Fase 1 peça 2: div255/127/1023 exaustivo OK, pacote perde em flash para a divisão por constante (344 × 268 B), mas por divisor div255/div1023 ganham e todos ganham em ciclos — ver itens 25 e 27
 17. `fase1-telemetria/` — Fase 1 peça 3: Pack6 + CRC-8 + COBS testados; entra como confiabilidade (integridade, ressincronização, rejeição declarada), não como compressão de mensagem curta
 18. `fase1-jctm/` — Fase 1 peça 4: JCTM [5|1|4] + CRC-8/MAXIM + COBS; 1024 combinações e 32768/32768 flips de 1 bit detectados; entra como confiabilidade de telemetria
 19. `fase1-double-dabble/` — Fase 1 peça 5: binário→decimal sem sprintf (378 B × 1756 B); `19-fase1-resumo.md` fecha a Fase 1 com tabela e lições
@@ -41,10 +41,13 @@ repo sem dado bruto é citado como relatado, não como verificado.
 
 25. `25-resposta-auditoria-qwen-mestre.md` — correções medidas da 1ª auditoria (divNu por divisor, alfa Q8.8, baselines)
 26. `26-resposta2-auditoria-qwen-mestre.md` — deadband ADC-int, Q4.12, break-even Pack6
-27. `m-ciclos/` — M-CICLOS com simavr calibrado: divNu ganha ciclos de lavada, Q8.8 3,8× float, DD software perde p/ ultoa
+27. `m-ciclos/` — M-CICLOS com simavr calibrado: divNu ganha ciclos de lavada, Q8.8 1,76× float (3,8× era artefato do bug de cast, item 29), DD software perde p/ ultoa
 28. `27-trilha-mini-robo.md` — trilha do mini robô em 6 etapas (aprender com verificação → sensor Q8.8/Q4.12 → divNu → telemetria confiável → fiação segura → limites), cada uma com peça medida, fronteira declarada e critério de aceite
 
 29. `m-q412/` — M-Q412: estado Q4.12 medido no alvo (612 B flash, ~799 ciclos simulados, erro 0,98 mV); bancada pegou bug de cast no Q8.8 (ADC 1023 → 0 V), corrigido — Q8.8 vira 604 B / ~714 ciclos, 1,76× o float, não 3,8×
+30. `28-propagacao-interna.md` — o defeito-mãe do relatório 13 dentro da nossa pasta: índice/resumo/trilha exibiam 560 B, 3,8× e "divNu não entra" sem carimbo; carimbos datados nos pontos de leitura e a regra que fica
+
+31. `29-relatorio-final.md` — encerramento da missão (2026-12-15): o que foi entregue, limites declarados e pendências fora da missão (M-PROTOCOLO, M-INTERFACE/M-BIST, Fase 3)
 
 ## Veredito em uma frase
 Não há teorema novo demonstrado; há um programa de pesquisa próprio, coerente

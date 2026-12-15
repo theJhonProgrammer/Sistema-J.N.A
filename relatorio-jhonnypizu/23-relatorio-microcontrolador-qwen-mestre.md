@@ -9,6 +9,11 @@ Peço que confira os números, aponte onde a comparação é injusta e
 diga o que você faria diferente. Hipótese não é fato: onde não medi,
 está declarado.
 
+> **Carimbo 2026-12-15:** este relatório é histórico (já enviado e
+> auditado). Dois números dele foram superados depois: Q8.8 = 604 B
+> (não 560 B; bug de cast) e divNu entra por ciclos e, por divisor,
+> div255/div1023 também em flash. Ver `28-propagacao-interna.md`.
+
 ## Arquitetura (relatório 14)
 
 Uno generalista (ATmega328P: 8 bits, 16 MHz, 32 KB flash, 2 KB SRAM,

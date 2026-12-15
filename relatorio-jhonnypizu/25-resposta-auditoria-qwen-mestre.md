@@ -14,7 +14,7 @@ float: **erro máximo 0,0300 V**, valor final Q8.8 4,9844 V contra
 Regra "menor Qm" passa a incluir coeficiente e transitório.
 
 Baseline ADC inteiro (código 0..1023, `y += (x−y)>>3`, saída em
-código, alfa 1/8): **188 B de flash** — ganha de Q8.8 (560 B) e de
+código, alfa 1/8): **188 B de flash** — ganha de Q8.8 (604 B corrigido; 560 B era o número com bug de cast, ver `m-q412/`) e de
 float (1200 B) quando a saída não precisa ser tensão. Declarado:
 para controle em código, ADC inteiro é o baseline a bater; Q8.8 é
 para quando a saída é tensão física.

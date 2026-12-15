@@ -105,3 +105,10 @@ na 1a versao (64881 falhas), corrigido: u16 exaustivo 0, u32 amostra 0.
 AVR u32->texto: dd 378 B, sprintf 1756 B, ultoa 338 B. Entra p/ display
 largura fixa. Criado 19-fase1-resumo.md fechando a Fase 1 (5 pecas,
 tabela e licoes). Falta ciclos (simulador/placa). Push nesta rodada.
+
+Rodada extra 2026-12-15 03:42 (Jhonatan: "Fase 2"): peca 1 em
+fase2-coprocessador/: double dabble sequencial 32 bits com barramento
+(addr4/data8/we, valor 0..3, inicia/status 4, BCD 5..9). Simulacao
+Icarus: 212 conversoes 0 falhas. Sintese Yosys synth_ice40:
+150 SB_LUT4, 112 FF, 23 CARRY (nucleo isolado era 94/80; interface
++56/+32). Sem placa/timing/fisico. Push nesta rodada.

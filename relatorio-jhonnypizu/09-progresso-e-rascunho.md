@@ -26,3 +26,14 @@ gravidade 6 bloqueia hardware, 22 engana leitor, 6 cosmetico) e
 integralmente marcados). Indice atualizado. Sem push nesta rodada.
 
 - Permissao de escrita GitHub: Jhonatan autorizou em 2026-12-14 20:30 pushes da missao ate concluir (2026-12-15 15h); depois volta aprovacao clique a clique. Concessao automatica so pode ser dada por ele no cartao de aprovacao do sistema.
+
+Rodada 2026-12-14 21:53: criado 12-plano-correcao-hardware.md —
+aprofundamento dos 6 itens "bloqueia hardware" do relatorio 10
+(B3 divisor, B4 copia v1.0, B5+A11 teto COBS, B1 dominio div3u,
+C4 rotulo producao), cada um com correcao proposta e criterio de
+aceite/teste de borda, linhas primarias reconferidas nesta rodada
+(escravo_uno.ino:13-15,55,138; README.md:5,45-48;
+especificacao_v1.0.md:148-160; bancada-07-v1.1.md:22-27,44-45,51).
+Achado: B5 mascara A11 — corrigir um sem o outro so troca o teto.
+Nada executado, nenhum codigo do repo alterado; plano e proposta.
+Indice atualizado com o item 12. Push da pasta nesta rodada.

@@ -37,6 +37,8 @@ repo sem dado bruto é citado como relatado, não como verificado.
 22. `fase2-empacotador/` — Fase 2 peça 3: JCTM+CRC+COBS combinacional, 1024 leituras exaustivo, 34 LUTs/0 FF; `22-fase2-resumo.md` fecha a Fase 2
 23. `23-relatorio-microcontrolador-qwen-mestre.md` — relatório completo das Fases 1–2 com dados e 5 perguntas, pronto para enviar ao Qwen-Mestre
 
+24. `24-numeros-de-divulgacao.md` — pacote B8/C1/C2/C5: os quatro números que mais viajam (89%, 89% energia/console/médico, 100% Leitura J.N.A, −25% Pack6) virados frases canônicas com denominador; correção ao relatório 10 (frame "OLA" tem 9 bytes, não 8) e break-even do Pack6 v1.0 em 28 caracteres
+
 ## Veredito em uma frase
 Não há teorema novo demonstrado; há um programa de pesquisa próprio, coerente
 em torno de um operador (corte em potências de 2), com composição, nomenclatura,

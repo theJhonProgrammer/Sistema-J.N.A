@@ -131,3 +131,15 @@ Rodada extra 2026-12-15 03:51 (Jhonatan pediu relatorio p/ Qwen-Mestre):
 criado 23-relatorio-microcontrolador-qwen-mestre.md com arquitetura,
 Fase 1 (5 pecas, numeros e vereditos), Fase 2 (3 pecas, LUTs/FF),
 limites declarados e 5 perguntas de colaboracao. Push nesta rodada.
+
+Rodada 2026-12-15 03:53: criado 24-numeros-de-divulgacao.md — pacote
+B8/C1/C2/C5 do relatorio 10 virado frases canonicas com denominador
+(89% = faixa 83,0-98,2% relatada, nao "89% mais rapida"=1,89x;
+energia/console/medico no maximo 0,89*f por Amdahl; 100% Leitura
+J.N.A = prova de conceito em 1 imagem sintetica, teste UV aberto;
+Pack6 -25% so no payload). Linhas primarias reconferidas no clone.
+Achado/correcao: frame "OLA" da especificacao tem 9 bytes, nao 8
+como dizia o relatorio 10; break-even de banda do formato v1.0 em
+28 caracteres (conta nossa). Indice item 24. Push da pasta.
+Falta: proximas frentes ate 15h (ex.: trilha de leitura do mini
+robo) e relatorio final as 15h.

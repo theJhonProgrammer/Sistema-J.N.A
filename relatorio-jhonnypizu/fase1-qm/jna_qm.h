@@ -88,4 +88,47 @@ static inline q16_t q16_from_adc10_5v(int16_t adc) {
     return (q16_t)(((a * 5) << 16) + 511) / 1023;
 }
 
+/* ---- Q8.8: o formato do tamanho do ATmega ----
+ * Medido em 2026-12-15: Q16.16 puxa rotinas de 64 bits (__muldi3,
+ * __adddi3...) e quase empata com float em flash. Q8.8 usa int32_t
+ * intermediario, sem rotina de 64 bits.
+ *   valor_real = bruto / 256; faixa -128.0..+127.996; resolucao 1/256.
+ * Para tensao de ADC 0..5 V sobra faixa e a resolucao (3,9 mV) e mais
+ * fina que o passo do ADC de 10 bits (4,9 mV). */
+typedef int16_t q8_t; /* Q8.8 */
+
+#define Q8_ONE ((q8_t)256)
+#define Q8_MAX ((q8_t)32767)
+#define Q8_MIN ((q8_t)(-32767 - 1))
+
+static inline q8_t q8_add_sat(q8_t a, q8_t b) {
+    int32_t r = (int32_t)a + (int32_t)b;
+    if (r > Q8_MAX) return Q8_MAX;
+    if (r < Q8_MIN) return Q8_MIN;
+    return (q8_t)r;
+}
+
+static inline q8_t q8_sub_sat(q8_t a, q8_t b) {
+    int32_t r = (int32_t)a - (int32_t)b;
+    if (r > Q8_MAX) return Q8_MAX;
+    if (r < Q8_MIN) return Q8_MIN;
+    return (q8_t)r;
+}
+
+static inline q8_t q8_mul_sat(q8_t a, q8_t b) {
+    int32_t p = (int32_t)a * (int32_t)b; /* Q16.16 em 32 bits */
+    int32_t r = (p >= 0) ? ((p + 128) >> 8) : -(((-p) + 128) >> 8);
+    if (r > Q8_MAX) return Q8_MAX;
+    if (r < Q8_MIN) return Q8_MIN;
+    return (q8_t)r;
+}
+
+/* ADC 10 bits, referencia 5,0 V -> tensao Q8.8: (adc*5*256 + 511)/1023. */
+static inline q8_t q8_from_adc10_5v(int16_t adc) {
+    int32_t a = adc;
+    if (a < 0) a = 0;
+    if (a > 1023) a = 1023;
+    return (q8_t)(((a * 5) << 8) + 511) / 1023;
+}
+
 #endif /* JNA_QM_H */

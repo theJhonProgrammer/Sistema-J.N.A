@@ -69,3 +69,11 @@ saturacao/div-zero/clamp OK; text host 460 bytes (nao e numero AVR).
 Falta flash/SRAM/ciclos no ATmega328P: exige gcc-avr (repo oficial
 Ubuntu), instalacao aguardando aprovacao explicita. Indice item 15.
 Push da pasta nesta rodada.
+
+Rodada extra 2026-12-15 03:30 (Jhonatan aprovou instalar gcc-avr):
+instalados gcc-avr 7.3.0 + avr-libc 2.0.0 + binutils-avr, so noble/universe
+com quarentena. Bench identico ADC+filtro no ATmega328P (-Os):
+float 1200 B flash/6 B SRAM; Q16.16 1130/6 (puxa rotinas 64 bits, quase
+empata); Q8.8 560/4 (menos da metade do float). Adicionado Q8.8 a
+jna_qm.h e bench_q8.c; regra: menor Qm que cobre o sinal. Falta ciclos
+por iteracao (simulador/placa). Push da pasta nesta rodada.

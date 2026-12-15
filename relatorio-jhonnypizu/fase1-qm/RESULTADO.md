@@ -54,3 +54,36 @@ passo; nada foi instalado nesta rodada.
   ciclo/flash sem FPU, não acurácia.
 - Conversão de ADC assume referência de 5,0 V; referência diferente pede
   outra constante, não reaproveitar esta.
+
+## Medição no alvo ATmega328P (2026-12-15, após aprovação de Jhonatan)
+
+Instalados somente do repositório oficial do Ubuntu (noble/universe, com
+quarentena de fontes terceiras): gcc-avr 1:7.3.0+Atmel3.7.0-1,
+avr-libc 1:2.0.0+Atmel3.7.0-1, binutils-avr (dependência).
+
+Carga de trabalho idêntica nos três programas (`bench_float.c`,
+`bench_qm.c`, `bench_q8.c`): ler ADC, converter para tensão, filtro
+passa-baixa `y += (x - y) * 0.1`, guardar saída. Compilação:
+`avr-gcc -mmcu=atmega328p -Os`. Saída bruta do `avr-size`:
+
+```
+== q8 ==    text 560   data 0   bss 4
+== qm ==    text 1130  data 0   bss 6
+== float == text 1200  data 0   bss 6
+```
+
+Achado principal: **Q16.16 quase empata com float** (1130 contra 1200
+bytes de flash) porque puxa rotinas de 64 bits (`__muldi3`, `__adddi3`,
+`__ashrdi3`...). O formato largo demais para um MCU de 8 bits come o
+ganho. **Q8.8** (intermediário de 32 bits, sem rotina de 64 bits) cai
+para **560 bytes de flash — menos da metade do float** — e 4 bytes de
+SRAM contra 6. Para tensão de ADC 0..5 V, a faixa ±128 sobra e a
+resolução de 1/256 (3,9 mV) é mais fina que o passo do ADC (4,9 mV).
+
+Regra que fica: em MCU de 8 bits, escolher o menor Qm cuja faixa e
+resolução cobrem o sinal com folga declarada; Q16.16 só onde a faixa
+exigir. Fronteira declarada vale para largura também.
+
+Falta ainda: ciclos por iteração medidos (simulador ou placa com pino de
+depuração). Flash e SRAM estão fechados; exatidão estava fechada na
+bancada. Nenhum número de ciclo é afirmado sem medição.

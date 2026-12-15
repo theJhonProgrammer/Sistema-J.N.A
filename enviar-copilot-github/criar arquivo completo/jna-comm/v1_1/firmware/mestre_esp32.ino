@@ -11,11 +11,11 @@
 #include <Arduino.h>
 #include <string.h>
 
-#define MAX_PAYLOAD 255
+#define MAX_PAYLOAD 124  // teto unico (2026-12-15, opcao b): RX_MAX 128 -> logico 127 -> payload 124
 #define LOGICAL_MAX (2 + MAX_PAYLOAD + 1)
 #define ENCODED_MAX (LOGICAL_MAX + 3)  // +3: delimitador inicial + COBS overhead + delimitador final
 #define RX_MAX 600
-#define TEXT_MAX 255
+#define TEXT_MAX 164  // 164 chars -> pack6 123 B -> payload 124 B
 
 #define UNO_RX_PIN 16
 #define UNO_TX_PIN 17
@@ -66,7 +66,7 @@ bool cobsDecode(const uint8_t* input, size_t inputLength, uint8_t* output, size_
     inputIndex++;
     size_t copyLength = code - 1;
     if (inputIndex + copyLength > inputLength) return false;
-    if (outputIndex + copyLength >= LOGICAL_MAX) return false;
+    if (outputIndex + copyLength > LOGICAL_MAX) return false;
     for (size_t i = 0; i < copyLength; i++) output[outputIndex++] = input[inputIndex++];
     if (code < 0xFF && inputIndex < inputLength) {
       if (outputIndex >= LOGICAL_MAX) return false;

@@ -10,15 +10,15 @@
 #include <Arduino.h>
 #include <string.h>
 
-#define MAX_PAYLOAD 255
+#define MAX_PAYLOAD 124  // teto unico (2026-12-15, opcao b): RX_MAX 128 -> logico 127 -> payload 124
 #define LOGICAL_MAX (2 + MAX_PAYLOAD + 1)
 #define RX_MAX 128
-#define TEXT_MAX 255
+#define TEXT_MAX 164  // 164 chars -> pack6 123 B -> payload 124 B
 
 static uint8_t rxBuffer[RX_MAX];
 static uint8_t g_logical[LOGICAL_MAX];
 static uint8_t g_encoded[LOGICAL_MAX + 2];
-static uint8_t g_payload[1 + 192];
+static uint8_t g_payload[MAX_PAYLOAD];  // guarda e buffer com o mesmo teto
 static char    g_text[TEXT_MAX + 1];
 static size_t rxLength = 0;
 static bool rxOverflow = false;
@@ -52,7 +52,7 @@ bool cobsDecode(const uint8_t* in, size_t len, uint8_t* out, size_t* outLen) {
     uint8_t code = in[ii]; if (code == 0) return false;
     ii++; size_t copy = code - 1;
     if (ii + copy > len) return false;
-    if (oi + copy >= LOGICAL_MAX) return false;
+    if (oi + copy > LOGICAL_MAX) return false;
     for (size_t i = 0; i < copy; i++) out[oi++] = in[ii++];
     if (code < 0xFF && ii < len) { if (oi >= LOGICAL_MAX) return false; out[oi++] = 0; }
   }

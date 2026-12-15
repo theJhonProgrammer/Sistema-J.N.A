@@ -98,3 +98,10 @@ Exaustivo: 1024 combinacoes OK, flips 1 bit 32768/32768 detectados.
 AVR: 474 B flash contra 208 tres bytes crus; frame ate 5 B no fio
 contra 4. Entra como confiabilidade. Resta peca 5: double dabble em
 software. Push da pasta nesta rodada.
+
+Rodada extra 2026-12-15 03:39 (Jhonatan: "Continue"): Fase 1 peca 5
+double dabble em fase1-double-dabble/. Bancada pegou carry invertido
+na 1a versao (64881 falhas), corrigido: u16 exaustivo 0, u32 amostra 0.
+AVR u32->texto: dd 378 B, sprintf 1756 B, ultoa 338 B. Entra p/ display
+largura fixa. Criado 19-fase1-resumo.md fechando a Fase 1 (5 pecas,
+tabela e licoes). Falta ciclos (simulador/placa). Push nesta rodada.

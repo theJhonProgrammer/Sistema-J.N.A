@@ -67,7 +67,7 @@ passa-baixa `y += (x - y) * 0.1`, guardar saída. Compilação:
 `avr-gcc -mmcu=atmega328p -Os`. Saída bruta do `avr-size`:
 
 ```
-== q8 ==    text 560   data 0   bss 4
+== q8 ==    text 560 [SUPERADO 2026-12-15: bug de cast; corrigido 604 B, ver regressão no fim e m-q412/]   data 0   bss 4
 == qm ==    text 1130  data 0   bss 6
 == float == text 1200  data 0   bss 6
 ```
@@ -76,7 +76,7 @@ Achado principal: **Q16.16 quase empata com float** (1130 contra 1200
 bytes de flash) porque puxa rotinas de 64 bits (`__muldi3`, `__adddi3`,
 `__ashrdi3`...). O formato largo demais para um MCU de 8 bits come o
 ganho. **Q8.8** (intermediário de 32 bits, sem rotina de 64 bits) cai
-para **560 bytes de flash — menos da metade do float** — e 4 bytes de
+para **560 bytes [superado: 604 B corrigido] de flash — menos da metade do float** — e 4 bytes de
 SRAM contra 6. Para tensão de ADC 0..5 V, a faixa ±128 sobra e a
 resolução de 1/256 (3,9 mV) é mais fina que o passo do ADC (4,9 mV).
 

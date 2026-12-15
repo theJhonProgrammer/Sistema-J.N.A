@@ -19,14 +19,14 @@ Lições que ficam:
    ganho; Q8.8, do tamanho do sinal, ganha de lavada.
 2. **Compilador moderno já é esperto.** Divisão por constante vira
    multiplicação mágica; divNu só volta a importar em hardware ou
-   ciclos medidos.
+   ciclos medidos. [superado 2026-12-15: ciclos medidos em `m-ciclos/`; divNu entra nos três divisores]
 3. **Confiabilidade custa flash e vale o preço onde bit virado vira
    decisão** — telemetria entre placas. Em canal limpo e mensagem
    curta, texto cru basta, e dizer isso também é o método.
 4. **Bancada exaustiva pega o que revisão não pega** (carry invertido
    do double dabble, 64.881 falhas na primeira versão).
 
-Falta, declarado: ciclos por operação (simulador ou placa), e qualquer
+Falta, declarado: ciclos por operação [medidos em simulador, ver m-ciclos/ e m-q412/; placa segue pendente], e qualquer
 medição em hardware físico — tudo aqui é compilação para o alvo +
 bancada no host. Fase 2 (coprocessador FPGA) só deve endurecer o que
 esta fase mostrou gargalo; nenhuma peça foi promovida sem medição.

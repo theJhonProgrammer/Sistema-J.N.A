@@ -126,3 +126,8 @@ combinacional, exaustivo 1024 leituras 0 falhas, ice40 34 LUTs 0 FF.
 Criado 22-fase2-resumo.md fechando a Fase 2 (display 150/112,
 autoteste 86/25, empacotador 34/0). Fase 3 nao e automatica; placa
 real e decisao de Jhonatan. Push nesta rodada.
+
+Rodada extra 2026-12-15 03:51 (Jhonatan pediu relatorio p/ Qwen-Mestre):
+criado 23-relatorio-microcontrolador-qwen-mestre.md com arquitetura,
+Fase 1 (5 pecas, numeros e vereditos), Fase 2 (3 pecas, LUTs/FF),
+limites declarados e 5 perguntas de colaboracao. Push nesta rodada.

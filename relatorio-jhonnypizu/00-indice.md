@@ -35,6 +35,7 @@ repo sem dado bruto é citado como relatado, não como verificado.
 20. `fase2-coprocessador/` — Fase 2 peça 1: periférico de display decimal em Verilog (double dabble 32 ciclos + barramento), 212 conversões simuladas OK, síntese ice40 150 LUTs/112 FF (interface custa +56/+32 sobre o núcleo isolado)
 21. `fase2-autoteste/` — Fase 2 peça 2: monitor de afinidade como autoteste (N=10, varredura 1024 ciclos, 4 blocos com veredito certo), síntese ice40 86 LUTs/25 FF com andaime
 22. `fase2-empacotador/` — Fase 2 peça 3: JCTM+CRC+COBS combinacional, 1024 leituras exaustivo, 34 LUTs/0 FF; `22-fase2-resumo.md` fecha a Fase 2
+23. `23-relatorio-microcontrolador-qwen-mestre.md` — relatório completo das Fases 1–2 com dados e 5 perguntas, pronto para enviar ao Qwen-Mestre
 
 ## Veredito em uma frase
 Não há teorema novo demonstrado; há um programa de pesquisa próprio, coerente

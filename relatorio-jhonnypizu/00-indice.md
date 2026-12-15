@@ -27,7 +27,9 @@ repo sem dado bruto é citado como relatado, não como verificado.
 12. `12-plano-correcao-hardware.md` — os 6 itens que bloqueiam hardware: ordem, correção e critério de aceite
 13. `13-propagacao-de-correcoes.md` — o defeito-mãe (correção que não chega ao documento de entrada) virado checklist por documento
 14. `14-arquitetura-hibrida-uno-jna.md` — Uno generalista + métodos J.N.A especialistas em 3 fases (biblioteca → coprocessador FPGA → microcontrolador próprio), com critério de aceite medido por fase
-15. `fase1-qm/` — Fase 1 peça 1 executada: biblioteca Q16.16 sem float (`jna_qm.h`), bancada (`test_qm.c`) e resultado medido (`RESULTADO.md`); exatidão fechada, flash/ciclos no AVR aguardando aprovação para instalar gcc-avr
+15. `fase1-qm/` — Fase 1 peça 1: Qm sem float; no ATmega328P, Q8.8 = 560 B de flash contra 1200 B do float (Q16.16 quase empata, rotinas de 64 bits)
+16. `fase1-divnu/` — Fase 1 peça 2: div255/127/1023 exaustivo OK, mas perde em flash para a divisão por constante do compilador (344 × 268 B); não entra pelo critério flash
+17. `fase1-telemetria/` — Fase 1 peça 3: Pack6 + CRC-8 + COBS testados; entra como confiabilidade (integridade, ressincronização, rejeição declarada), não como compressão de mensagem curta
 
 ## Veredito em uma frase
 Não há teorema novo demonstrado; há um programa de pesquisa próprio, coerente

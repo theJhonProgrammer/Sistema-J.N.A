@@ -84,3 +84,10 @@ divNu em fase1-divnu/ (div255/127/1023 forma fechada). Exaustivo
 compilador 268 B, divisor variavel 298+6. Veredito: pelo criterio flash
 divNu NAO entra (compilador ja faz multiplicacao magica); valor possivel
 em ciclos/determinismo/hardware fica sem afirmacao ate medir. Push.
+
+Mesma rodada 03:34, peca 3 telemetria em fase1-telemetria/:
+Pack6+CRC8+COBS, bancada completa OK (pack6 0..64 alfabeto inteiro,
+crc check 0xF4, cobs 600 bytes/truncado). AVR: telemetria 648 B flash
+contra 190 texto cru; mensagem 19 chars = 19 bytes no fio contra 20.
+Veredito: entra como confiabilidade, nao compressao curta. Indice
+itens 15-17 corrigidos. Push da pasta nesta rodada.

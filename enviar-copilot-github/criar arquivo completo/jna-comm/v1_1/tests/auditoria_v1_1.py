@@ -93,6 +93,8 @@ def cobs_decode(frame: bytes):
         copy = code - 1
         if ii + copy > n:
             return None
+        if len(out) + copy > 127:  # LOGICAL_MAX, fiel ao firmware
+            return None
         out += frame[ii:ii+copy]
         ii += copy
         if code < 0xFF and ii < n:

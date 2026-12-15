@@ -4,7 +4,7 @@ Protocolo serial customizado para comunicação confiável entre microcontrolado
 
 ## Versão Atual: v1.1 (Estável)
 
-**Status:** ✅ Validado em auditoria (14/14) e Bancada 07 (5/5)
+**Status:** ✅ Validado em auditoria (18/18 após M-PROTOCOLO 2026-12-15; 14/14 histórico 24/08) e Bancada 07 (5/5)
 
 ## Características
 
@@ -21,7 +21,7 @@ Onde payload textual é:
 ## Validações
 
 ### v1.1 (Atual)
-- **Auditoria:** 14 PASS / 0 FAIL
+- **Auditoria:** 18 PASS / 0 FAIL (2026-12-15; 14/14 histórico)
 - **Bancada 07:** 5 PASS / 0 FAIL
 - Ver: `v1_1/docs/bancada-07-v1.1.md`
 

@@ -2,7 +2,7 @@
 
 **Versão:** 1.1
 **Data:** 24/08/2026
-**Status:** ✅ Validado em auditoria (14/14) e Bancada 07 (5/5)
+**Status:** ✅ Validado em auditoria (18/18 após M-PROTOCOLO 2026-12-15; 14/14 histórico 24/08) e Bancada 07 (5/5)
 **Autor:** Jhonatan
 
 ---
@@ -21,7 +21,7 @@ Proteção contra bytes espúrios acumulados antes da janela de transmissão (ex
 
 ### 1.3 Compatibilidade
 
-- **Escravo:** idêntico ao v1.0 (quando recebe 0x00 com buffer vazio, apenas reseta)
+- **Escravo:** idêntico ao v1.0 [superado 2026-12-15: teto único 124/164, ver seção final] (quando recebe 0x00 com buffer vazio, apenas reseta)
 - **Mestre:** adiciona 0x00 inicial em `buildTextFrame()`
 - **Retrocompatível:** escravo v1.1 aceita frames v1.0
 
@@ -74,7 +74,7 @@ Proteção contra bytes espúrios acumulados antes da janela de transmissão (ex
 
 **Mantido:**
 - COBS, CRC-8/Maxim, pack6 (sem alterações)
-- Escrava idêntico ao v1.0
+- Escravo idêntico ao v1.0 [superado 2026-12-15: teto único 124/164, ver seção final]
 
 **Validado:**
 - Auditoria v1.1: [preencher após execução]

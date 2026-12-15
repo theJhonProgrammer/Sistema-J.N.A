@@ -3,7 +3,7 @@
   UART: Serial (pinos 0 e 1) a 115200 baud
   Protocolo J.N.A-Comm v1.1: COBS + CRC-8/Maxim + pack6
   
-  NOTA: O escravo v1.1 é IDÊNTICO ao v1.0.
+  NOTA: [superado 2026-12-15] era idêntico ao v1.0; teto único payload 124/texto 164 e guarda de decode corrigidos (M-PROTOCOLO).
   Quando recebe 0x00 com buffer vazio, apenas reseta (sem responder).
   Isso torna o escravo compatível com delimitador duplo sem alterações.
 */

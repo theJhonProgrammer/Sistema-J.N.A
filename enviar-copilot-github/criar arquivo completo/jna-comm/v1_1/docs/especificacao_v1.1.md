@@ -79,3 +79,8 @@ Proteção contra bytes espúrios acumulados antes da janela de transmissão (ex
 **Validado:**
 - Auditoria v1.1: [preencher após execução]
 - Bancada: [preencher após execução]
+
+## Teto único (2026-12-15, M-PROTOCOLO opção b)
+
+`RX_MAX 128` → frame lógico máximo 127 → **payload ≤124 bytes** → **texto ≤164 caracteres**.
+Retrocompatibilidade limitada ao teto novo: frames v1.0 dentro do teto são aceitos; payload >124 é rejeitado (`ERR:LIMIT`/overflow). O teto antigo de 255 está superado.

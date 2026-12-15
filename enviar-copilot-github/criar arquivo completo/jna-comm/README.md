@@ -61,3 +61,5 @@ python3 v1_1/tests/auditoria_v1_1.py
 ## Autor
 
 Jhonatan - 2026
+
+**Teto do protocolo:** payload ≤124 bytes / texto ≤164 caracteres (ver `v1_1/docs/especificacao_v1.1.md`).

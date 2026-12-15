@@ -118,7 +118,7 @@ bool unpack6(const uint8_t* input, size_t inputLength, char* output, size_t numb
 size_t buildTextFrame(const char* text, uint8_t* frame, bool corruptCrc) {
   size_t textLength = strlen(text);
   if (textLength > TEXT_MAX) return 0;
-  uint8_t payload[1 + 192];
+  uint8_t payload[MAX_PAYLOAD];
   uint8_t logical[LOGICAL_MAX];
   payload[0] = (uint8_t)textLength;
   size_t packedLength = pack6(text, payload + 1);

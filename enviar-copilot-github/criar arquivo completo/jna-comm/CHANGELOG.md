@@ -1,5 +1,9 @@
 # Changelog - Protocolo J.N.A-Comm
 
+## Correção 2026-12-15 (M-PROTOCOLO)
+
+- Teto único: payload ≤124 B / texto ≤164 caracteres (opção b, derivado de RX_MAX 128); escravo não é mais idêntico ao v1.0; divisor de tensão no README.
+
 ## v1.1 (24/08/2026)
 
 ### Adicionado

@@ -104,6 +104,8 @@ def cobs_decode(frame: bytes):
 # ============================================================
 def build_frame_v1_1(text: str, corrupt_crc=False):
     """Frame v1.1: 0x00 + COBS([length][payload][crc]) + 0x00"""
+    if len(text) > 164:  # TEXT_MAX teto unico
+        return None
     packed = pack6(text)
     if packed is None:
         return None
@@ -138,10 +140,16 @@ def build_frame_v1_0(text: str):
 def simulate_slave(frame_bytes):
     """Simula o loop do escravo processando todos os bytes."""
     rx_buffer = bytearray()
+    rx_overflow = False
     last_response = "INCOMPLETE"
     
     for b in frame_bytes:
         if b == 0x00:
+            if rx_overflow:
+                rx_overflow = False
+                rx_buffer = bytearray()
+                last_response = "ERR:OVERFLOW"
+                continue
             if len(rx_buffer) == 0:
                 # Delimitador com buffer vazio: apenas reseta (sem resposta)
                 continue
@@ -159,7 +167,7 @@ def simulate_slave(frame_bytes):
                 continue
             
             pl = (logical[0] << 8) | logical[1]
-            if pl > 255:
+            if pl > 124:  # teto unico 2026-12-15
                 last_response = "ERR:LIMIT"
                 continue
             
@@ -190,7 +198,10 @@ def simulate_slave(frame_bytes):
             
             last_response = f"TEXT:{text}"
         else:
-            rx_buffer.append(b)
+            if len(rx_buffer) < 128:
+                rx_buffer.append(b)
+            else:
+                rx_overflow = True
     
     return last_response
 
@@ -267,6 +278,13 @@ print("\n=== 6. RECUPERAÇÃO APÓS ERRO ===")
 frame_seq = build_frame_v1_1("OLA", corrupt_crc=True) + build_frame_v1_1("FIM")
 check("Frame CRC inválido + frame válido: escravo recupera com 'FIM'",
       simulate_slave(frame_seq) == "TEXT:FIM")
+
+
+print("\n=== 7. TETO UNICO (2026-12-15, opcao b) ===")
+check("Texto 164 aceita", simulate_slave(build_frame_v1_1("A"*164)) == "TEXT:"+"A"*164)
+check("Texto 165 rejeita na construcao", build_frame_v1_1("A"*165) is None)
+check("Codificado 129 overflow", simulate_slave(bytes([0xFF]*129+[0x00])) == "ERR:OVERFLOW")
+check("Truncado/vazio ERR:COBS ou INCOMPLETE", simulate_slave(bytes([0x05,0x41,0x00])) == "ERR:COBS")
 
 # ============================================================
 # Relatório final

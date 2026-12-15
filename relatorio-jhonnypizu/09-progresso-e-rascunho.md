@@ -119,3 +119,10 @@ contador de varredura N=10 + 4 blocos de estudo. Simulacao: paridade
 bad=0, XNOR bad=0 b=1, AND-XOR bad=1, maioria bad=1, 1024 ciclos cada.
 Sintese ice40: 86 LUTs, 25 FF, 19 CARRY com andaime (monitor sozinho
 60/12). Limite: tempo 2^N, estado N+2. Push nesta rodada.
+
+Rodada extra 2026-12-15 03:47 (Jhonatan: "Continue"): Fase 2 peca 3
+empacotador em fase2-empacotador/: [5|1|4]+CRC-8/MAXIM+COBS
+combinacional, exaustivo 1024 leituras 0 falhas, ice40 34 LUTs 0 FF.
+Criado 22-fase2-resumo.md fechando a Fase 2 (display 150/112,
+autoteste 86/25, empacotador 34/0). Fase 3 nao e automatica; placa
+real e decisao de Jhonatan. Push nesta rodada.

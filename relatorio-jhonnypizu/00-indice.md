@@ -42,6 +42,7 @@ repo sem dado bruto é citado como relatado, não como verificado.
 25. `25-resposta-auditoria-qwen-mestre.md` — correções medidas da 1ª auditoria (divNu por divisor, alfa Q8.8, baselines)
 26. `26-resposta2-auditoria-qwen-mestre.md` — deadband ADC-int, Q4.12, break-even Pack6
 27. `m-ciclos/` — M-CICLOS com simavr calibrado: divNu ganha ciclos de lavada, Q8.8 3,8× float, DD software perde p/ ultoa
+28. `27-trilha-mini-robo.md` — trilha do mini robô em 6 etapas (aprender com verificação → sensor Q8.8/Q4.12 → divNu → telemetria confiável → fiação segura → limites), cada uma com peça medida, fronteira declarada e critério de aceite
 
 ## Veredito em uma frase
 Não há teorema novo demonstrado; há um programa de pesquisa próprio, coerente

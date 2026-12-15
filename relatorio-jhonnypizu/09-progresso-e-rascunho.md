@@ -164,3 +164,16 @@ calibracao 1000 NOP=1409 ciclos). Liquido/iteracao: ADC-int ~20,
 Q8.8 ~332, float ~1254; divNu 14/38/18 vs const ~203 (div127 entra
 por ciclos); DD software ~11014 vs ultoa ~3212 (perde); Pack6 frame
 ~4644 vs raw+CRC ~2172. Ciclos simulados, nao silicio. Push.
+
+Rodada 2026-12-15 06:53: criado 27-trilha-mini-robo.md — frente
+sugerida no relatorio 24 fechada: sequencia unica de construcao do
+mini robo em 6 etapas (0 aprender com verificacao, 1 sensor
+Q8.8/leitura e Q4.12/filtro com custo ainda nao medido, 2 divNu por
+ciclos, 3 telemetria como confiabilidade com Pack6 estreito e DD
+software fora, 4 fiacao segura com divisor 5V->3,3V e teto COBS real,
+5 limites: ciclos simulados, sem hardware fisico, gargalo de gravar
+firmware sem PC). So sintese de medicoes ja registradas, linhas
+reconferidas nesta rodada; nada executado/comprado/ligado. Indice
+item 28. Push da pasta nesta rodada. Falta: frentes ate 15h
+(ex.: medir flash/ciclos do Q4.12, M-PROTOCOLO aguardando aprovacao
+para editar originais) e relatorio final as 15h.

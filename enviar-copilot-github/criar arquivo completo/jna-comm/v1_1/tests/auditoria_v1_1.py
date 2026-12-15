@@ -98,6 +98,8 @@ def cobs_decode(frame: bytes):
         out += frame[ii:ii+copy]
         ii += copy
         if code < 0xFF and ii < n:
+            if len(out) >= 127:  # guarda de byte unico, fiel ao firmware
+                return None
             out.append(0)
     return bytes(out)
 

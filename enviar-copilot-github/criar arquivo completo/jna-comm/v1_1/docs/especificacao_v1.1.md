@@ -23,7 +23,7 @@ Proteção contra bytes espúrios acumulados antes da janela de transmissão (ex
 
 - **Escravo:** idêntico ao v1.0 [superado 2026-12-15: teto único 124/164, ver seção final] (quando recebe 0x00 com buffer vazio, apenas reseta)
 - **Mestre:** adiciona 0x00 inicial em `buildTextFrame()`
-- **Retrocompatível:** escravo v1.1 aceita frames v1.0
+- **Retrocompatível:** escravo v1.1 aceita frames v1.0 [limitado ao teto 124/164, ver seção final]
 
 ---
 

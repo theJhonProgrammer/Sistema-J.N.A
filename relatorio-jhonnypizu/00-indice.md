@@ -44,6 +44,8 @@ repo sem dado bruto é citado como relatado, não como verificado.
 27. `m-ciclos/` — M-CICLOS com simavr calibrado: divNu ganha ciclos de lavada, Q8.8 3,8× float, DD software perde p/ ultoa
 28. `27-trilha-mini-robo.md` — trilha do mini robô em 6 etapas (aprender com verificação → sensor Q8.8/Q4.12 → divNu → telemetria confiável → fiação segura → limites), cada uma com peça medida, fronteira declarada e critério de aceite
 
+29. `m-q412/` — M-Q412: estado Q4.12 medido no alvo (612 B flash, ~799 ciclos simulados, erro 0,98 mV); bancada pegou bug de cast no Q8.8 (ADC 1023 → 0 V), corrigido — Q8.8 vira 604 B / ~714 ciclos, 1,76× o float, não 3,8×
+
 ## Veredito em uma frase
 Não há teorema novo demonstrado; há um programa de pesquisa próprio, coerente
 em torno de um operador (corte em potências de 2), com composição, nomenclatura,

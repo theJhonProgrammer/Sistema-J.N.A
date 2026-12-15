@@ -87,3 +87,10 @@ exigir. Fronteira declarada vale para largura também.
 Falta ainda: ciclos por iteração medidos (simulador ou placa com pino de
 depuração). Flash e SRAM estão fechados; exatidão estava fechada na
 bancada. Nenhum número de ciclo é afirmado sem medição.
+
+## Correção 2026-12-15 (M-Q412)
+
+`q8_from_adc10_5v` tinha bug de cast (truncava para int16 antes de
+dividir; ADC 1023 → 0 V). Corrigido em `jna_qm.h`. Flash corrigido do
+Q8.8: **604 B** (não 560 B); ciclos corrigidos em `m-q412/RESULTADO.md`
+(~714/iteração, não ~332). Q16.16 e float inalterados.

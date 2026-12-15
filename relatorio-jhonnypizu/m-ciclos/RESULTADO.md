@@ -70,3 +70,11 @@ raw_crc_frame 2183369
 Limites: ciclos de simulador (simavr 1.6), não de silício; entrada
 variando por padrão fixo, não distribuição real; custo incremental
 em firmware completo continua não medido.
+
+## Correção 2026-12-15 (M-Q412)
+
+A linha `q8_filtro` media a conversão ADC Q8.8 com bug de cast
+(ver `m-q412/RESULTADO.md`). Remedido com o código corrigido, mesmo
+instrumento (calibração/laço/float idênticos): Q8.8 = 725413/1000
+(~714 líquidos, não ~332); Q4.12 = 809516/1000 (~799 líquidos).
+O "3,8×" do Q8.8 sobre o float vira 1,76×. Demais linhas inalteradas.

@@ -177,3 +177,17 @@ reconferidas nesta rodada; nada executado/comprado/ligado. Indice
 item 28. Push da pasta nesta rodada. Falta: frentes ate 15h
 (ex.: medir flash/ciclos do Q4.12, M-PROTOCOLO aguardando aprovacao
 para editar originais) e relatorio final as 15h.
+
+Rodada 2026-12-15 09:53: M-Q412 em m-q412/ — custo do estado Q4.12
+medido no ATmega328P (612 B flash/4 B SRAM, ~799 ciclos simulados/
+iteracao, degrau reproduz 0,98 mV com o codigo do alvo). Achado maior:
+bug de cast em q8_from_adc10_5v (truncava int16 antes de dividir;
+ADC 1023 -> 0 V), corrigido em fase1-qm/jna_qm.h com nota datada e
+notas de correcao em fase1-qm/RESULTADO.md e m-ciclos/RESULTADO.md.
+Q8.8 corrigido: 604 B (nao 560), ~714 ciclos (nao ~332), 1,76x float
+(nao 3,8x); calibracao/laco/float identicos ao M-CICLOS validam o
+instrumento. Q4.12 = +8 B/+85 ciclos sobre Q8.8 pelo erro 15,62 ->
+0,98 mV: promovido a peca com custo declarado. Indice item 29.
+Push da pasta nesta rodada. Falta: relatorio final as 15h (push final,
+remover cron, fechar goal); M-PROTOCOLO segue aguardando aprovacao
+para editar originais.

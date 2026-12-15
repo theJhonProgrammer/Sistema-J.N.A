@@ -123,12 +123,16 @@ static inline q8_t q8_mul_sat(q8_t a, q8_t b) {
     return (q8_t)r;
 }
 
-/* ADC 10 bits, referencia 5,0 V -> tensao Q8.8: (adc*5*256 + 511)/1023. */
+/* ADC 10 bits, referencia 5,0 V -> tensao Q8.8: (adc*5*256 + 511)/1023.
+ * CORRECAO 2026-12-15 (M-Q412): a versao anterior escrevia
+ * (q8_t)(((a*5)<<8)+511) / 1023 — o cast truncava para int16 ANTES da
+ * divisao e ADC 1023 virava 0 V (medido no host). O Q16.16 escapava
+ * porque q16_t e int32_t. Parenteses abaixo: cast depois da divisao. */
 static inline q8_t q8_from_adc10_5v(int16_t adc) {
     int32_t a = adc;
     if (a < 0) a = 0;
     if (a > 1023) a = 1023;
-    return (q8_t)(((a * 5) << 8) + 511) / 1023;
+    return (q8_t)((((a * 5) << 8) + 511) / 1023);
 }
 
 #endif /* JNA_QM_H */

@@ -39,6 +39,10 @@ repo sem dado bruto é citado como relatado, não como verificado.
 
 24. `24-numeros-de-divulgacao.md` — pacote B8/C1/C2/C5: os quatro números que mais viajam (89%, 89% energia/console/médico, 100% Leitura J.N.A, −25% Pack6) virados frases canônicas com denominador; correção ao relatório 10 (frame "OLA" tem 9 bytes, não 8) e break-even do Pack6 v1.0 em 28 caracteres
 
+25. `25-resposta-auditoria-qwen-mestre.md` — correções medidas da 1ª auditoria (divNu por divisor, alfa Q8.8, baselines)
+26. `26-resposta2-auditoria-qwen-mestre.md` — deadband ADC-int, Q4.12, break-even Pack6
+27. `m-ciclos/` — M-CICLOS com simavr calibrado: divNu ganha ciclos de lavada, Q8.8 3,8× float, DD software perde p/ ultoa
+
 ## Veredito em uma frase
 Não há teorema novo demonstrado; há um programa de pesquisa próprio, coerente
 em torno de um operador (corte em potências de 2), com composição, nomenclatura,

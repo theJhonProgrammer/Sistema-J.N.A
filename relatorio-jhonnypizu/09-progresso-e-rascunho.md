@@ -157,3 +157,10 @@ Rodada extra 2026-12-15 04:32 (2a auditoria Qwen): criado
 final 1016, erro 7 codigos/34,2 mV (3 com arredondamento). Q8.8 erro
 final 15,62 mV; estado Q4.12 termina 4,9990 V erro 0,98 mV. Pack6
 break-even de fio tabelado. M-CICLOS aguarda aprovacao simavr. Push.
+
+Rodada extra 2026-12-15 04:34 (Jhonatan aprovou simavr oficial):
+M-CICLOS executada em m-ciclos/ (simavr 1.6, Timer1+overflow,
+calibracao 1000 NOP=1409 ciclos). Liquido/iteracao: ADC-int ~20,
+Q8.8 ~332, float ~1254; divNu 14/38/18 vs const ~203 (div127 entra
+por ciclos); DD software ~11014 vs ultoa ~3212 (perde); Pack6 frame
+~4644 vs raw+CRC ~2172. Ciclos simulados, nao silicio. Push.

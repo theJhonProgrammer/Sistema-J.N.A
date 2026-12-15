@@ -48,4 +48,4 @@ A v1.1 adiciona delimitador duplo (0x00 inicial + 0x00 final) que protege contra
 
 ## Conclusão
 
-Protocolo J.N.A-Comm v1.1 validado completamente em software e hardware, pronto para uso em produção.
+Protocolo J.N.A-Comm v1.1 validado para o escopo testado (5 testes físicos). Não testado: ruído eletromagnético, outros microcontroladores, operação contínua >24 h. (Correção de escopo, 2026-12-15.)

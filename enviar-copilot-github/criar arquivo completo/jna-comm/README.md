@@ -44,8 +44,12 @@ python3 v1_1/tests/auditoria_v1_1.py
 2. Gravar `v1_1/firmware/mestre_esp32.ino` no ESP32
 3. Conectar:
    - ESP32 GPIO17 → Uno pino 0 (RX)
-   - Uno pino 1 (TX) → ESP32 GPIO16 (RX2)
+   - Uno pino 1 (TX) → **divisor de tensão 1kΩ + 2kΩ** (5 V × 2/3 ≈ 3,33 V) → ESP32 GPIO16 (RX2)
    - GND comum
+
+> ⚠️ **Nunca ligue o TX do Uno (5 V) direto no RX do ESP32 (máx. 3,6 V).** Use o divisor 1k+2k ou um level shifter. Medir com multímetro antes de conectar. (Correção 2026-12-15: a especificação já exigia o divisor; este README omitia. O funcionamento anterior sem divisor se deveu à anomalia de ~3,25 V observada na bancada, não é margem de projeto.)
+>
+> Nota de versão: as pastas `firmware/`, `docs/` e `tests/` na raiz desta pasta são cópia da **v1.0**. O firmware atual é o de `v1_1/`.
 4. Executar e verificar resultado 5/5
 
 ## Documentação

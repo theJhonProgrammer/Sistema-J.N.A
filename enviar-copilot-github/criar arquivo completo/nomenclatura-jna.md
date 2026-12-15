@@ -19,7 +19,7 @@
 | Conceito | Nomes já usados (sinônimos) | Onde aparece | Recomendado |
 |---|---|---|---|
 | **Soma de dígitos base 4** | `s4` · `s4f` · `s4mod3` · "soma de dígitos base 4" · "soma de dígitos em base 4" · "sum of base-4 digits" · "dígitos de 2 bits" | bosque Godot, teste.html, praia, mundo, trilha-robotica, funil | **s4** (do Sistema J.N.A — Tríade Binária) |
-| **Divisão por 3 sem `/` nem `%` (hardware, base 4)** | `div3` · `div3u` · "Tríade Binária" · "Tríade" · "divisão por 3 sem dividir" · `4≡1 (mod 3)` | Godot, HTMLs, firmware | **Tríade Binária** (função `div3u`) |
+| **Divisão por 3 sem `/` nem `%` (hardware, base 4)** | `div3` · `div3u` · "Tríade Binária" · "Tríade" · "divisão por 3 sem dividir" · `4≡1 (mod 3)` | Godot, HTMLs, firmware | **Tríade Binária** (função `div3u`; domínio limitado pela largura dos shifts da implementação — declarar por variante, sem teto universal) |
 | **Divisão por 3 via raiz digital/dígitos decimais (Kimi)** | "A Fórmula Validada" · "Tríade Decimal" · `Q = 3·dez + (dez+un)/3` · `n_repete = 3×(D mod 3)` · "divisão por 3 sem raiz digital" | divisao_por_3.txt, ANEXO_teoria_numeros_base10 | **Tríade Decimal** (base 10, mental/pedagógica) — é a mesma congruência da Tríade Binária em outra base |
 | **Divisão por 7 sem divisão (base 8)** | `div7u` · "Héptade" · "divisão por 7" · `8≡1 (mod 7)` | verify_heptade.py, trilha-robotica | **Héptade** (função `div7u`) |
 | **Módulo 7 via dígitos base 8** | `mod7u` | Godot (bosque.gd) | **mod7u** (companheira da Héptade) |

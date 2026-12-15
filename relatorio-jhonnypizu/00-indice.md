@@ -30,6 +30,7 @@ repo sem dado bruto é citado como relatado, não como verificado.
 15. `fase1-qm/` — Fase 1 peça 1: Qm sem float; no ATmega328P, Q8.8 = 560 B de flash contra 1200 B do float (Q16.16 quase empata, rotinas de 64 bits)
 16. `fase1-divnu/` — Fase 1 peça 2: div255/127/1023 exaustivo OK, mas perde em flash para a divisão por constante do compilador (344 × 268 B); não entra pelo critério flash
 17. `fase1-telemetria/` — Fase 1 peça 3: Pack6 + CRC-8 + COBS testados; entra como confiabilidade (integridade, ressincronização, rejeição declarada), não como compressão de mensagem curta
+18. `fase1-jctm/` — Fase 1 peça 4: JCTM [5|1|4] + CRC-8/MAXIM + COBS; 1024 combinações e 32768/32768 flips de 1 bit detectados; entra como confiabilidade de telemetria
 
 ## Veredito em uma frase
 Não há teorema novo demonstrado; há um programa de pesquisa próprio, coerente

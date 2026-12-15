@@ -91,3 +91,10 @@ crc check 0xF4, cobs 600 bytes/truncado). AVR: telemetria 648 B flash
 contra 190 texto cru; mensagem 19 chars = 19 bytes no fio contra 20.
 Veredito: entra como confiabilidade, nao compressao curta. Indice
 itens 15-17 corrigidos. Push da pasta nesta rodada.
+
+Rodada extra 2026-12-15 03:37 (Jhonatan: "Proximo passo"): Fase 1
+peca 4 JCTM em fase1-jctm/ ([5|1|4]+CRC-8/MAXIM+COBS, reusa peca 3).
+Exaustivo: 1024 combinacoes OK, flips 1 bit 32768/32768 detectados.
+AVR: 474 B flash contra 208 tres bytes crus; frame ate 5 B no fio
+contra 4. Entra como confiabilidade. Resta peca 5: double dabble em
+software. Push da pasta nesta rodada.

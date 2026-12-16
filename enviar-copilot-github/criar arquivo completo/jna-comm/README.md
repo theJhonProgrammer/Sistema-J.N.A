@@ -4,7 +4,7 @@ Protocolo serial customizado para comunicação confiável entre microcontrolado
 
 ## Versão Atual: v1.1 (Estável)
 
-**Status:** ✅ Validado em auditoria (18/18 após M-PROTOCOLO 2026-12-15; 14/14 histórico 24/08) e Bancada 07 (5/5)
+**Status:** ✅ Validado em auditoria (18/18 após M-PROTOCOLO 2026-12-15; 14/14 histórico 24/08) e Bancada 07 (5/5 físicos de 24/08, firmware pré-M-PROTOCOLO; teto 124/164 não exercitado em placa)
 
 ## Características
 

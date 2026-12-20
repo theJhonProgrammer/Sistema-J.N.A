@@ -1,0 +1,2 @@
+RESULT SWEEP MAP=2 ORDER=1 steps=511 inflips=511 total_prim=907 total_int=755 total_carry=294 total_all17=1662 total_w=2505 peak_prim=5 at_step=21 peak_int=5 at_step=432 peak_tot=10 at_step=432 peak_tot_prim=5 peak_tot_int=5
+tb_activity2.v:90: $finish called at 512000 (1ps)

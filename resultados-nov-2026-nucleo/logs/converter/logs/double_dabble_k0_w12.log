@@ -1,0 +1,1671 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Running command `read_verilog double_dabble.v; chparam -set W 12 -set NDIG 4 double_dabble; synth_ice40 -top double_dabble; stat' --
+
+1. Executing Verilog-2005 frontend: double_dabble.v
+Parsing Verilog input from `double_dabble.v' to AST representation.
+Generating RTLIL representation for module `\double_dabble'.
+Successfully finished Verilog frontend.
+Parameter \W = 12
+Parameter \NDIG = 4
+
+2. Executing AST frontend in derive mode using pre-parsed AST for module `\double_dabble'.
+Parameter \W = 12
+Parameter \NDIG = 4
+Generating RTLIL representation for module `$paramod$04e3fb855f80491e6f20742a783a4b98579cf31a\double_dabble'.
+
+3. Executing SYNTH_ICE40 pass.
+
+3.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/ice40/cells_sim.v
+Parsing Verilog input from `/usr/bin/../share/yosys/ice40/cells_sim.v' to AST representation.
+Generating RTLIL representation for module `\SB_IO'.
+Generating RTLIL representation for module `\SB_GB_IO'.
+Generating RTLIL representation for module `\SB_GB'.
+Generating RTLIL representation for module `\SB_LUT4'.
+Generating RTLIL representation for module `\SB_CARRY'.
+Generating RTLIL representation for module `\SB_DFF'.
+Generating RTLIL representation for module `\SB_DFFE'.
+Generating RTLIL representation for module `\SB_DFFSR'.
+Generating RTLIL representation for module `\SB_DFFR'.
+Generating RTLIL representation for module `\SB_DFFSS'.
+Generating RTLIL representation for module `\SB_DFFS'.
+Generating RTLIL representation for module `\SB_DFFESR'.
+Generating RTLIL representation for module `\SB_DFFER'.
+Generating RTLIL representation for module `\SB_DFFESS'.
+Generating RTLIL representation for module `\SB_DFFES'.
+Generating RTLIL representation for module `\SB_DFFN'.
+Generating RTLIL representation for module `\SB_DFFNE'.
+Generating RTLIL representation for module `\SB_DFFNSR'.
+Generating RTLIL representation for module `\SB_DFFNR'.
+Generating RTLIL representation for module `\SB_DFFNSS'.
+Generating RTLIL representation for module `\SB_DFFNS'.
+Generating RTLIL representation for module `\SB_DFFNESR'.
+Generating RTLIL representation for module `\SB_DFFNER'.
+Generating RTLIL representation for module `\SB_DFFNESS'.
+Generating RTLIL representation for module `\SB_DFFNES'.
+Generating RTLIL representation for module `\SB_RAM40_4K'.
+Generating RTLIL representation for module `\SB_RAM40_4KNR'.
+Generating RTLIL representation for module `\SB_RAM40_4KNW'.
+Generating RTLIL representation for module `\SB_RAM40_4KNRNW'.
+Generating RTLIL representation for module `\ICESTORM_LC'.
+Generating RTLIL representation for module `\SB_PLL40_CORE'.
+Generating RTLIL representation for module `\SB_PLL40_PAD'.
+Generating RTLIL representation for module `\SB_PLL40_2_PAD'.
+Generating RTLIL representation for module `\SB_PLL40_2F_CORE'.
+Generating RTLIL representation for module `\SB_PLL40_2F_PAD'.
+Generating RTLIL representation for module `\SB_WARMBOOT'.
+Generating RTLIL representation for module `\SB_SPRAM256KA'.
+Generating RTLIL representation for module `\SB_HFOSC'.
+Generating RTLIL representation for module `\SB_LFOSC'.
+Generating RTLIL representation for module `\SB_RGBA_DRV'.
+Generating RTLIL representation for module `\SB_LED_DRV_CUR'.
+Generating RTLIL representation for module `\SB_RGB_DRV'.
+Generating RTLIL representation for module `\SB_I2C'.
+Generating RTLIL representation for module `\SB_SPI'.
+Generating RTLIL representation for module `\SB_LEDDA_IP'.
+Generating RTLIL representation for module `\SB_FILTER_50NS'.
+Generating RTLIL representation for module `\SB_IO_I3C'.
+Generating RTLIL representation for module `\SB_IO_OD'.
+Generating RTLIL representation for module `\SB_MAC16'.
+Generating RTLIL representation for module `\ICESTORM_RAM'.
+Successfully finished Verilog frontend.
+
+3.2. Executing HIERARCHY pass (managing design hierarchy).
+
+3.2.1. Analyzing design hierarchy..
+Top module:  \double_dabble
+
+3.2.2. Analyzing design hierarchy..
+Top module:  \double_dabble
+Removed 0 unused modules.
+
+3.3. Executing PROC pass (convert processes to netlists).
+
+3.3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1414$891 in module SB_DFFNES.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1353$884 in module SB_DFFNESS.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1273$880 in module SB_DFFNER.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1212$873 in module SB_DFFNESR.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1138$870 in module SB_DFFNS.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1088$867 in module SB_DFFNSS.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1017$864 in module SB_DFFNR.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:967$861 in module SB_DFFNSR.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:803$853 in module SB_DFFES.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:742$846 in module SB_DFFESS.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:662$842 in module SB_DFFER.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:601$835 in module SB_DFFESR.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:527$832 in module SB_DFFS.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:477$829 in module SB_DFFSS.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:406$826 in module SB_DFFR.
+Marked 1 switch rules as full_case in process $proc$/usr/bin/../share/yosys/ice40/cells_sim.v:356$823 in module SB_DFFSR.
+Removed a total of 0 dead cases.
+
+3.3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 8 redundant assignments.
+Promoted 227 assignments to connections.
+
+3.3.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\SB_DFFNES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$894'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFNESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$890'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFNER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$883'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFNESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$879'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFNS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$872'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFNSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$869'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFNR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$866'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFNSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$863'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFNE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$860'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFN.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$858'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$856'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$852'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$845'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$841'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$834'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$831'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$828'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$825'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFFE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$822'.
+  Set init value: \Q = 1'0
+Found init rule in `\SB_DFF.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$820'.
+  Set init value: \Q = 1'0
+
+3.3.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \S in `\SB_DFFNES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1414$891'.
+Found async reset \R in `\SB_DFFNER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1273$880'.
+Found async reset \S in `\SB_DFFNS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1138$870'.
+Found async reset \R in `\SB_DFFNR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1017$864'.
+Found async reset \S in `\SB_DFFES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:803$853'.
+Found async reset \R in `\SB_DFFER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:662$842'.
+Found async reset \S in `\SB_DFFS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:527$832'.
+Found async reset \R in `\SB_DFFR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:406$826'.
+
+3.3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~18 debug messages>
+
+3.3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\SB_DFFNES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$894'.
+Creating decoders for process `\SB_DFFNES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1414$891'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFNESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$890'.
+Creating decoders for process `\SB_DFFNESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1353$884'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFNER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$883'.
+Creating decoders for process `\SB_DFFNER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1273$880'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFNESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$879'.
+Creating decoders for process `\SB_DFFNESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1212$873'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFNS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$872'.
+Creating decoders for process `\SB_DFFNS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1138$870'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFNSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$869'.
+Creating decoders for process `\SB_DFFNSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1088$867'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFNR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$866'.
+Creating decoders for process `\SB_DFFNR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1017$864'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFNSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$863'.
+Creating decoders for process `\SB_DFFNSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:967$861'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFNE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$860'.
+Creating decoders for process `\SB_DFFNE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:922$859'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFN.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$858'.
+Creating decoders for process `\SB_DFFN.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:882$857'.
+Creating decoders for process `\SB_DFFES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$856'.
+Creating decoders for process `\SB_DFFES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:803$853'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$852'.
+Creating decoders for process `\SB_DFFESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:742$846'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$845'.
+Creating decoders for process `\SB_DFFER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:662$842'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$841'.
+Creating decoders for process `\SB_DFFESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:601$835'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$834'.
+Creating decoders for process `\SB_DFFS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:527$832'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$831'.
+Creating decoders for process `\SB_DFFSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:477$829'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$828'.
+Creating decoders for process `\SB_DFFR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:406$826'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$825'.
+Creating decoders for process `\SB_DFFSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:356$823'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFFE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$822'.
+Creating decoders for process `\SB_DFFE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:311$821'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\SB_DFF.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$820'.
+Creating decoders for process `\SB_DFF.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:271$819'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$314'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$321'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$328'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$335'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$342'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$349'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$356'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$363'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$370'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$377'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$384'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$391'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$398'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$405'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$412'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$419'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$426'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$433'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$440'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$447'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$454'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$461'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$468'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$475'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$482'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$489'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$496'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$503'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$510'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$517'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$524'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$531'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$538'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$545'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$552'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$559'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$566'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$573'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$580'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$587'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$594'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$601'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$608'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$615'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$622'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$629'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$636'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$643'.
+Creating decoders for process `\double_dabble.$proc$double_dabble.v:0$650'.
+
+3.3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$218.$result' from process `\double_dabble.$proc$double_dabble.v:0$314'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$266.$result' from process `\double_dabble.$proc$double_dabble.v:0$314'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$266.d' from process `\double_dabble.$proc$double_dabble.v:0$314'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$219.$result' from process `\double_dabble.$proc$double_dabble.v:0$321'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$267.$result' from process `\double_dabble.$proc$double_dabble.v:0$321'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$267.d' from process `\double_dabble.$proc$double_dabble.v:0$321'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$220.$result' from process `\double_dabble.$proc$double_dabble.v:0$328'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$268.$result' from process `\double_dabble.$proc$double_dabble.v:0$328'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$268.d' from process `\double_dabble.$proc$double_dabble.v:0$328'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$221.$result' from process `\double_dabble.$proc$double_dabble.v:0$335'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$269.$result' from process `\double_dabble.$proc$double_dabble.v:0$335'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$269.d' from process `\double_dabble.$proc$double_dabble.v:0$335'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$222.$result' from process `\double_dabble.$proc$double_dabble.v:0$342'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$270.$result' from process `\double_dabble.$proc$double_dabble.v:0$342'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$270.d' from process `\double_dabble.$proc$double_dabble.v:0$342'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$223.$result' from process `\double_dabble.$proc$double_dabble.v:0$349'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$271.$result' from process `\double_dabble.$proc$double_dabble.v:0$349'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$271.d' from process `\double_dabble.$proc$double_dabble.v:0$349'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$224.$result' from process `\double_dabble.$proc$double_dabble.v:0$356'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$272.$result' from process `\double_dabble.$proc$double_dabble.v:0$356'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$272.d' from process `\double_dabble.$proc$double_dabble.v:0$356'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$225.$result' from process `\double_dabble.$proc$double_dabble.v:0$363'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$273.$result' from process `\double_dabble.$proc$double_dabble.v:0$363'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$273.d' from process `\double_dabble.$proc$double_dabble.v:0$363'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$226.$result' from process `\double_dabble.$proc$double_dabble.v:0$370'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$274.$result' from process `\double_dabble.$proc$double_dabble.v:0$370'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$274.d' from process `\double_dabble.$proc$double_dabble.v:0$370'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$227.$result' from process `\double_dabble.$proc$double_dabble.v:0$377'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$275.$result' from process `\double_dabble.$proc$double_dabble.v:0$377'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$275.d' from process `\double_dabble.$proc$double_dabble.v:0$377'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$228.$result' from process `\double_dabble.$proc$double_dabble.v:0$384'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$276.$result' from process `\double_dabble.$proc$double_dabble.v:0$384'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$276.d' from process `\double_dabble.$proc$double_dabble.v:0$384'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$229.$result' from process `\double_dabble.$proc$double_dabble.v:0$391'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$277.$result' from process `\double_dabble.$proc$double_dabble.v:0$391'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$277.d' from process `\double_dabble.$proc$double_dabble.v:0$391'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$230.$result' from process `\double_dabble.$proc$double_dabble.v:0$398'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$278.$result' from process `\double_dabble.$proc$double_dabble.v:0$398'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$278.d' from process `\double_dabble.$proc$double_dabble.v:0$398'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$231.$result' from process `\double_dabble.$proc$double_dabble.v:0$405'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$279.$result' from process `\double_dabble.$proc$double_dabble.v:0$405'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$279.d' from process `\double_dabble.$proc$double_dabble.v:0$405'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$232.$result' from process `\double_dabble.$proc$double_dabble.v:0$412'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$280.$result' from process `\double_dabble.$proc$double_dabble.v:0$412'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$280.d' from process `\double_dabble.$proc$double_dabble.v:0$412'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$233.$result' from process `\double_dabble.$proc$double_dabble.v:0$419'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$281.$result' from process `\double_dabble.$proc$double_dabble.v:0$419'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$281.d' from process `\double_dabble.$proc$double_dabble.v:0$419'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$234.$result' from process `\double_dabble.$proc$double_dabble.v:0$426'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$282.$result' from process `\double_dabble.$proc$double_dabble.v:0$426'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$282.d' from process `\double_dabble.$proc$double_dabble.v:0$426'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$235.$result' from process `\double_dabble.$proc$double_dabble.v:0$433'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$283.$result' from process `\double_dabble.$proc$double_dabble.v:0$433'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$283.d' from process `\double_dabble.$proc$double_dabble.v:0$433'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$236.$result' from process `\double_dabble.$proc$double_dabble.v:0$440'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$284.$result' from process `\double_dabble.$proc$double_dabble.v:0$440'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$284.d' from process `\double_dabble.$proc$double_dabble.v:0$440'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$237.$result' from process `\double_dabble.$proc$double_dabble.v:0$447'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$285.$result' from process `\double_dabble.$proc$double_dabble.v:0$447'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$285.d' from process `\double_dabble.$proc$double_dabble.v:0$447'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$238.$result' from process `\double_dabble.$proc$double_dabble.v:0$454'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$286.$result' from process `\double_dabble.$proc$double_dabble.v:0$454'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$286.d' from process `\double_dabble.$proc$double_dabble.v:0$454'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$239.$result' from process `\double_dabble.$proc$double_dabble.v:0$461'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$287.$result' from process `\double_dabble.$proc$double_dabble.v:0$461'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$287.d' from process `\double_dabble.$proc$double_dabble.v:0$461'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$240.$result' from process `\double_dabble.$proc$double_dabble.v:0$468'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$288.$result' from process `\double_dabble.$proc$double_dabble.v:0$468'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$288.d' from process `\double_dabble.$proc$double_dabble.v:0$468'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$241.$result' from process `\double_dabble.$proc$double_dabble.v:0$475'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$289.$result' from process `\double_dabble.$proc$double_dabble.v:0$475'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$289.d' from process `\double_dabble.$proc$double_dabble.v:0$475'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$242.$result' from process `\double_dabble.$proc$double_dabble.v:0$482'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$290.$result' from process `\double_dabble.$proc$double_dabble.v:0$482'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$290.d' from process `\double_dabble.$proc$double_dabble.v:0$482'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$243.$result' from process `\double_dabble.$proc$double_dabble.v:0$489'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$291.$result' from process `\double_dabble.$proc$double_dabble.v:0$489'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$291.d' from process `\double_dabble.$proc$double_dabble.v:0$489'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$244.$result' from process `\double_dabble.$proc$double_dabble.v:0$496'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$292.$result' from process `\double_dabble.$proc$double_dabble.v:0$496'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$292.d' from process `\double_dabble.$proc$double_dabble.v:0$496'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$245.$result' from process `\double_dabble.$proc$double_dabble.v:0$503'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$293.$result' from process `\double_dabble.$proc$double_dabble.v:0$503'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$293.d' from process `\double_dabble.$proc$double_dabble.v:0$503'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$246.$result' from process `\double_dabble.$proc$double_dabble.v:0$510'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$294.$result' from process `\double_dabble.$proc$double_dabble.v:0$510'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$294.d' from process `\double_dabble.$proc$double_dabble.v:0$510'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$247.$result' from process `\double_dabble.$proc$double_dabble.v:0$517'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$295.$result' from process `\double_dabble.$proc$double_dabble.v:0$517'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$295.d' from process `\double_dabble.$proc$double_dabble.v:0$517'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$248.$result' from process `\double_dabble.$proc$double_dabble.v:0$524'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$296.$result' from process `\double_dabble.$proc$double_dabble.v:0$524'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$296.d' from process `\double_dabble.$proc$double_dabble.v:0$524'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$249.$result' from process `\double_dabble.$proc$double_dabble.v:0$531'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$297.$result' from process `\double_dabble.$proc$double_dabble.v:0$531'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$297.d' from process `\double_dabble.$proc$double_dabble.v:0$531'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$250.$result' from process `\double_dabble.$proc$double_dabble.v:0$538'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$298.$result' from process `\double_dabble.$proc$double_dabble.v:0$538'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$298.d' from process `\double_dabble.$proc$double_dabble.v:0$538'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$251.$result' from process `\double_dabble.$proc$double_dabble.v:0$545'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$299.$result' from process `\double_dabble.$proc$double_dabble.v:0$545'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$299.d' from process `\double_dabble.$proc$double_dabble.v:0$545'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$252.$result' from process `\double_dabble.$proc$double_dabble.v:0$552'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$300.$result' from process `\double_dabble.$proc$double_dabble.v:0$552'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$300.d' from process `\double_dabble.$proc$double_dabble.v:0$552'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$253.$result' from process `\double_dabble.$proc$double_dabble.v:0$559'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$301.$result' from process `\double_dabble.$proc$double_dabble.v:0$559'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$301.d' from process `\double_dabble.$proc$double_dabble.v:0$559'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$254.$result' from process `\double_dabble.$proc$double_dabble.v:0$566'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$302.$result' from process `\double_dabble.$proc$double_dabble.v:0$566'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$302.d' from process `\double_dabble.$proc$double_dabble.v:0$566'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$255.$result' from process `\double_dabble.$proc$double_dabble.v:0$573'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$303.$result' from process `\double_dabble.$proc$double_dabble.v:0$573'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$303.d' from process `\double_dabble.$proc$double_dabble.v:0$573'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$256.$result' from process `\double_dabble.$proc$double_dabble.v:0$580'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$304.$result' from process `\double_dabble.$proc$double_dabble.v:0$580'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$304.d' from process `\double_dabble.$proc$double_dabble.v:0$580'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$257.$result' from process `\double_dabble.$proc$double_dabble.v:0$587'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$305.$result' from process `\double_dabble.$proc$double_dabble.v:0$587'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$305.d' from process `\double_dabble.$proc$double_dabble.v:0$587'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$258.$result' from process `\double_dabble.$proc$double_dabble.v:0$594'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$306.$result' from process `\double_dabble.$proc$double_dabble.v:0$594'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$306.d' from process `\double_dabble.$proc$double_dabble.v:0$594'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$259.$result' from process `\double_dabble.$proc$double_dabble.v:0$601'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$307.$result' from process `\double_dabble.$proc$double_dabble.v:0$601'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$307.d' from process `\double_dabble.$proc$double_dabble.v:0$601'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$260.$result' from process `\double_dabble.$proc$double_dabble.v:0$608'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$308.$result' from process `\double_dabble.$proc$double_dabble.v:0$608'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$308.d' from process `\double_dabble.$proc$double_dabble.v:0$608'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$261.$result' from process `\double_dabble.$proc$double_dabble.v:0$615'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$309.$result' from process `\double_dabble.$proc$double_dabble.v:0$615'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$309.d' from process `\double_dabble.$proc$double_dabble.v:0$615'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$262.$result' from process `\double_dabble.$proc$double_dabble.v:0$622'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$310.$result' from process `\double_dabble.$proc$double_dabble.v:0$622'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$310.d' from process `\double_dabble.$proc$double_dabble.v:0$622'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$263.$result' from process `\double_dabble.$proc$double_dabble.v:0$629'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$311.$result' from process `\double_dabble.$proc$double_dabble.v:0$629'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$311.d' from process `\double_dabble.$proc$double_dabble.v:0$629'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$264.$result' from process `\double_dabble.$proc$double_dabble.v:0$636'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$312.$result' from process `\double_dabble.$proc$double_dabble.v:0$636'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$312.d' from process `\double_dabble.$proc$double_dabble.v:0$636'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$265.$result' from process `\double_dabble.$proc$double_dabble.v:0$643'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$313.$result' from process `\double_dabble.$proc$double_dabble.v:0$643'.
+No latch inferred for signal `\double_dabble.\add3$func$double_dabble.v:32$313.d' from process `\double_dabble.$proc$double_dabble.v:0$643'.
+No latch inferred for signal `\double_dabble.\st[0]' from process `\double_dabble.$proc$double_dabble.v:0$650'.
+No latch inferred for signal `\double_dabble.\st[1]' from process `\double_dabble.$proc$double_dabble.v:0$650'.
+No latch inferred for signal `\double_dabble.\st[2]' from process `\double_dabble.$proc$double_dabble.v:0$650'.
+No latch inferred for signal `\double_dabble.\st[3]' from process `\double_dabble.$proc$double_dabble.v:0$650'.
+No latch inferred for signal `\double_dabble.\st[4]' from process `\double_dabble.$proc$double_dabble.v:0$650'.
+No latch inferred for signal `\double_dabble.\st[5]' from process `\double_dabble.$proc$double_dabble.v:0$650'.
+No latch inferred for signal `\double_dabble.\st[6]' from process `\double_dabble.$proc$double_dabble.v:0$650'.
+No latch inferred for signal `\double_dabble.\st[7]' from process `\double_dabble.$proc$double_dabble.v:0$650'.
+No latch inferred for signal `\double_dabble.\st[8]' from process `\double_dabble.$proc$double_dabble.v:0$650'.
+No latch inferred for signal `\double_dabble.\st_a3[0]' from process `\double_dabble.$proc$double_dabble.v:0$650'.
+No latch inferred for signal `\double_dabble.\st_a3[1]' from process `\double_dabble.$proc$double_dabble.v:0$650'.
+No latch inferred for signal `\double_dabble.\st_a3[2]' from process `\double_dabble.$proc$double_dabble.v:0$650'.
+No latch inferred for signal `\double_dabble.\st_a3[3]' from process `\double_dabble.$proc$double_dabble.v:0$650'.
+No latch inferred for signal `\double_dabble.\st_a3[4]' from process `\double_dabble.$proc$double_dabble.v:0$650'.
+No latch inferred for signal `\double_dabble.\st_a3[5]' from process `\double_dabble.$proc$double_dabble.v:0$650'.
+No latch inferred for signal `\double_dabble.\st_a3[6]' from process `\double_dabble.$proc$double_dabble.v:0$650'.
+No latch inferred for signal `\double_dabble.\st_a3[7]' from process `\double_dabble.$proc$double_dabble.v:0$650'.
+No latch inferred for signal `\double_dabble.\st[9]' from process `\double_dabble.$proc$double_dabble.v:0$650'.
+No latch inferred for signal `\double_dabble.\st[10]' from process `\double_dabble.$proc$double_dabble.v:0$650'.
+No latch inferred for signal `\double_dabble.\st[11]' from process `\double_dabble.$proc$double_dabble.v:0$650'.
+No latch inferred for signal `\double_dabble.\st[12]' from process `\double_dabble.$proc$double_dabble.v:0$650'.
+No latch inferred for signal `\double_dabble.\st_a3[8]' from process `\double_dabble.$proc$double_dabble.v:0$650'.
+No latch inferred for signal `\double_dabble.\st_a3[9]' from process `\double_dabble.$proc$double_dabble.v:0$650'.
+No latch inferred for signal `\double_dabble.\st_a3[10]' from process `\double_dabble.$proc$double_dabble.v:0$650'.
+No latch inferred for signal `\double_dabble.\st_a3[11]' from process `\double_dabble.$proc$double_dabble.v:0$650'.
+
+3.3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\SB_DFFNES.\Q' using process `\SB_DFFNES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1414$891'.
+  created $adff cell `$procdff$1075' with negative edge clock and positive level reset.
+Creating register for signal `\SB_DFFNESS.\Q' using process `\SB_DFFNESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1353$884'.
+  created $dff cell `$procdff$1076' with negative edge clock.
+Creating register for signal `\SB_DFFNER.\Q' using process `\SB_DFFNER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1273$880'.
+  created $adff cell `$procdff$1077' with negative edge clock and positive level reset.
+Creating register for signal `\SB_DFFNESR.\Q' using process `\SB_DFFNESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1212$873'.
+  created $dff cell `$procdff$1078' with negative edge clock.
+Creating register for signal `\SB_DFFNS.\Q' using process `\SB_DFFNS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1138$870'.
+  created $adff cell `$procdff$1079' with negative edge clock and positive level reset.
+Creating register for signal `\SB_DFFNSS.\Q' using process `\SB_DFFNSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1088$867'.
+  created $dff cell `$procdff$1080' with negative edge clock.
+Creating register for signal `\SB_DFFNR.\Q' using process `\SB_DFFNR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1017$864'.
+  created $adff cell `$procdff$1081' with negative edge clock and positive level reset.
+Creating register for signal `\SB_DFFNSR.\Q' using process `\SB_DFFNSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:967$861'.
+  created $dff cell `$procdff$1082' with negative edge clock.
+Creating register for signal `\SB_DFFNE.\Q' using process `\SB_DFFNE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:922$859'.
+  created $dff cell `$procdff$1083' with negative edge clock.
+Creating register for signal `\SB_DFFN.\Q' using process `\SB_DFFN.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:882$857'.
+  created $dff cell `$procdff$1084' with negative edge clock.
+Creating register for signal `\SB_DFFES.\Q' using process `\SB_DFFES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:803$853'.
+  created $adff cell `$procdff$1085' with positive edge clock and positive level reset.
+Creating register for signal `\SB_DFFESS.\Q' using process `\SB_DFFESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:742$846'.
+  created $dff cell `$procdff$1086' with positive edge clock.
+Creating register for signal `\SB_DFFER.\Q' using process `\SB_DFFER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:662$842'.
+  created $adff cell `$procdff$1087' with positive edge clock and positive level reset.
+Creating register for signal `\SB_DFFESR.\Q' using process `\SB_DFFESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:601$835'.
+  created $dff cell `$procdff$1088' with positive edge clock.
+Creating register for signal `\SB_DFFS.\Q' using process `\SB_DFFS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:527$832'.
+  created $adff cell `$procdff$1089' with positive edge clock and positive level reset.
+Creating register for signal `\SB_DFFSS.\Q' using process `\SB_DFFSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:477$829'.
+  created $dff cell `$procdff$1090' with positive edge clock.
+Creating register for signal `\SB_DFFR.\Q' using process `\SB_DFFR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:406$826'.
+  created $adff cell `$procdff$1091' with positive edge clock and positive level reset.
+Creating register for signal `\SB_DFFSR.\Q' using process `\SB_DFFSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:356$823'.
+  created $dff cell `$procdff$1092' with positive edge clock.
+Creating register for signal `\SB_DFFE.\Q' using process `\SB_DFFE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:311$821'.
+  created $dff cell `$procdff$1093' with positive edge clock.
+Creating register for signal `\SB_DFF.\Q' using process `\SB_DFF.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:271$819'.
+  created $dff cell `$procdff$1094' with positive edge clock.
+
+3.3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `SB_DFFNES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$894'.
+Found and cleaned up 1 empty switch in `\SB_DFFNES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1414$891'.
+Removing empty process `SB_DFFNES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1414$891'.
+Removing empty process `SB_DFFNESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$890'.
+Found and cleaned up 2 empty switches in `\SB_DFFNESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1353$884'.
+Removing empty process `SB_DFFNESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1353$884'.
+Removing empty process `SB_DFFNER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$883'.
+Found and cleaned up 1 empty switch in `\SB_DFFNER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1273$880'.
+Removing empty process `SB_DFFNER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1273$880'.
+Removing empty process `SB_DFFNESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$879'.
+Found and cleaned up 2 empty switches in `\SB_DFFNESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1212$873'.
+Removing empty process `SB_DFFNESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1212$873'.
+Removing empty process `SB_DFFNS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$872'.
+Removing empty process `SB_DFFNS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1138$870'.
+Removing empty process `SB_DFFNSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$869'.
+Found and cleaned up 1 empty switch in `\SB_DFFNSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1088$867'.
+Removing empty process `SB_DFFNSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1088$867'.
+Removing empty process `SB_DFFNR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$866'.
+Removing empty process `SB_DFFNR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:1017$864'.
+Removing empty process `SB_DFFNSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$863'.
+Found and cleaned up 1 empty switch in `\SB_DFFNSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:967$861'.
+Removing empty process `SB_DFFNSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:967$861'.
+Removing empty process `SB_DFFNE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$860'.
+Found and cleaned up 1 empty switch in `\SB_DFFNE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:922$859'.
+Removing empty process `SB_DFFNE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:922$859'.
+Removing empty process `SB_DFFN.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$858'.
+Removing empty process `SB_DFFN.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:882$857'.
+Removing empty process `SB_DFFES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$856'.
+Found and cleaned up 1 empty switch in `\SB_DFFES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:803$853'.
+Removing empty process `SB_DFFES.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:803$853'.
+Removing empty process `SB_DFFESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$852'.
+Found and cleaned up 2 empty switches in `\SB_DFFESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:742$846'.
+Removing empty process `SB_DFFESS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:742$846'.
+Removing empty process `SB_DFFER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$845'.
+Found and cleaned up 1 empty switch in `\SB_DFFER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:662$842'.
+Removing empty process `SB_DFFER.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:662$842'.
+Removing empty process `SB_DFFESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$841'.
+Found and cleaned up 2 empty switches in `\SB_DFFESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:601$835'.
+Removing empty process `SB_DFFESR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:601$835'.
+Removing empty process `SB_DFFS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$834'.
+Removing empty process `SB_DFFS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:527$832'.
+Removing empty process `SB_DFFSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$831'.
+Found and cleaned up 1 empty switch in `\SB_DFFSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:477$829'.
+Removing empty process `SB_DFFSS.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:477$829'.
+Removing empty process `SB_DFFR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$828'.
+Removing empty process `SB_DFFR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:406$826'.
+Removing empty process `SB_DFFSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$825'.
+Found and cleaned up 1 empty switch in `\SB_DFFSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:356$823'.
+Removing empty process `SB_DFFSR.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:356$823'.
+Removing empty process `SB_DFFE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$822'.
+Found and cleaned up 1 empty switch in `\SB_DFFE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:311$821'.
+Removing empty process `SB_DFFE.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:311$821'.
+Removing empty process `SB_DFF.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:0$820'.
+Removing empty process `SB_DFF.$proc$/usr/bin/../share/yosys/ice40/cells_sim.v:271$819'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$314'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$321'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$328'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$335'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$342'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$349'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$356'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$363'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$370'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$377'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$384'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$391'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$398'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$405'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$412'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$419'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$426'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$433'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$440'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$447'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$454'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$461'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$468'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$475'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$482'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$489'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$496'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$503'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$510'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$517'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$524'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$531'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$538'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$545'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$552'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$559'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$566'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$573'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$580'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$587'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$594'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$601'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$608'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$615'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$622'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$629'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$636'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$643'.
+Removing empty process `double_dabble.$proc$double_dabble.v:0$650'.
+Cleaned up 18 empty switches.
+
+3.3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module double_dabble.
+<suppressed ~30 debug messages>
+
+3.4. Executing FLATTEN pass (flatten design).
+
+3.5. Executing TRIBUF pass.
+
+3.6. Executing DEMINOUT pass (demote inout ports to input or output).
+
+3.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module double_dabble.
+
+3.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \double_dabble..
+Removed 0 unused cells and 295 unused wires.
+<suppressed ~1 debug messages>
+
+3.9. Executing CHECK pass (checking for obvious problems).
+Checking module double_dabble...
+Found and reported 0 problems.
+
+3.10. Executing OPT pass (performing simple optimizations).
+
+3.10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module double_dabble.
+
+3.10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\double_dabble'.
+Removed a total of 0 cells.
+
+3.10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \double_dabble..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~38 debug messages>
+
+3.10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \double_dabble.
+Performed a total of 0 changes.
+
+3.10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\double_dabble'.
+Removed a total of 0 cells.
+
+3.10.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \double_dabble..
+
+3.10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module double_dabble.
+
+3.10.9. Finished OPT passes. (There is nothing left to do.)
+
+3.11. Executing FSM pass (extract and optimize FSM).
+
+3.11.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+3.11.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+3.11.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+3.11.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \double_dabble..
+
+3.11.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+3.11.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+3.11.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+3.11.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+3.12. Executing OPT pass (performing simple optimizations).
+
+3.12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module double_dabble.
+
+3.12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\double_dabble'.
+Removed a total of 0 cells.
+
+3.12.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \double_dabble..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~38 debug messages>
+
+3.12.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \double_dabble.
+Performed a total of 0 changes.
+
+3.12.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\double_dabble'.
+Removed a total of 0 cells.
+
+3.12.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.12.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \double_dabble..
+
+3.12.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module double_dabble.
+
+3.12.9. Finished OPT passes. (There is nothing left to do.)
+
+3.13. Executing WREDUCE pass (reducing word size of cells).
+Removed top 3 bits (of 4) from port A of cell double_dabble.$ge$double_dabble.v:19$346 ($ge).
+Removed top 1 bits (of 4) from port B of cell double_dabble.$ge$double_dabble.v:19$346 ($ge).
+Removed top 3 bits (of 4) from port A of cell double_dabble.$add$double_dabble.v:19$347 ($add).
+Removed top 2 bits (of 4) from port B of cell double_dabble.$add$double_dabble.v:19$347 ($add).
+Removed top 1 bits (of 4) from port Y of cell double_dabble.$add$double_dabble.v:19$347 ($add).
+Removed top 1 bits (of 4) from mux cell double_dabble.$ternary$double_dabble.v:19$348 ($mux).
+Removed top 1 bits (of 4) from port B of cell double_dabble.$ge$double_dabble.v:19$374 ($ge).
+Removed top 2 bits (of 4) from port B of cell double_dabble.$add$double_dabble.v:19$375 ($add).
+Removed top 3 bits (of 4) from port A of cell double_dabble.$ge$double_dabble.v:19$381 ($ge).
+Removed top 1 bits (of 4) from port B of cell double_dabble.$ge$double_dabble.v:19$381 ($ge).
+Removed top 3 bits (of 4) from port A of cell double_dabble.$add$double_dabble.v:19$382 ($add).
+Removed top 2 bits (of 4) from port B of cell double_dabble.$add$double_dabble.v:19$382 ($add).
+Removed top 1 bits (of 4) from port Y of cell double_dabble.$add$double_dabble.v:19$382 ($add).
+Removed top 1 bits (of 4) from mux cell double_dabble.$ternary$double_dabble.v:19$383 ($mux).
+Removed top 1 bits (of 4) from port B of cell double_dabble.$ge$double_dabble.v:19$402 ($ge).
+Removed top 2 bits (of 4) from port B of cell double_dabble.$add$double_dabble.v:19$403 ($add).
+Removed top 1 bits (of 4) from port B of cell double_dabble.$ge$double_dabble.v:19$409 ($ge).
+Removed top 2 bits (of 4) from port B of cell double_dabble.$add$double_dabble.v:19$410 ($add).
+Removed top 3 bits (of 4) from port A of cell double_dabble.$ge$double_dabble.v:19$416 ($ge).
+Removed top 1 bits (of 4) from port B of cell double_dabble.$ge$double_dabble.v:19$416 ($ge).
+Removed top 3 bits (of 4) from port A of cell double_dabble.$add$double_dabble.v:19$417 ($add).
+Removed top 2 bits (of 4) from port B of cell double_dabble.$add$double_dabble.v:19$417 ($add).
+Removed top 1 bits (of 4) from port Y of cell double_dabble.$add$double_dabble.v:19$417 ($add).
+Removed top 1 bits (of 4) from mux cell double_dabble.$ternary$double_dabble.v:19$418 ($mux).
+Removed top 1 bits (of 4) from port B of cell double_dabble.$ge$double_dabble.v:19$430 ($ge).
+Removed top 2 bits (of 4) from port B of cell double_dabble.$add$double_dabble.v:19$431 ($add).
+Removed top 1 bits (of 4) from port B of cell double_dabble.$ge$double_dabble.v:19$437 ($ge).
+Removed top 2 bits (of 4) from port B of cell double_dabble.$add$double_dabble.v:19$438 ($add).
+Removed top 1 bits (of 4) from port B of cell double_dabble.$ge$double_dabble.v:19$444 ($ge).
+Removed top 2 bits (of 4) from port B of cell double_dabble.$add$double_dabble.v:19$445 ($add).
+Removed top 3 bits (of 4) from port A of cell double_dabble.$ge$double_dabble.v:19$451 ($ge).
+Removed top 1 bits (of 4) from port B of cell double_dabble.$ge$double_dabble.v:19$451 ($ge).
+Removed top 3 bits (of 4) from port A of cell double_dabble.$add$double_dabble.v:19$452 ($add).
+Removed top 2 bits (of 4) from port B of cell double_dabble.$add$double_dabble.v:19$452 ($add).
+Removed top 1 bits (of 4) from port Y of cell double_dabble.$add$double_dabble.v:19$452 ($add).
+Removed top 1 bits (of 4) from mux cell double_dabble.$ternary$double_dabble.v:19$453 ($mux).
+Removed top 1 bits (of 4) from port B of cell double_dabble.$ge$double_dabble.v:19$458 ($ge).
+Removed top 2 bits (of 4) from port B of cell double_dabble.$add$double_dabble.v:19$459 ($add).
+Removed top 1 bits (of 4) from port B of cell double_dabble.$ge$double_dabble.v:19$465 ($ge).
+Removed top 2 bits (of 4) from port B of cell double_dabble.$add$double_dabble.v:19$466 ($add).
+Removed top 1 bits (of 4) from port B of cell double_dabble.$ge$double_dabble.v:19$472 ($ge).
+Removed top 2 bits (of 4) from port B of cell double_dabble.$add$double_dabble.v:19$473 ($add).
+Removed top 1 bits (of 4) from port B of cell double_dabble.$ge$double_dabble.v:19$479 ($ge).
+Removed top 2 bits (of 4) from port B of cell double_dabble.$add$double_dabble.v:19$480 ($add).
+Removed top 1 bits (of 4) from mux cell double_dabble.$ternary$double_dabble.v:19$481 ($mux).
+Removed top 1 bits (of 4) from port B of cell double_dabble.$ge$double_dabble.v:19$486 ($ge).
+Removed top 2 bits (of 4) from port B of cell double_dabble.$add$double_dabble.v:19$487 ($add).
+Removed top 1 bits (of 4) from port B of cell double_dabble.$ge$double_dabble.v:19$493 ($ge).
+Removed top 2 bits (of 4) from port B of cell double_dabble.$add$double_dabble.v:19$494 ($add).
+Removed top 1 bits (of 4) from port B of cell double_dabble.$ge$double_dabble.v:19$500 ($ge).
+Removed top 2 bits (of 4) from port B of cell double_dabble.$add$double_dabble.v:19$501 ($add).
+Removed top 1 bits (of 4) from port B of cell double_dabble.$ge$double_dabble.v:19$507 ($ge).
+Removed top 2 bits (of 4) from port B of cell double_dabble.$add$double_dabble.v:19$508 ($add).
+Removed top 1 bits (of 4) from mux cell double_dabble.$ternary$double_dabble.v:19$509 ($mux).
+Removed top 1 bits (of 4) from port B of cell double_dabble.$ge$double_dabble.v:19$514 ($ge).
+Removed top 2 bits (of 4) from port B of cell double_dabble.$add$double_dabble.v:19$515 ($add).
+Removed top 1 bits (of 4) from port B of cell double_dabble.$ge$double_dabble.v:19$521 ($ge).
+Removed top 2 bits (of 4) from port B of cell double_dabble.$add$double_dabble.v:19$522 ($add).
+Removed top 1 bits (of 4) from port B of cell double_dabble.$ge$double_dabble.v:19$528 ($ge).
+Removed top 2 bits (of 4) from port B of cell double_dabble.$add$double_dabble.v:19$529 ($add).
+Removed top 1 bits (of 4) from port B of cell double_dabble.$ge$double_dabble.v:19$535 ($ge).
+Removed top 2 bits (of 4) from port B of cell double_dabble.$add$double_dabble.v:19$536 ($add).
+Removed top 1 bits (of 4) from mux cell double_dabble.$ternary$double_dabble.v:19$537 ($mux).
+Removed top 1 bits (of 4) from port B of cell double_dabble.$ge$double_dabble.v:19$542 ($ge).
+Removed top 2 bits (of 4) from port B of cell double_dabble.$add$double_dabble.v:19$543 ($add).
+Removed top 1 bits (of 4) from port B of cell double_dabble.$ge$double_dabble.v:19$549 ($ge).
+Removed top 2 bits (of 4) from port B of cell double_dabble.$add$double_dabble.v:19$550 ($add).
+Removed top 1 bits (of 4) from port B of cell double_dabble.$ge$double_dabble.v:19$556 ($ge).
+Removed top 2 bits (of 4) from port B of cell double_dabble.$add$double_dabble.v:19$557 ($add).
+Removed top 1 bits (of 4) from port B of cell double_dabble.$ge$double_dabble.v:19$563 ($ge).
+Removed top 2 bits (of 4) from port B of cell double_dabble.$add$double_dabble.v:19$564 ($add).
+Removed top 1 bits (of 4) from mux cell double_dabble.$ternary$double_dabble.v:19$565 ($mux).
+Removed top 1 bits (of 4) from port B of cell double_dabble.$ge$double_dabble.v:19$570 ($ge).
+Removed top 2 bits (of 4) from port B of cell double_dabble.$add$double_dabble.v:19$571 ($add).
+Removed top 1 bits (of 4) from port B of cell double_dabble.$ge$double_dabble.v:19$577 ($ge).
+Removed top 2 bits (of 4) from port B of cell double_dabble.$add$double_dabble.v:19$578 ($add).
+Removed top 1 bits (of 4) from port B of cell double_dabble.$ge$double_dabble.v:19$584 ($ge).
+Removed top 2 bits (of 4) from port B of cell double_dabble.$add$double_dabble.v:19$585 ($add).
+Removed top 1 bits (of 4) from port B of cell double_dabble.$ge$double_dabble.v:19$591 ($ge).
+Removed top 2 bits (of 4) from port B of cell double_dabble.$add$double_dabble.v:19$592 ($add).
+Removed top 1 bits (of 4) from mux cell double_dabble.$ternary$double_dabble.v:19$593 ($mux).
+Removed top 1 bits (of 4) from port B of cell double_dabble.$ge$double_dabble.v:19$598 ($ge).
+Removed top 2 bits (of 4) from port B of cell double_dabble.$add$double_dabble.v:19$599 ($add).
+Removed top 1 bits (of 4) from port B of cell double_dabble.$ge$double_dabble.v:19$605 ($ge).
+Removed top 2 bits (of 4) from port B of cell double_dabble.$add$double_dabble.v:19$606 ($add).
+Removed top 1 bits (of 4) from port B of cell double_dabble.$ge$double_dabble.v:19$612 ($ge).
+Removed top 2 bits (of 4) from port B of cell double_dabble.$add$double_dabble.v:19$613 ($add).
+Removed top 1 bits (of 4) from port B of cell double_dabble.$ge$double_dabble.v:19$619 ($ge).
+Removed top 2 bits (of 4) from port B of cell double_dabble.$add$double_dabble.v:19$620 ($add).
+Removed top 1 bits (of 4) from mux cell double_dabble.$ternary$double_dabble.v:19$621 ($mux).
+Removed top 1 bits (of 4) from port B of cell double_dabble.$ge$double_dabble.v:19$626 ($ge).
+Removed top 2 bits (of 4) from port B of cell double_dabble.$add$double_dabble.v:19$627 ($add).
+Removed top 1 bits (of 4) from port B of cell double_dabble.$ge$double_dabble.v:19$633 ($ge).
+Removed top 2 bits (of 4) from port B of cell double_dabble.$add$double_dabble.v:19$634 ($add).
+Removed top 1 bits (of 4) from port B of cell double_dabble.$ge$double_dabble.v:19$640 ($ge).
+Removed top 2 bits (of 4) from port B of cell double_dabble.$add$double_dabble.v:19$641 ($add).
+Removed top 1 bits (of 4) from port B of cell double_dabble.$ge$double_dabble.v:19$647 ($ge).
+Removed top 2 bits (of 4) from port B of cell double_dabble.$add$double_dabble.v:19$648 ($add).
+Removed top 1 bits (of 4) from mux cell double_dabble.$ternary$double_dabble.v:19$649 ($mux).
+Removed top 1 bits (of 4) from port Y of cell double_dabble.$add$double_dabble.v:19$480 ($add).
+Removed top 1 bits (of 4) from port A of cell double_dabble.$add$double_dabble.v:19$480 ($add).
+Removed top 1 bits (of 4) from port Y of cell double_dabble.$add$double_dabble.v:19$508 ($add).
+Removed top 1 bits (of 4) from port A of cell double_dabble.$add$double_dabble.v:19$508 ($add).
+Removed top 1 bits (of 4) from port Y of cell double_dabble.$add$double_dabble.v:19$536 ($add).
+Removed top 1 bits (of 4) from port A of cell double_dabble.$add$double_dabble.v:19$536 ($add).
+Removed top 1 bits (of 4) from port Y of cell double_dabble.$add$double_dabble.v:19$564 ($add).
+Removed top 1 bits (of 4) from port A of cell double_dabble.$add$double_dabble.v:19$564 ($add).
+Removed top 1 bits (of 4) from port Y of cell double_dabble.$add$double_dabble.v:19$592 ($add).
+Removed top 1 bits (of 4) from port A of cell double_dabble.$add$double_dabble.v:19$592 ($add).
+Removed top 1 bits (of 4) from port Y of cell double_dabble.$add$double_dabble.v:19$620 ($add).
+Removed top 1 bits (of 4) from port A of cell double_dabble.$add$double_dabble.v:19$620 ($add).
+Removed top 1 bits (of 4) from port Y of cell double_dabble.$add$double_dabble.v:19$648 ($add).
+Removed top 1 bits (of 4) from port A of cell double_dabble.$add$double_dabble.v:19$648 ($add).
+Removed top 1 bits (of 4) from wire double_dabble.$add$double_dabble.v:19$347_Y.
+Removed top 1 bits (of 4) from wire double_dabble.$add$double_dabble.v:19$382_Y.
+Removed top 1 bits (of 4) from wire double_dabble.$add$double_dabble.v:19$417_Y.
+Removed top 1 bits (of 4) from wire double_dabble.$add$double_dabble.v:19$452_Y.
+Removed top 1 bits (of 4) from wire double_dabble.$add$double_dabble.v:19$480_Y.
+Removed top 1 bits (of 4) from wire double_dabble.$add$double_dabble.v:19$508_Y.
+Removed top 1 bits (of 4) from wire double_dabble.$add$double_dabble.v:19$536_Y.
+Removed top 1 bits (of 4) from wire double_dabble.$add$double_dabble.v:19$564_Y.
+Removed top 1 bits (of 4) from wire double_dabble.$add$double_dabble.v:19$592_Y.
+Removed top 1 bits (of 4) from wire double_dabble.$add$double_dabble.v:19$620_Y.
+Removed top 1 bits (of 4) from wire double_dabble.$add$double_dabble.v:19$648_Y.
+Removed top 1 bits (of 4) from wire double_dabble.add3$func$double_dabble.v:32$222.$result.
+Removed top 1 bits (of 4) from wire double_dabble.add3$func$double_dabble.v:32$227.$result.
+Removed top 1 bits (of 4) from wire double_dabble.add3$func$double_dabble.v:32$232.$result.
+Removed top 1 bits (of 4) from wire double_dabble.add3$func$double_dabble.v:32$237.$result.
+Removed top 1 bits (of 4) from wire double_dabble.add3$func$double_dabble.v:32$241.$result.
+Removed top 1 bits (of 4) from wire double_dabble.add3$func$double_dabble.v:32$245.$result.
+Removed top 1 bits (of 4) from wire double_dabble.add3$func$double_dabble.v:32$249.$result.
+Removed top 1 bits (of 4) from wire double_dabble.add3$func$double_dabble.v:32$253.$result.
+Removed top 1 bits (of 4) from wire double_dabble.add3$func$double_dabble.v:32$257.$result.
+Removed top 1 bits (of 4) from wire double_dabble.add3$func$double_dabble.v:32$261.$result.
+Removed top 1 bits (of 4) from wire double_dabble.add3$func$double_dabble.v:32$265.$result.
+Removed top 3 bits (of 16) from wire double_dabble.st[10].
+Removed top 15 bits (of 16) from wire double_dabble.st[11].
+Removed top 15 bits (of 16) from wire double_dabble.st[1].
+Removed top 15 bits (of 16) from wire double_dabble.st[2].
+Removed top 11 bits (of 16) from wire double_dabble.st[3].
+Removed top 7 bits (of 16) from wire double_dabble.st[4].
+Removed top 3 bits (of 16) from wire double_dabble.st[5].
+Removed top 15 bits (of 16) from wire double_dabble.st[6].
+Removed top 3 bits (of 16) from wire double_dabble.st[7].
+Removed top 3 bits (of 16) from wire double_dabble.st[8].
+Removed top 3 bits (of 16) from wire double_dabble.st[9].
+Removed top 1 bits (of 16) from wire double_dabble.st_a3[11].
+Removed top 8 bits (of 16) from wire double_dabble.st_a3[3].
+Removed top 4 bits (of 16) from wire double_dabble.st_a3[4].
+Removed top 4 bits (of 16) from wire double_dabble.st_a3[6].
+Removed top 4 bits (of 16) from wire double_dabble.st_a3[7].
+Removed top 4 bits (of 16) from wire double_dabble.st_a3[8].
+Removed top 4 bits (of 16) from wire double_dabble.st_a3[9].
+
+3.14. Executing PEEPOPT pass (run peephole optimizers).
+
+3.15. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \double_dabble..
+Removed 0 unused cells and 40 unused wires.
+<suppressed ~1 debug messages>
+
+3.16. Executing SHARE pass (SAT-based resource sharing).
+
+3.17. Executing TECHMAP pass (map to technology primitives).
+
+3.17.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/cmp2lut.v
+Parsing Verilog input from `/usr/bin/../share/yosys/cmp2lut.v' to AST representation.
+Generating RTLIL representation for module `\_90_lut_cmp_'.
+Successfully finished Verilog frontend.
+
+3.17.2. Continuing TECHMAP pass.
+Using template $paramod$f9a0676aeeb2c83e3ee1a0a68c96f5bdeaabe879\_90_lut_cmp_ for cells of type $ge.
+Using template $paramod$1040698f0de885a21719b5a2c9c5bd8b59f8c709\_90_lut_cmp_ for cells of type $ge.
+Using template $paramod$a87042e4b5bcc408b0c4b02730ac8bcfdf90e8fd\_90_lut_cmp_ for cells of type $ge.
+No more expansions possible.
+<suppressed ~131 debug messages>
+
+3.18. Executing OPT_EXPR pass (perform const folding).
+Optimizing module double_dabble.
+<suppressed ~3 debug messages>
+
+3.19. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \double_dabble..
+Removed 0 unused cells and 117 unused wires.
+<suppressed ~1 debug messages>
+
+3.20. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module double_dabble:
+  creating $macc model for $add$double_dabble.v:19$347 ($add).
+  creating $macc model for $add$double_dabble.v:19$375 ($add).
+  creating $macc model for $add$double_dabble.v:19$403 ($add).
+  creating $macc model for $add$double_dabble.v:19$410 ($add).
+  creating $macc model for $add$double_dabble.v:19$431 ($add).
+  creating $macc model for $add$double_dabble.v:19$438 ($add).
+  creating $macc model for $add$double_dabble.v:19$445 ($add).
+  creating $macc model for $add$double_dabble.v:19$459 ($add).
+  creating $macc model for $add$double_dabble.v:19$466 ($add).
+  creating $macc model for $add$double_dabble.v:19$473 ($add).
+  creating $macc model for $add$double_dabble.v:19$480 ($add).
+  creating $macc model for $add$double_dabble.v:19$487 ($add).
+  creating $macc model for $add$double_dabble.v:19$494 ($add).
+  creating $macc model for $add$double_dabble.v:19$501 ($add).
+  creating $macc model for $add$double_dabble.v:19$508 ($add).
+  creating $macc model for $add$double_dabble.v:19$515 ($add).
+  creating $macc model for $add$double_dabble.v:19$522 ($add).
+  creating $macc model for $add$double_dabble.v:19$529 ($add).
+  creating $macc model for $add$double_dabble.v:19$536 ($add).
+  creating $macc model for $add$double_dabble.v:19$543 ($add).
+  creating $macc model for $add$double_dabble.v:19$550 ($add).
+  creating $macc model for $add$double_dabble.v:19$557 ($add).
+  creating $macc model for $add$double_dabble.v:19$564 ($add).
+  creating $macc model for $add$double_dabble.v:19$571 ($add).
+  creating $macc model for $add$double_dabble.v:19$578 ($add).
+  creating $macc model for $add$double_dabble.v:19$585 ($add).
+  creating $macc model for $add$double_dabble.v:19$592 ($add).
+  creating $macc model for $add$double_dabble.v:19$599 ($add).
+  creating $macc model for $add$double_dabble.v:19$606 ($add).
+  creating $macc model for $add$double_dabble.v:19$613 ($add).
+  creating $macc model for $add$double_dabble.v:19$620 ($add).
+  creating $macc model for $add$double_dabble.v:19$627 ($add).
+  creating $macc model for $add$double_dabble.v:19$634 ($add).
+  creating $macc model for $add$double_dabble.v:19$641 ($add).
+  creating $macc model for $add$double_dabble.v:19$648 ($add).
+  creating $alu model for $macc $add$double_dabble.v:19$648.
+  creating $alu model for $macc $add$double_dabble.v:19$641.
+  creating $alu model for $macc $add$double_dabble.v:19$634.
+  creating $alu model for $macc $add$double_dabble.v:19$627.
+  creating $alu model for $macc $add$double_dabble.v:19$620.
+  creating $alu model for $macc $add$double_dabble.v:19$613.
+  creating $alu model for $macc $add$double_dabble.v:19$606.
+  creating $alu model for $macc $add$double_dabble.v:19$599.
+  creating $alu model for $macc $add$double_dabble.v:19$592.
+  creating $alu model for $macc $add$double_dabble.v:19$585.
+  creating $alu model for $macc $add$double_dabble.v:19$578.
+  creating $alu model for $macc $add$double_dabble.v:19$571.
+  creating $alu model for $macc $add$double_dabble.v:19$564.
+  creating $alu model for $macc $add$double_dabble.v:19$557.
+  creating $alu model for $macc $add$double_dabble.v:19$550.
+  creating $alu model for $macc $add$double_dabble.v:19$543.
+  creating $alu model for $macc $add$double_dabble.v:19$536.
+  creating $alu model for $macc $add$double_dabble.v:19$529.
+  creating $alu model for $macc $add$double_dabble.v:19$522.
+  creating $alu model for $macc $add$double_dabble.v:19$515.
+  creating $alu model for $macc $add$double_dabble.v:19$508.
+  creating $alu model for $macc $add$double_dabble.v:19$501.
+  creating $alu model for $macc $add$double_dabble.v:19$494.
+  creating $alu model for $macc $add$double_dabble.v:19$487.
+  creating $alu model for $macc $add$double_dabble.v:19$480.
+  creating $alu model for $macc $add$double_dabble.v:19$473.
+  creating $alu model for $macc $add$double_dabble.v:19$466.
+  creating $alu model for $macc $add$double_dabble.v:19$459.
+  creating $alu model for $macc $add$double_dabble.v:19$445.
+  creating $alu model for $macc $add$double_dabble.v:19$438.
+  creating $alu model for $macc $add$double_dabble.v:19$431.
+  creating $alu model for $macc $add$double_dabble.v:19$410.
+  creating $alu model for $macc $add$double_dabble.v:19$403.
+  creating $alu model for $macc $add$double_dabble.v:19$375.
+  creating $alu model for $macc $add$double_dabble.v:19$347.
+  creating $alu cell for $add$double_dabble.v:19$347: $auto$alumacc.cc:485:replace_alu$1177
+  creating $alu cell for $add$double_dabble.v:19$375: $auto$alumacc.cc:485:replace_alu$1180
+  creating $alu cell for $add$double_dabble.v:19$403: $auto$alumacc.cc:485:replace_alu$1183
+  creating $alu cell for $add$double_dabble.v:19$410: $auto$alumacc.cc:485:replace_alu$1186
+  creating $alu cell for $add$double_dabble.v:19$431: $auto$alumacc.cc:485:replace_alu$1189
+  creating $alu cell for $add$double_dabble.v:19$438: $auto$alumacc.cc:485:replace_alu$1192
+  creating $alu cell for $add$double_dabble.v:19$445: $auto$alumacc.cc:485:replace_alu$1195
+  creating $alu cell for $add$double_dabble.v:19$459: $auto$alumacc.cc:485:replace_alu$1198
+  creating $alu cell for $add$double_dabble.v:19$466: $auto$alumacc.cc:485:replace_alu$1201
+  creating $alu cell for $add$double_dabble.v:19$473: $auto$alumacc.cc:485:replace_alu$1204
+  creating $alu cell for $add$double_dabble.v:19$480: $auto$alumacc.cc:485:replace_alu$1207
+  creating $alu cell for $add$double_dabble.v:19$487: $auto$alumacc.cc:485:replace_alu$1210
+  creating $alu cell for $add$double_dabble.v:19$494: $auto$alumacc.cc:485:replace_alu$1213
+  creating $alu cell for $add$double_dabble.v:19$501: $auto$alumacc.cc:485:replace_alu$1216
+  creating $alu cell for $add$double_dabble.v:19$508: $auto$alumacc.cc:485:replace_alu$1219
+  creating $alu cell for $add$double_dabble.v:19$515: $auto$alumacc.cc:485:replace_alu$1222
+  creating $alu cell for $add$double_dabble.v:19$522: $auto$alumacc.cc:485:replace_alu$1225
+  creating $alu cell for $add$double_dabble.v:19$529: $auto$alumacc.cc:485:replace_alu$1228
+  creating $alu cell for $add$double_dabble.v:19$536: $auto$alumacc.cc:485:replace_alu$1231
+  creating $alu cell for $add$double_dabble.v:19$543: $auto$alumacc.cc:485:replace_alu$1234
+  creating $alu cell for $add$double_dabble.v:19$550: $auto$alumacc.cc:485:replace_alu$1237
+  creating $alu cell for $add$double_dabble.v:19$557: $auto$alumacc.cc:485:replace_alu$1240
+  creating $alu cell for $add$double_dabble.v:19$564: $auto$alumacc.cc:485:replace_alu$1243
+  creating $alu cell for $add$double_dabble.v:19$571: $auto$alumacc.cc:485:replace_alu$1246
+  creating $alu cell for $add$double_dabble.v:19$578: $auto$alumacc.cc:485:replace_alu$1249
+  creating $alu cell for $add$double_dabble.v:19$585: $auto$alumacc.cc:485:replace_alu$1252
+  creating $alu cell for $add$double_dabble.v:19$592: $auto$alumacc.cc:485:replace_alu$1255
+  creating $alu cell for $add$double_dabble.v:19$599: $auto$alumacc.cc:485:replace_alu$1258
+  creating $alu cell for $add$double_dabble.v:19$606: $auto$alumacc.cc:485:replace_alu$1261
+  creating $alu cell for $add$double_dabble.v:19$613: $auto$alumacc.cc:485:replace_alu$1264
+  creating $alu cell for $add$double_dabble.v:19$620: $auto$alumacc.cc:485:replace_alu$1267
+  creating $alu cell for $add$double_dabble.v:19$627: $auto$alumacc.cc:485:replace_alu$1270
+  creating $alu cell for $add$double_dabble.v:19$634: $auto$alumacc.cc:485:replace_alu$1273
+  creating $alu cell for $add$double_dabble.v:19$641: $auto$alumacc.cc:485:replace_alu$1276
+  creating $alu cell for $add$double_dabble.v:19$648: $auto$alumacc.cc:485:replace_alu$1279
+  created 35 $alu and 0 $macc cells.
+
+3.21. Executing OPT pass (performing simple optimizations).
+
+3.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module double_dabble.
+
+3.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\double_dabble'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+3.21.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \double_dabble..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~38 debug messages>
+
+3.21.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \double_dabble.
+Performed a total of 0 changes.
+
+3.21.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\double_dabble'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+3.21.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.21.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \double_dabble..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~1 debug messages>
+
+3.21.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module double_dabble.
+
+3.21.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.21.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \double_dabble..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~36 debug messages>
+
+3.21.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \double_dabble.
+Performed a total of 0 changes.
+
+3.21.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\double_dabble'.
+Removed a total of 0 cells.
+
+3.21.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.21.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \double_dabble..
+
+3.21.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module double_dabble.
+
+3.21.16. Finished OPT passes. (There is nothing left to do.)
+
+3.22. Executing MEMORY pass.
+
+3.22.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+3.22.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+3.22.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+3.22.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+3.22.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+3.22.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \double_dabble..
+
+3.22.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+3.22.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+3.22.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \double_dabble..
+
+3.22.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+3.23. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \double_dabble..
+
+3.24. Executing MEMORY_LIBMAP pass (mapping memories to cells).
+
+3.25. Executing TECHMAP pass (map to technology primitives).
+
+3.25.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/ice40/brams_map.v
+Parsing Verilog input from `/usr/bin/../share/yosys/ice40/brams_map.v' to AST representation.
+Generating RTLIL representation for module `\$__ICE40_RAM4K_'.
+Successfully finished Verilog frontend.
+
+3.25.2. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/ice40/spram_map.v
+Parsing Verilog input from `/usr/bin/../share/yosys/ice40/spram_map.v' to AST representation.
+Generating RTLIL representation for module `\$__ICE40_SPRAM_'.
+Successfully finished Verilog frontend.
+
+3.25.3. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+3.26. Executing ICE40_BRAMINIT pass.
+
+3.27. Executing OPT pass (performing simple optimizations).
+
+3.27.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module double_dabble.
+
+3.27.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\double_dabble'.
+Removed a total of 0 cells.
+
+3.27.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.27.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \double_dabble..
+
+3.27.5. Finished fast OPT passes.
+
+3.28. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+3.29. Executing OPT pass (performing simple optimizations).
+
+3.29.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module double_dabble.
+
+3.29.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\double_dabble'.
+Removed a total of 0 cells.
+
+3.29.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \double_dabble..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~36 debug messages>
+
+3.29.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \double_dabble.
+    Consolidated identical input bits for $mux cell $ternary$double_dabble.v:19$383:
+      Old ports: A=3'000, B=3'011, Y=\add3$func$double_dabble.v:32$227.$result
+      New ports: A=1'0, B=1'1, Y=\add3$func$double_dabble.v:32$227.$result [0]
+      New connections: \add3$func$double_dabble.v:32$227.$result [2:1] = { 1'0 \add3$func$double_dabble.v:32$227.$result [0] }
+  Optimizing cells in module \double_dabble.
+Performed a total of 1 changes.
+
+3.29.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\double_dabble'.
+Removed a total of 0 cells.
+
+3.29.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.29.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \double_dabble..
+
+3.29.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module double_dabble.
+
+3.29.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.29.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \double_dabble..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~36 debug messages>
+
+3.29.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \double_dabble.
+Performed a total of 0 changes.
+
+3.29.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\double_dabble'.
+Removed a total of 0 cells.
+
+3.29.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.29.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \double_dabble..
+
+3.29.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module double_dabble.
+
+3.29.16. Finished OPT passes. (There is nothing left to do.)
+
+3.30. Executing ICE40_WRAPCARRY pass (wrap carries).
+
+3.31. Executing TECHMAP pass (map to technology primitives).
+
+3.31.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+3.31.2. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/ice40/arith_map.v
+Parsing Verilog input from `/usr/bin/../share/yosys/ice40/arith_map.v' to AST representation.
+Generating RTLIL representation for module `\_80_ice40_alu'.
+Successfully finished Verilog frontend.
+
+3.31.3. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $lut.
+Using template $paramod$f85408ed1aa3d09e465edae8a7bf590332ae9f7b\_80_ice40_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $mux.
+Using template $paramod$b3c20b05d9b1fc2c940ef2f6c917486aead042e8\_80_ice40_alu for cells of type $alu.
+Using template $paramod$79fc7abbb3333dbd5736999d565fd903198fb1eb\_80_ice40_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $pos.
+No more expansions possible.
+<suppressed ~412 debug messages>
+
+3.32. Executing OPT pass (performing simple optimizations).
+
+3.32.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module double_dabble.
+<suppressed ~855 debug messages>
+
+3.32.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\double_dabble'.
+<suppressed ~171 debug messages>
+Removed a total of 57 cells.
+
+3.32.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.32.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \double_dabble..
+Removed 106 unused cells and 797 unused wires.
+<suppressed ~107 debug messages>
+
+3.32.5. Finished fast OPT passes.
+
+3.33. Executing ICE40_OPT pass (performing simple optimizations).
+
+3.33.1. Running ICE40 specific optimizations.
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1177.slice[0].carry: CO=\N [11]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1177.slice[1].carry: CO=$auto$alumacc.cc:485:replace_alu$1177.C [1]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1177.slice[2].carry: CO=1'0
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1180.slice[0].carry: CO=\N [10]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1180.slice[2].carry: CO=1'0
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1180.slice[3].carry: CO=1'0
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1183.slice[0].carry: CO=\N [9]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1183.slice[3].carry: CO=1'0
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1189.slice[0].carry: CO=\N [8]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1192.slice[0].carry: CO=\add3$func$double_dabble.v:32$230.$result [3]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1192.slice[1].carry: CO=$auto$alumacc.cc:485:replace_alu$1192.C [1]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1192.slice[2].carry: CO=1'0
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1192.slice[3].carry: CO=1'0
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1198.slice[0].carry: CO=\N [7]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1201.slice[0].carry: CO=\add3$func$double_dabble.v:32$234.$result [3]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1201.slice[2].carry: CO=1'0
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1201.slice[3].carry: CO=1'0
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1210.slice[0].carry: CO=\N [6]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1213.slice[0].carry: CO=\add3$func$double_dabble.v:32$238.$result [3]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1213.slice[3].carry: CO=1'0
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1222.slice[0].carry: CO=\N [5]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1225.slice[0].carry: CO=\add3$func$double_dabble.v:32$242.$result [3]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1228.slice[0].carry: CO=\add3$func$double_dabble.v:32$243.$result [3]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1228.slice[1].carry: CO=$auto$alumacc.cc:485:replace_alu$1228.C [1]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1228.slice[2].carry: CO=1'0
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1228.slice[3].carry: CO=1'0
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1234.slice[0].carry: CO=\N [4]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1237.slice[0].carry: CO=\add3$func$double_dabble.v:32$246.$result [3]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1240.slice[0].carry: CO=\add3$func$double_dabble.v:32$247.$result [3]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1240.slice[2].carry: CO=1'0
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1240.slice[3].carry: CO=1'0
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1246.slice[0].carry: CO=\N [3]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1249.slice[0].carry: CO=\add3$func$double_dabble.v:32$250.$result [3]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1252.slice[0].carry: CO=\add3$func$double_dabble.v:32$251.$result [3]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1252.slice[3].carry: CO=1'0
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1258.slice[0].carry: CO=\N [2]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1261.slice[0].carry: CO=\add3$func$double_dabble.v:32$254.$result [3]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1264.slice[0].carry: CO=\add3$func$double_dabble.v:32$255.$result [3]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1267.slice[0].carry: CO=\add3$func$double_dabble.v:32$256.$result [3]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1267.slice[1].carry: CO=$auto$alumacc.cc:485:replace_alu$1267.C [1]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1267.slice[2].carry: CO=1'0
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1270.slice[0].carry: CO=\N [1]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1273.slice[0].carry: CO=\add3$func$double_dabble.v:32$258.$result [3]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1276.slice[0].carry: CO=\add3$func$double_dabble.v:32$259.$result [3]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1279.slice[0].carry: CO=\add3$func$double_dabble.v:32$260.$result [3]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) double_dabble.$auto$alumacc.cc:485:replace_alu$1279.slice[2].carry: CO=1'0
+
+3.33.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module double_dabble.
+
+3.33.3. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\double_dabble'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+3.33.4. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.33.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \double_dabble..
+Removed 21 unused cells and 19 unused wires.
+<suppressed ~22 debug messages>
+
+3.33.6. Rerunning OPT passes. (Removed registers in this run.)
+
+3.33.7. Running ICE40 specific optimizations.
+
+3.33.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module double_dabble.
+
+3.33.9. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\double_dabble'.
+Removed a total of 0 cells.
+
+3.33.10. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.33.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \double_dabble..
+
+3.33.12. Finished OPT passes. (There is nothing left to do.)
+
+3.34. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+
+3.35. Executing TECHMAP pass (map to technology primitives).
+
+3.35.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/ice40/ff_map.v
+Parsing Verilog input from `/usr/bin/../share/yosys/ice40/ff_map.v' to AST representation.
+Generating RTLIL representation for module `\$_DFF_N_'.
+Generating RTLIL representation for module `\$_DFF_P_'.
+Generating RTLIL representation for module `\$_DFFE_NP_'.
+Generating RTLIL representation for module `\$_DFFE_PP_'.
+Generating RTLIL representation for module `\$_DFF_NP0_'.
+Generating RTLIL representation for module `\$_DFF_NP1_'.
+Generating RTLIL representation for module `\$_DFF_PP0_'.
+Generating RTLIL representation for module `\$_DFF_PP1_'.
+Generating RTLIL representation for module `\$_DFFE_NP0P_'.
+Generating RTLIL representation for module `\$_DFFE_NP1P_'.
+Generating RTLIL representation for module `\$_DFFE_PP0P_'.
+Generating RTLIL representation for module `\$_DFFE_PP1P_'.
+Generating RTLIL representation for module `\$_SDFF_NP0_'.
+Generating RTLIL representation for module `\$_SDFF_NP1_'.
+Generating RTLIL representation for module `\$_SDFF_PP0_'.
+Generating RTLIL representation for module `\$_SDFF_PP1_'.
+Generating RTLIL representation for module `\$_SDFFCE_NP0P_'.
+Generating RTLIL representation for module `\$_SDFFCE_NP1P_'.
+Generating RTLIL representation for module `\$_SDFFCE_PP0P_'.
+Generating RTLIL representation for module `\$_SDFFCE_PP1P_'.
+Successfully finished Verilog frontend.
+
+3.35.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~22 debug messages>
+
+3.36. Executing OPT_EXPR pass (perform const folding).
+Optimizing module double_dabble.
+
+3.37. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+Mapping double_dabble.$auto$alumacc.cc:485:replace_alu$1183.slice[0].carry ($lut).
+Mapping double_dabble.$auto$alumacc.cc:485:replace_alu$1183.slice[3].carry ($lut).
+Mapping double_dabble.$auto$alumacc.cc:485:replace_alu$1189.slice[0].carry ($lut).
+Mapping double_dabble.$auto$alumacc.cc:485:replace_alu$1198.slice[0].carry ($lut).
+Mapping double_dabble.$auto$alumacc.cc:485:replace_alu$1210.slice[0].carry ($lut).
+Mapping double_dabble.$auto$alumacc.cc:485:replace_alu$1213.slice[0].carry ($lut).
+Mapping double_dabble.$auto$alumacc.cc:485:replace_alu$1213.slice[3].carry ($lut).
+Mapping double_dabble.$auto$alumacc.cc:485:replace_alu$1222.slice[0].carry ($lut).
+Mapping double_dabble.$auto$alumacc.cc:485:replace_alu$1225.slice[0].carry ($lut).
+Mapping double_dabble.$auto$alumacc.cc:485:replace_alu$1234.slice[0].carry ($lut).
+Mapping double_dabble.$auto$alumacc.cc:485:replace_alu$1237.slice[0].carry ($lut).
+Mapping double_dabble.$auto$alumacc.cc:485:replace_alu$1246.slice[0].carry ($lut).
+Mapping double_dabble.$auto$alumacc.cc:485:replace_alu$1249.slice[0].carry ($lut).
+Mapping double_dabble.$auto$alumacc.cc:485:replace_alu$1252.slice[0].carry ($lut).
+Mapping double_dabble.$auto$alumacc.cc:485:replace_alu$1252.slice[3].carry ($lut).
+Mapping double_dabble.$auto$alumacc.cc:485:replace_alu$1258.slice[0].carry ($lut).
+Mapping double_dabble.$auto$alumacc.cc:485:replace_alu$1261.slice[0].carry ($lut).
+Mapping double_dabble.$auto$alumacc.cc:485:replace_alu$1264.slice[0].carry ($lut).
+Mapping double_dabble.$auto$alumacc.cc:485:replace_alu$1270.slice[0].carry ($lut).
+Mapping double_dabble.$auto$alumacc.cc:485:replace_alu$1273.slice[0].carry ($lut).
+Mapping double_dabble.$auto$alumacc.cc:485:replace_alu$1276.slice[0].carry ($lut).
+
+3.38. Executing ICE40_OPT pass (performing simple optimizations).
+
+3.38.1. Running ICE40 specific optimizations.
+
+3.38.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module double_dabble.
+<suppressed ~351 debug messages>
+
+3.38.3. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\double_dabble'.
+Removed a total of 0 cells.
+
+3.38.4. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.38.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \double_dabble..
+Removed 0 unused cells and 84 unused wires.
+<suppressed ~1 debug messages>
+
+3.38.6. Rerunning OPT passes. (Removed registers in this run.)
+
+3.38.7. Running ICE40 specific optimizations.
+
+3.38.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module double_dabble.
+
+3.38.9. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\double_dabble'.
+Removed a total of 0 cells.
+
+3.38.10. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.38.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \double_dabble..
+
+3.38.12. Finished OPT passes. (There is nothing left to do.)
+
+3.39. Executing TECHMAP pass (map to technology primitives).
+
+3.39.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/ice40/latches_map.v
+Parsing Verilog input from `/usr/bin/../share/yosys/ice40/latches_map.v' to AST representation.
+Generating RTLIL representation for module `\$_DLATCH_N_'.
+Generating RTLIL representation for module `\$_DLATCH_P_'.
+Successfully finished Verilog frontend.
+
+3.39.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+3.40. Executing ABC pass (technology mapping using ABC).
+
+3.40.1. Extracting gate netlist of module `\double_dabble' to `<abc-temp-dir>/input.blif'..
+Extracted 141 gates and 206 wires to a netlist network with 65 inputs and 72 outputs.
+
+3.40.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lut <abc-temp-dir>/lutdefs.txt 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + dch -f 
+ABC: + if 
+ABC: + mfs2 
+ABC: + lutpack -S 1 
+ABC: + dress <abc-temp-dir>/input.blif 
+ABC: Total number of equiv classes                =      89.
+ABC: Participating nodes from both networks       =     185.
+ABC: Participating nodes from the first network   =      88. (  89.80 % of nodes)
+ABC: Participating nodes from the second network  =      97. (  98.98 % of nodes)
+ABC: Node pairs (any polarity)                    =      88. (  89.80 % of names can be moved)
+ABC: Node pairs (same polarity)                   =      76. (  77.55 % of names can be moved)
+ABC: Total runtime =     0.08 sec
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.40.1.2. Re-integrating ABC results.
+ABC RESULTS:              $lut cells:       97
+ABC RESULTS:        internal signals:       69
+ABC RESULTS:           input signals:       65
+ABC RESULTS:          output signals:       72
+Removing temp directory.
+
+3.41. Executing ICE40_WRAPCARRY pass (wrap carries).
+
+3.42. Executing TECHMAP pass (map to technology primitives).
+
+3.42.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/ice40/ff_map.v
+Parsing Verilog input from `/usr/bin/../share/yosys/ice40/ff_map.v' to AST representation.
+Generating RTLIL representation for module `\$_DFF_N_'.
+Generating RTLIL representation for module `\$_DFF_P_'.
+Generating RTLIL representation for module `\$_DFFE_NP_'.
+Generating RTLIL representation for module `\$_DFFE_PP_'.
+Generating RTLIL representation for module `\$_DFF_NP0_'.
+Generating RTLIL representation for module `\$_DFF_NP1_'.
+Generating RTLIL representation for module `\$_DFF_PP0_'.
+Generating RTLIL representation for module `\$_DFF_PP1_'.
+Generating RTLIL representation for module `\$_DFFE_NP0P_'.
+Generating RTLIL representation for module `\$_DFFE_NP1P_'.
+Generating RTLIL representation for module `\$_DFFE_PP0P_'.
+Generating RTLIL representation for module `\$_DFFE_PP1P_'.
+Generating RTLIL representation for module `\$_SDFF_NP0_'.
+Generating RTLIL representation for module `\$_SDFF_NP1_'.
+Generating RTLIL representation for module `\$_SDFF_PP0_'.
+Generating RTLIL representation for module `\$_SDFF_PP1_'.
+Generating RTLIL representation for module `\$_SDFFCE_NP0P_'.
+Generating RTLIL representation for module `\$_SDFFCE_NP1P_'.
+Generating RTLIL representation for module `\$_SDFFCE_PP0P_'.
+Generating RTLIL representation for module `\$_SDFFCE_PP1P_'.
+Successfully finished Verilog frontend.
+
+3.42.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~22 debug messages>
+Removed 23 unused cells and 214 unused wires.
+
+3.43. Executing OPT_LUT pass (optimize LUTs).
+Discovering LUTs.
+Number of LUTs:      148
+  2-LUT               34
+  3-LUT               70
+  4-LUT               44
+  with \SB_CARRY    (#0)   36
+  with \SB_CARRY    (#1)   36
+
+Eliminating LUTs.
+Number of LUTs:      148
+  2-LUT               34
+  3-LUT               70
+  4-LUT               44
+  with \SB_CARRY    (#0)   36
+  with \SB_CARRY    (#1)   36
+
+Combining LUTs.
+Number of LUTs:      115
+  2-LUT               11
+  3-LUT               44
+  4-LUT               60
+  with \SB_CARRY    (#0)   36
+  with \SB_CARRY    (#1)   36
+
+Eliminated 0 LUTs.
+Combined 33 LUTs.
+<suppressed ~986 debug messages>
+
+3.44. Executing TECHMAP pass (map to technology primitives).
+
+3.44.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/ice40/cells_map.v
+Parsing Verilog input from `/usr/bin/../share/yosys/ice40/cells_map.v' to AST representation.
+Generating RTLIL representation for module `\$lut'.
+Successfully finished Verilog frontend.
+
+3.44.2. Continuing TECHMAP pass.
+Using template $paramod$d8b32ce2670664f86c26dad8e8a0c51f01a8fc01\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00101100 for cells of type $lut.
+Using template $paramod$fd904e9e35cfd343a9df248824bd3f1408724879\$lut for cells of type $lut.
+Using template $paramod$04b674496422df8889c01c3744b94097628ccfbc\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01000001 for cells of type $lut.
+Using template $paramod$b4d0f4738a5ce50c7f36c2aa2ecc09cfb874f2b6\$lut for cells of type $lut.
+Using template $paramod$b431bfd938e35871dd0b7668e1503c7e8b9d491c\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00001011 for cells of type $lut.
+Using template $paramod$4f8066b1ac1b63eb4f02643acff28e860271e033\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00010000 for cells of type $lut.
+Using template $paramod$8945d411774700288df6d31111c98ad18494b254\$lut for cells of type $lut.
+Using template $paramod$20798777255c214e32de3304ce8faa1fdfa2f474\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00011110 for cells of type $lut.
+Using template $paramod$c35ad3063d5038410210ddc72c1fd5fed46413b4\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1110 for cells of type $lut.
+Using template $paramod$a59507d273cd827eb6c46c37820d50a1b717efdf\$lut for cells of type $lut.
+Using template $paramod$6023916d83743c81986b6c5a8862840fe951e9d1\$lut for cells of type $lut.
+Using template $paramod$85572c15d0e9d66498693ed97cf958eb7654462d\$lut for cells of type $lut.
+Using template $paramod$14bf4d6cadf1fd9ca4c56f9d25e40a420b38c8b5\$lut for cells of type $lut.
+Using template $paramod$12879138d1e376f344e47ea40be66b776233be75\$lut for cells of type $lut.
+Using template $paramod$e1a1a1833f3bbb451e4b91c3d54619f116866ffa\$lut for cells of type $lut.
+Using template $paramod$456518d681b099e47e304359458496f2552b5118\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11100000 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1001 for cells of type $lut.
+No more expansions possible.
+<suppressed ~430 debug messages>
+Removed 0 unused cells and 241 unused wires.
+
+3.45. Executing AUTONAME pass.
+Renamed 775 objects in module double_dabble (14 iterations).
+<suppressed ~201 debug messages>
+
+3.46. Executing HIERARCHY pass (managing design hierarchy).
+
+3.46.1. Analyzing design hierarchy..
+Top module:  \double_dabble
+
+3.46.2. Analyzing design hierarchy..
+Top module:  \double_dabble
+Removed 0 unused modules.
+
+3.47. Printing statistics.
+
+=== double_dabble ===
+
+   Number of wires:                141
+   Number of wire bits:            930
+   Number of public wires:         141
+   Number of public wire bits:     930
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                151
+     SB_CARRY                       36
+     SB_LUT4                       115
+
+3.48. Executing CHECK pass (checking for obvious problems).
+Checking module double_dabble...
+Found and reported 0 problems.
+
+4. Printing statistics.
+
+=== double_dabble ===
+
+   Number of wires:                141
+   Number of wire bits:            930
+   Number of public wires:         141
+   Number of public wire bits:     930
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                151
+     SB_CARRY                       36
+     SB_LUT4                       115
+
+End of script. Logfile hash: 03a002d332, CPU: user 1.05s system 0.02s, MEM: 21.93 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 39% 13x read_verilog (0 sec), 22% 1x abc (0 sec), ...

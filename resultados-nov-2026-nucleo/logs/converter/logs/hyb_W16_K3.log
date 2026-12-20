@@ -1,0 +1,12 @@
+PASS N=0 recon=0
+PASS N=1 recon=1
+PASS N=9 recon=9
+PASS N=10 recon=10
+PASS N=99 recon=99
+PASS N=100 recon=100
+PASS N=999 recon=999
+PASS N=1000 recon=1000
+PASS N=12345 recon=12345
+PASS N=65535 recon=65535
+RESULT total=10 errors=0
+tb_hybrid.v:63: $finish called at 2415000 (1ps)

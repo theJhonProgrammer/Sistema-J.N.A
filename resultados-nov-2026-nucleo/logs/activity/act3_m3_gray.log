@@ -1,0 +1,20 @@
+ISO v=0 sum_prim=992 sum_int=480 sum_carry=448 sum_w=2368 mean_tot17=2.875 mean_w=4.625
+ISO v=1 sum_prim=992 sum_int=1248 sum_carry=448 sum_w=3648 mean_tot17=4.375 mean_w=7.125
+ISO v=2 sum_prim=960 sum_int=1216 sum_carry=384 sum_w=3456 mean_tot17=4.250 mean_w=6.750
+ISO v=3 sum_prim=896 sum_int=1152 sum_carry=256 sum_w=3072 mean_tot17=4.000 mean_w=6.000
+ISO v=4 sum_prim=768 sum_int=1024 sum_carry=0 sum_w=2304 mean_tot17=3.500 mean_w=4.500
+ISO v=5 sum_prim=992 sum_int=1248 sum_carry=448 sum_w=3648 mean_tot17=4.375 mean_w=7.125
+ISO v=6 sum_prim=960 sum_int=1216 sum_carry=384 sum_w=3456 mean_tot17=4.250 mean_w=6.750
+ISO v=7 sum_prim=896 sum_int=1152 sum_carry=256 sum_w=3072 mean_tot17=4.000 mean_w=6.000
+ISO v=8 sum_prim=768 sum_int=1024 sum_carry=0 sum_w=2304 mean_tot17=3.500 mean_w=4.500
+RESULT3 MAP=3 ORDER=1 inflips=511 total_prim=1011 total_int=1298 total_carry=448 total_all17=2309 total_w=3715 mean_prim=1.978 mean_int=2.540 mean_w=7.270 peak_prim=5 at_step=69 peak_int=5 at_step=69 peak_w=17 at_step=69 peak_tot=10 at_step=69 cancel_ratio=1.046 bins_lo=81 bins_mid=10 bins_one=280 bins_hi=140
+ATTR v=0 prim=1 int=0 carry=0 w=1
+ATTR v=1 prim=248 int=376 carry=112 w=976
+ATTR v=2 prim=88 int=88 carry=48 w=304
+ATTR v=3 prim=20 int=20 carry=8 w=64
+ATTR v=4 prim=4 int=4 carry=0 w=10
+ATTR v=5 prim=496 int=624 carry=224 w=1824
+ATTR v=6 prim=120 int=152 carry=48 w=432
+ATTR v=7 prim=28 int=28 carry=8 w=88
+ATTR v=8 prim=6 int=6 carry=0 w=16
+tb_activity3.v:158: $finish called at 9728000 (1ps)

@@ -1,0 +1,2 @@
+RESULT ACT ORDER=1 steps=511 total_prim=959 total_int=887 total_all=1846 peak_prim=5 at_step=21 peak_int=5 at_step=22 peak_tot=10 at_step=22 peak_tot_prim=5 peak_tot_int=5
+tb_activity.v:57: $finish called at 512000 (1ps)

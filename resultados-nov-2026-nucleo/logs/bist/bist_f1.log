@@ -1,0 +1,11 @@
+CASE FAULT=1 GOLDEN_MODE=1 (0=so a_j, 1=b+a_j)
+TRACE E=0 f=0 b=0 a=00 bad=0
+TRACE E=1 f=1 b=0 a=00 bad=0
+TRACE E=2 f=1 b=0 a=01 bad=0
+TRACE E=3 f=0 b=0 a=03 bad=0
+TRACE E=4 f=1 b=0 a=03 bad=0
+TRACE E=5 f=0 b=0 a=07 bad=0
+TRACE E=6 f=0 b=0 a=07 bad=0
+TRACE E=7 f=1 b=0 a=07 bad=0
+RESULT FAULT=1 GOLDEN_MODE=1 done=1 learned_b=0 learned_a=f7 golden_b=0 golden_a=ff bad=0 first_bad_valid=0 first_bad_E=0 golden_mismatch=1 detected=1
+tb_bist.v:38: $finish called at 2596000 (1ps)

@@ -1,0 +1,18 @@
+ISO v=0 sum_prim=256 sum_int=0 mean_tot=1.000
+ISO v=1 sum_prim=456 sum_int=256 mean_tot=2.781
+ISO v=2 sum_prim=584 sum_int=704 mean_tot=5.031
+ISO v=3 sum_prim=784 sum_int=1264 mean_tot=8.000
+ISO v=4 sum_prim=936 sum_int=2016 mean_tot=11.531
+ISO v=5 sum_prim=1072 sum_int=2928 mean_tot=15.625
+ISO v=6 sum_prim=1160 sum_int=3392 mean_tot=17.781
+ISO v=7 sum_prim=1312 sum_int=3952 mean_tot=20.562
+RESULT6 MAP=0 ORDER=1 inflips=255 total_prim=421 total_int=377 total_all=798 mean_prim=1.651 mean_int=1.478 peak_prim=7 at_step=128 peak_int=17 at_step=128 peak_tot=24 at_step=128 cancel_ratio=0.990 bins_lo=0 bins_mid=54 bins_one=157 bins_hi=44
+ATTR v=0 prim=128 int=0
+ATTR v=1 prim=114 int=64
+ATTR v=2 prim=72 int=88
+ATTR v=3 prim=49 int=79
+ATTR v=4 prim=30 int=60
+ATTR v=5 prim=14 int=44
+ATTR v=6 prim=7 int=25
+ATTR v=7 prim=7 int=17
+tb_activity_dd.v:120: $finish called at 4352000 (1ps)

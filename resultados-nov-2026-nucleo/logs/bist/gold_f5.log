@@ -1,0 +1,3 @@
+GOLD FAULT=5
+RESULT GOLD FAULT=5 done=1 learned_b=1 learned_a=ff monitor_bad=0 gold_bad=1 first_gold_valid=1 first_gold_E=0 gold_detected=1
+tb_gold.v:29: $finish called at 2596000 (1ps)

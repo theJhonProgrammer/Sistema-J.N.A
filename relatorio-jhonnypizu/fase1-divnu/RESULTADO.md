@@ -47,3 +47,5 @@ Onde o divNu ainda pode valer, sem afirmar sem medir:
 - **Ensino**: mostra por que 255/127/1023 são especiais (2^w − 1).
 
 Próxima peça da Fase 1: Pack6 + COBS + CRC-8 (telemetria), mesma régua.
+
+> [Carimbo 2026-12-20] Flash do divNu condicionado: isolado ganha 4/14 B; dois divisores juntos perdem 16 B (rotina __udivmodhi4 compartilhada). Ver fase1-divnu/incremental/.

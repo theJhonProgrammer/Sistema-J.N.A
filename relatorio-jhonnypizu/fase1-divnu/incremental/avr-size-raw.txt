@@ -1,0 +1,52 @@
+avr-gcc 7.3.0 -mmcu=atmega328p -Os (LTO desligado), sink volátil
+
+== bench_255_divnu
+   text	   data	    bss	    dec	    hex	filename
+    210	      0	      4	    214	     d6	/home/hatch/pizu/results/relatorio_jna/relatorio-jhonnypizu/fase1-divnu/incremental/bench_255_divnu.elf
+00000002 B in
+00000002 B sink
+00000010 T __do_clear_bss
+0000003e T main
+
+== bench_255_const
+   text	   data	    bss	    dec	    hex	filename
+    214	      0	      4	    218	     da	/home/hatch/pizu/results/relatorio_jna/relatorio-jhonnypizu/fase1-divnu/incremental/bench_255_const.elf
+00000002 B in
+00000002 B sink
+00000010 T __do_clear_bss
+0000001a T main
+00000028 T __udivmodhi4
+
+== bench_1023_divnu
+   text	   data	    bss	    dec	    hex	filename
+    200	      0	      4	    204	     cc	/home/hatch/pizu/results/relatorio_jna/relatorio-jhonnypizu/fase1-divnu/incremental/bench_1023_divnu.elf
+00000002 B in
+00000002 B sink
+00000010 T __do_clear_bss
+00000034 T main
+
+== bench_1023_const
+   text	   data	    bss	    dec	    hex	filename
+    214	      0	      4	    218	     da	/home/hatch/pizu/results/relatorio_jna/relatorio-jhonnypizu/fase1-divnu/incremental/bench_1023_const.elf
+00000002 B in
+00000002 B sink
+00000010 T __do_clear_bss
+0000001a T main
+00000028 T __udivmodhi4
+
+== bench_both_divnu
+   text	   data	    bss	    dec	    hex	filename
+    248	      0	      4	    252	     fc	/home/hatch/pizu/results/relatorio_jna/relatorio-jhonnypizu/fase1-divnu/incremental/bench_both_divnu.elf
+00000002 B in
+00000002 B sink
+00000010 T __do_clear_bss
+00000064 T main
+
+== bench_both_const
+   text	   data	    bss	    dec	    hex	filename
+    232	      0	      4	    236	     ec	/home/hatch/pizu/results/relatorio_jna/relatorio-jhonnypizu/fase1-divnu/incremental/bench_both_const.elf
+00000002 B in
+00000002 B sink
+00000010 T __do_clear_bss
+00000028 T __udivmodhi4
+0000002c T main

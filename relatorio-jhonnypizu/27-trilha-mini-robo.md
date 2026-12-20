@@ -117,3 +117,5 @@ cara (Etapa 2), não precisa de compressão (Etapa 3) — precisa de
 integridade declarada e de um divisor de tensão (Etapas 3–4). O item
 mais barato da lista é o que protege o mais caro: 2 resistores antes
 do primeiro motor.
+
+> [Carimbo 2026-12-20] Flash do divNu condicionado: isolado ganha 4/14 B; dois divisores juntos perdem 16 B (rotina __udivmodhi4 compartilhada). Ver fase1-divnu/incremental/.

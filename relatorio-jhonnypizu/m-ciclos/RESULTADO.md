@@ -79,3 +79,5 @@ A linha `q8_filtro` media a conversão ADC Q8.8 com bug de cast
 instrumento (calibração/laço/float idênticos): Q8.8 = 725413/1000
 (~714 líquidos, não ~332); Q4.12 = 809516/1000 (~799 líquidos).
 O "3,8×" do Q8.8 sobre o float vira 1,76×. Demais linhas inalteradas.
+
+> [Carimbo 2026-12-20] Flash do divNu condicionado: isolado ganha 4/14 B; dois divisores juntos perdem 16 B (rotina __udivmodhi4 compartilhada). Ver fase1-divnu/incremental/.

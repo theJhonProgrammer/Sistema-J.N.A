@@ -73,3 +73,5 @@ standalone e o custo incremental dele não foi medido (declarado).
 - **Placa real**: ordem elétrica/reset → CDC/SPI → buffers →
   analógico → memória/interrupts. Divisor é necessário, não
   suficiente. J.N.A-Comm bloqueado até M-PROTOCOLO.
+
+> [Carimbo 2026-12-20] Flash do divNu condicionado: isolado ganha 4/14 B; dois divisores juntos perdem 16 B (rotina __udivmodhi4 compartilhada). Ver fase1-divnu/incremental/.

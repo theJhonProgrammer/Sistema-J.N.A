@@ -30,3 +30,5 @@ Falta, declarado: ciclos por operação [medidos em simulador, ver m-ciclos/ e m
 medição em hardware físico — tudo aqui é compilação para o alvo +
 bancada no host. Fase 2 (coprocessador FPGA) só deve endurecer o que
 esta fase mostrou gargalo; nenhuma peça foi promovida sem medição.
+
+> [Carimbo 2026-12-20] Flash do divNu condicionado: isolado ganha 4/14 B; dois divisores juntos perdem 16 B (rotina __udivmodhi4 compartilhada). Ver fase1-divnu/incremental/.

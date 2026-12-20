@@ -49,6 +49,9 @@ repo sem dado bruto é citado como relatado, não como verificado.
 
 31. `29-relatorio-final.md` — encerramento da missão (2026-12-15): o que foi entregue, limites declarados e pendências fora da missão (M-PROTOCOLO, M-INTERFACE/M-BIST, Fase 3)
 
+32. `30-lema-carry.md` — nota do lema de classificação carry (F com incremento governado pelo carry ⟺ soma ponderada de dígitos); matemática verificada por execução, **prioridade aberta — folclore suspeito**, postagem no MathOverflow pendente de decisão de Jhonatan; não é resultado publicado
+33. `lema-carry/` — verificações da nota 30: M·M⁻¹=I (b=2,3,10), tabela G da reversão b=4,k=5 vs forma fechada, contraexemplo Gray sobre Z
+
 ## Veredito em uma frase
 Não há teorema novo demonstrado; há um programa de pesquisa próprio, coerente
 em torno de um operador (corte em potências de 2), com composição, nomenclatura,

@@ -28,7 +28,7 @@ repo sem dado bruto é citado como relatado, não como verificado.
 13. `13-propagacao-de-correcoes.md` — o defeito-mãe (correção que não chega ao documento de entrada) virado checklist por documento
 14. `14-arquitetura-hibrida-uno-jna.md` — Uno generalista + métodos J.N.A especialistas em 3 fases (biblioteca → coprocessador FPGA → microcontrolador próprio), com critério de aceite medido por fase
 15. `fase1-qm/` — Fase 1 peça 1: Qm sem float; no ATmega328P, Q8.8 = 604 B de flash contra 1200 B do float (560 B era o número com bug de cast, corrigido no item 29; Q16.16 quase empata, rotinas de 64 bits)
-16. `fase1-divnu/` — Fase 1 peça 2: div255/127/1023 exaustivo OK, pacote perde em flash para a divisão por constante (344 × 268 B), mas por divisor div255/div1023 ganham e todos ganham em ciclos — ver itens 25 e 27
+16. `fase1-divnu/` — Fase 1 peça 2: div255/127/1023 exaustivo OK, pacote perde em flash para a divisão por constante (344 × 268 B), mas por divisor div255/div1023 ganham em flash isolados; dois divisores juntos perdem 16 B (rotina __udivmodhi4 compartilhada, ver fase1-divnu/incremental/); todos ganham em ciclos — ver itens 25 e 27
 17. `fase1-telemetria/` — Fase 1 peça 3: Pack6 + CRC-8 + COBS testados; entra como confiabilidade (integridade, ressincronização, rejeição declarada), não como compressão de mensagem curta
 18. `fase1-jctm/` — Fase 1 peça 4: JCTM [5|1|4] + CRC-8/MAXIM + COBS; 1024 combinações e 32768/32768 flips de 1 bit detectados; entra como confiabilidade de telemetria
 19. `fase1-double-dabble/` — Fase 1 peça 5: binário→decimal sem sprintf (378 B × 1756 B); `19-fase1-resumo.md` fecha a Fase 1 com tabela e lições

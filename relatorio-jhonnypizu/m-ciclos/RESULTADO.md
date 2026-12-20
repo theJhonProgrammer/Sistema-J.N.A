@@ -81,3 +81,5 @@ instrumento (calibração/laço/float idênticos): Q8.8 = 725413/1000
 O "3,8×" do Q8.8 sobre o float vira 1,76×. Demais linhas inalteradas.
 
 > [Carimbo 2026-12-20] Flash do divNu condicionado: isolado ganha 4/14 B; dois divisores juntos perdem 16 B (rotina __udivmodhi4 compartilhada). Ver fase1-divnu/incremental/.
+
+> [Terminologia 2026-12-20] "Multiplicação mágica" acima era hipótese geral; mecanismo medido neste alvo/flags é rotina compartilhada __udivmodhi4 (nm em fase1-divnu/incremental/).

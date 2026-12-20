@@ -49,3 +49,5 @@ Onde o divNu ainda pode valer, sem afirmar sem medir:
 Próxima peça da Fase 1: Pack6 + COBS + CRC-8 (telemetria), mesma régua.
 
 > [Carimbo 2026-12-20] Flash do divNu condicionado: isolado ganha 4/14 B; dois divisores juntos perdem 16 B (rotina __udivmodhi4 compartilhada). Ver fase1-divnu/incremental/.
+
+> [Terminologia 2026-12-20] "Multiplicação mágica" acima era hipótese geral; mecanismo medido neste alvo/flags é rotina compartilhada __udivmodhi4 (nm em fase1-divnu/incremental/).

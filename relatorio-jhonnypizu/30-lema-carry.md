@@ -26,7 +26,7 @@ Lower triangular, diagonal 1, integer entries, no division: any abelian group.
 
 ## Instantiations
 Digit sum w_i=1: G(t)=1-(b-1)t. Value w_i=b^i: G=1.
-GF(2), b=2: G(t)=xor_{i<=t} a_i (prefix-XOR; ctz theorem of the affinity monitor).
+GF(2), b=2: G(t)=xor_{i<=t} a_i (prefix-XOR; ctz theorem of the affinity monitor, archived as T1 in resultados-nov-2026-nucleo/TEOREMAS.md).
 Digit reversal (fixed width k): w_i=b^{k-1-i}, G(t)=(b+1)b^{k-1-t}-b^k;
 b=4,k=5: +256,-704,-944,-1004,-1019 for t=0..4.
 Position-weighted q-additive linear case (not completely q-additive).

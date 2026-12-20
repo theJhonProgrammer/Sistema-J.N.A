@@ -54,6 +54,8 @@ repo sem dado bruto é citado como relatado, não como verificado.
 
 34. `../resultados-nov-2026-nucleo/` — arquivamento do núcleo de novembro (teoremas T1–T8, ISCAS85, monitor, BIST, conversores); prioridade aberta nos elementares
 
+35. `31-reversao-blocos-carry.md` — reversão por blocos: o lema do carry é recursivo ao descascar dígitos; corolário da nota 30, **prioridade aberta — folclore suspeito**, valor explicativo/unificador
+
 ## Veredito em uma frase
 Não há teorema novo demonstrado; há um programa de pesquisa próprio, coerente
 em torno de um operador (corte em potências de 2), com composição, nomenclatura,

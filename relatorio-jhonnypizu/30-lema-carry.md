@@ -39,3 +39,20 @@ Position-weighted q-additive linear case (not completely q-additive).
   sign vanishes since -1=+1. Explains monitor robustness under GF(2)-linear reindexing (Gray, bit
 permutations, bit interleaving), not arbitrary enumeration order.
 - Negative base: open, carry rule differs.
+
+## Estrutura
+1. Objeto: os dígitos são as peças graduadas da filtração de Z/b^kZ pela
+   valoração ν_b. Soma ponderada de dígitos = funcional linear no módulo
+   graduado. Incremento governado pelo carry = o funcional varia conforme
+   o nível da filtração.
+2. Ação de S_k: permutações das posições dos dígitos agem nos pesos
+   (w_i ↦ w_σ(i)). Reversão é a involução σ(i)=k−1−i.
+3. Fechamento: a classe é fechada sob composição com permutações de
+   dígitos; NÃO é fechada sob composição de duas somas ponderadas
+   (contraexemplo: F(n)=n, F∘F=n²).
+4. Invariantes: invariantes sob reversão (e sob S_k) são as funções
+   simétricas dos dígitos: soma, produto, multiconjunto.
+
+Estatuto: organização conceitual de estrutura clássica (filtração, módulo
+graduado, ação S_k, funções simétricas). Nenhuma reivindicação de
+ineditismo. Valor organizacional, não aplicativo.

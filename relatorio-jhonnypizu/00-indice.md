@@ -56,6 +56,9 @@ repo sem dado bruto é citado como relatado, não como verificado.
 
 35. `31-reversao-blocos-carry.md` — reversão por blocos: o lema do carry é recursivo ao descascar dígitos; corolário da nota 30, **prioridade aberta — folclore suspeito**, valor explicativo/unificador
 
+36. `32-bayer-limite-hipotese.md` — métrica de espalhamento de Bayer: k=2..13 relatado, k=2..5 reproduzido; **limite 1+√2/2 é hipótese** (Aitken), não teorema; correção do 1.70877
+37. `33-espelho-jna.md` — A6/E4/C6/C6b J.N.A: reorganização de lei de expoentes + AM-GM + cancelamento, álgebra elementar
+
 ## Veredito em uma frase
 Não há teorema novo demonstrado; há um programa de pesquisa próprio, coerente
 em torno de um operador (corte em potências de 2), com composição, nomenclatura,

@@ -58,6 +58,7 @@ repo sem dado bruto é citado como relatado, não como verificado.
 
 36. `32-bayer-limite-hipotese.md` — métrica de espalhamento de Bayer: k=2..13 relatado, k=2..5 reproduzido; **limite 1+√2/2 é hipótese** (Aitken), não teorema; correção do 1.70877
 37. `33-espelho-jna.md` — A6/E4/C6/C6b J.N.A: reorganização de lei de expoentes + AM-GM + cancelamento, álgebra elementar
+38. `34-bcd-fiacao.md` — BCD→binário: 5 variantes corretas, B baseline, D aposentado como otimização; fiação c17/c432: heurística viva, não ótima
 
 ## Veredito em uma frase
 Não há teorema novo demonstrado; há um programa de pesquisa próprio, coerente

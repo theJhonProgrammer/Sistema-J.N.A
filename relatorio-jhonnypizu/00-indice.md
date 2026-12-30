@@ -55,10 +55,13 @@ repo sem dado bruto é citado como relatado, não como verificado.
 34. `../resultados-nov-2026-nucleo/` — arquivamento do núcleo de novembro (teoremas T1–T8, ISCAS85, monitor, BIST, conversores); prioridade aberta nos elementares
 
 35. `31-reversao-blocos-carry.md` — reversão por blocos: o lema do carry é recursivo ao descascar dígitos; corolário da nota 30, **prioridade aberta — folclore suspeito**, valor explicativo/unificador
-
 36. `32-bayer-limite-hipotese.md` — métrica de espalhamento de Bayer: k=2..13 relatado, k=2..5 reproduzido; **limite 1+√2/2 é hipótese** (Aitken), não teorema; correção do 1.70877
 37. `33-espelho-jna.md` — A6/E4/C6/C6b J.N.A: reorganização de lei de expoentes + AM-GM + cancelamento, álgebra elementar
 38. `34-bcd-fiacao.md` — BCD→binário: 5 variantes corretas, B baseline, D aposentado como otimização; fiação c17/c432: heurística viva, não ótima
+
+39. *(reservado — nota 35 `35-gramatica-fronteiras.md`, local em Jhonny PIZU, não publicada: três papéis fronteira/carry/ν_b, gramática ↔ lema, CIDR pela dinâmica, instâncias peneiradas, reindexações, 3h+4i como tautologia, desenho do A/B de 3 braços; decisão de publicação pendente de Jhonatan)*
+40. `36-escadas-da-mascara.md` — descoberta de Jhonatan (2026-12-31): as três escalas da máscara CIDR são uma escada só em três unidades (A×16=B; B÷C×D=A por cancelamento; B+C=256 é o corte); máscara sem tabela = 256 − 2^(32−p), verificado p=0..32; **máscara = bloco × Mersenne** (observação do auditor); usos do ctz (alinhamento/agregação/varredura, exaustivos) com delimitação honesta — roteador encaminha por máscara/trie/TCAM, não ctz; ordem de projeto necessidade→h→p; 39/39 por execução; valor pedagógico alegado, não medido (A/B não rodado); `p=3h+4i` fica relatado, não re-verificado (definição ausente)
+41. `escadas-mascara/` — verificações da nota 36: aritmética exata com Fraction, alinhamento e varredura exaustivos no byte, conferência contra ipaddress para todo p=0..32, re-auditoria de overflow CF/OF, agregação e stride
 
 ## Veredito em uma frase
 Não há teorema novo demonstrado; há um programa de pesquisa próprio, coerente

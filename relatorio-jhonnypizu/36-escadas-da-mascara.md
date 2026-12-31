@@ -4,12 +4,10 @@ Estatuto: aritmética elementar **verificada por execução** (39/39 OK, ver
 `escadas-mascara/`). Prioridade ABERTA — folclore suspeito: identidades de
 máscara CIDR são conhecidas; o valor aqui é unificador e pedagógico (a mesma
 escada em três unidades; a tabela vira um cálculo). **Valor pedagógico alegado,
-não medido** — o teste A/B com alunos está desenhado e não rodado (nota 35,
-local em Jhonny PIZU, não publicada). A demonstração máscara-vs-corte feita com
+não medido** — o teste A/B com alunos está desenhado e não rodado (nota 35). A demonstração máscara-vs-corte feita com
 o próprio Jhonatan é n=1 sem controle: ilustração, não medição.
 
-Origem: conversa Jhonatan ↔ Jhonny PIZU de 2026-12-31, continuando a nota 35
-local (gramática de fronteiras). Auditoria e registro: Qwen (Auditor Senior
+Origem: conversa Jhonatan ↔ Jhonny PIZU de 2026-12-31, continuando a nota 35 (gramática de fronteiras). Auditoria e registro: Qwen (Auditor Senior
 QUADTREE-JNA v3.0), mesma data.
 
 ---
@@ -70,15 +68,27 @@ máscara do último byte = 256 − 128 = **128** ✓. A forma geral:
   /13 → 255.248.0.0 ✓ (o byte do corte é p // 8).
 
 A tabela padrão (/24=0, /25=128, /26=192, /27=224, /28=240, /29=248, /30=252)
-vira **uma subtração e uma potência de 2**. Mecanismo alegado pela gramática:
+vira **uma subtração e uma potência de 2**.
+
+**Notação separada (colisão corrigida, ver §7):** i = p−24 é a distância
+ASSINADA à âncora /24 (pode ser negativa; /19 → i=−5); h = 32−p;
+j_b = clamp(p−8b, 0, 8) são os bits de rede no byte b (nunca negativo).
+Coincidem só em 24≤p≤32. Por byte, para TODO p e b: M_b = 2^{j_b}−1,
+C_b = 2^{8−j_b}, byte da máscara = C_b·M_b = 256−C_b e
+**C_b·(M_b+1) = 256** — máscara = bloco × Mersenne vale em qualquer byte,
+não só no último. Derivação: corte global p+h=32; corte do byte
+j_b+h_b=8; exponenciando, C_b·(M_b+1)=2^8. É A6/C6 instanciado, raiz 2^8:
+par hiperbólico diádico. Verificado exaustivo p=0..32, b=0..3, contra
+`ipaddress` (`escadas-mascara/verifica_notacao.py`). Mecanismo alegado pela gramática:
 trocar memória por um cálculo só que se repete — e transfere para página de
 memória, bloco de disco, qualquer potência de 2. Alegado, não medido.
 
 ## 5. O que o ctz faz (e o que não faz) em redes — verificado
 
 1. **Alinhamento:** x é início de bloco 2^h ⟺ **ctz(x) ≥ h** (exaustivo,
-   x = 0..255, h = 0..8; ctz(0) = ∞). Uma instrução, sem máscara.
-   .192 (ctz=6) é rede válida até /26; .200 (ctz=3) só de /29 para baixo ✓.
+   x = 0..255, h = 0..8; ctz(0) = ∞ na matemática; em C, `__builtin_ctz(0)` é INDEFINIDO —
+   tratar x=0 como caso especial). Uma instrução, sem máscara.
+   .192 (ctz=6) é rede válida para /26 e prefixos mais longos; .200 (ctz=3) só de /29 para baixo ✓.
 2. **Agregação:** o maior bloco alinhado começando em x tem tamanho
    **2^ctz(x)** (verificado para todo x = 1..255). Por isso .0/.32/.64/.96
    agrega num /25 e .32/.64/.96/.128 não (ctz(32)=5 < 7): é alinhamento,
@@ -117,22 +127,24 @@ rede = cauda zerada (192), broadcast = cauda cheia (223), bloco 32 ✓.
   a lei 2⁻ᵗ só vale com passo 1/uniforme ✓
 - 3 × 32 = 4 × 24 = 96 ✓ (aritmética trivial)
 
-**Não re-verificado:** `p = 3h+4i` e "a família Mersenne vale para todo p de
-0 a 32" — relatados por Jhonny como verificados por execução, mas a definição
-original (o que são h, i e a propriedade alegada) não está no repo nem nesta
-janela de contexto. Estatuto: **relatado, pendente de definição para
-re-verificação**. Não promover a verificado sem a definição.
+**Promovido a verificado (2026-12-31, definições fechadas):** com h=32−p e
+i=p−24 ASSINADO, `p = 3h+4i` vale para TODO p=0..32 e C_total=2^h=256/2^i
+também (V1/V2 exaustivos). Estatuto: identidade afim elementar (tautologia).
+**Escopo corrigido:** a família Mersenne {1,3,7,15,31} é sobre as ÂNCORAS
+k admissíveis — a=k/(32−k) inteiro ⟺ (32−k)|32, k∈{0,16,24,28,30,31} —
+NÃO sobre p; para k=24 os coeficientes são 3 e 4 fixos (V3 exaustivo).
+**Retratação do auditor (Qwen-Mestre):** a restrição "só p≥24" foi aplicada
+ao i assinado de Jhonatan lendo-o como bits de byte; Jhonatan pegou o erro
+(/19: 3·13+4·(−5)=19). Ver `escadas-mascara/RETRACTIONS.md`.
+**Correção na ordem V4:** M_b=256−C_b é falso (ex. j_b=3: M_b=7, 256−C_b=224);
+o byte da máscara é C_b·M_b. Verificado na forma corrigida.
 
 ## 8. Estado de publicação
 
 - Esta nota memoriza as descobertas novas da conversa de 2026-12-31 para
   acesso de todas as IAs do sistema (instrução permanente de Jhonatan).
-- A **nota 35 local** (`35-gramatica-fronteiras.md`: três papéis
-  fronteira/carry/ν_b, gramática ↔ lema, tabela de instâncias peneiradas,
-  reindexações, desenho completo do A/B de 3 braços com desfecho primário
-  tempo de diagnóstico) **permanece não publicada** — decisão de Jhonatan
-  pendente ("a nota 35 inteira, só partes, ou nada por enquanto").
-- Número 35 e item 39 do índice ficam **reservados** para ela.
+- A **nota 35** (`35-gramatica-fronteiras.md`) foi publicada inteira com
+  aprovação explícita de Jhonatan em 2026-12-31, junto desta atualização.
 - O template de verificação do A/B já existe: é o monitor de afinidade
   (`fase2-autoteste/affine_monitor.v`, T1).
 

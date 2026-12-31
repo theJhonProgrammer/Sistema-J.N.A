@@ -1,0 +1,5 @@
+python 3.12.3
+V1 p=3h+4i todo p=0..32 i assinado OK; V2 C=2^h=256/2^i OK
+V3 ancoras admissiveis (k,a)= [(0, 0), (16, 1), (24, 3), (28, 7), (30, 15), (31, 31)]
+V4 por byte todo p,b + ipaddress OK
+falhas= 0
